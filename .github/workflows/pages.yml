@@ -26,7 +26,7 @@ jobs:
         env:
           PAGES_ORIGIN: https://${{ github.repository_owner }}.github.io
           PAGES_BASE: /${{ github.event.repository.name }}
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
           path: dist
