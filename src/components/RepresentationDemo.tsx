@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 const findings = [
@@ -7,6 +8,9 @@ const findings = [
 ];
 
 export default function RepresentationDemo() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+
   return (
     <figure className="research-demo">
       <figcaption>
@@ -16,8 +20,8 @@ export default function RepresentationDemo() {
       <p>어느 결과가 응답 시간을 실제로 측정했는지 찾아보세요.</p>
       <Tabs defaultValue="table">
         <TabsList aria-label="데이터 표현 방식">
-          <TabsTrigger value="table">비교표</TabsTrigger>
-          <TabsTrigger value="text">문장</TabsTrigger>
+          <TabsTrigger value="table" disabled={!ready}>비교표</TabsTrigger>
+          <TabsTrigger value="text" disabled={!ready}>문장</TabsTrigger>
         </TabsList>
         <TabsContent value="table">
           <div className="table-scroll">
@@ -34,7 +38,7 @@ export default function RepresentationDemo() {
         <TabsContent value="text">
           <ul>
             {findings.map(({ name, advice, evidence, latency }) => (
-              <li key={name}>{name}는 {evidence}에 근거해 {advice}을 제안했다. 응답 시간은 {latency} 상태다.</li>
+              <li key={name}>{name}는 {evidence}에 근거해 ‘{advice}’ 방안을 제안했다. 응답 시간 항목은 ‘{latency}’로 기록됐다.</li>
             ))}
           </ul>
         </TabsContent>
