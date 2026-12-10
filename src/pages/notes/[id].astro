@@ -15,7 +15,11 @@ const { byId } = await getResearch();
 const { Content, headings } = await render(note);
 const { data, id } = note;
 const noteSources = data.sources.map((source) => citationById.get(source)!);
-const sections = headings.filter(({ depth }) => depth === 2);
+const contents = [
+  ...headings.filter(({ depth }) => depth === 2),
+  ...(noteSources.length ? [{ slug: 'references', text: '참고 문헌' }] : []),
+  { slug: 'connections', text: '문장 연결 지도' },
+];
 const connectionGroups = [
   { label: '이 글에서 이어지는 노트', items: links.filter(({ source }) => source.post === id), incoming: false },
   { label: '이 글을 참조하는 노트', items: links.filter(({ target }) => target.post === id), incoming: true },
@@ -41,6 +45,12 @@ const connectionGroups = [
           ))}
         </div>
       </header>
+      <details class="mobile-contents" data-pagefind-ignore>
+        <summary>이 글의 목차</summary>
+        <nav aria-label="모바일 목차">
+          {contents.map(({ text, slug }) => <a href={`#${slug}`}>{text}</a>)}
+        </nav>
+      </details>
       <div class="prose" id="note-body"><Content /></div>
 
       {noteSources.length > 0 && <section class="reader-section" aria-labelledby="references">
@@ -86,9 +96,7 @@ const connectionGroups = [
       <div class="reader-sticky">
         <nav class="contents-nav" aria-label="이 글의 목차">
           <h2>이 글의 목차</h2>
-          {sections.map(({ text, slug }) => <a href={`#${slug}`}>{text}</a>)}
-          {noteSources.length > 0 && <a href="#references">참고 문헌</a>}
-          <a href="#connections">문장 연결 지도</a>
+          {contents.map(({ text, slug }) => <a href={`#${slug}`}>{text}</a>)}
         </nav>
         <section id="claim-panel" class="claim-panel" aria-labelledby="claim-panel-title" hidden>
           <div class="dialog-header">
@@ -138,14 +146,19 @@ const connectionGroups = [
         return;
       }
       closePanel(false);
-      relationList.replaceChildren(...related.map((edge) => edge.cloneNode(true)));
-      relationList.querySelectorAll('.connection-origin a').forEach((anchor) => {
-        anchor.addEventListener('click', () => closePanel(false));
+      const sourceQuote = related[0].querySelector('.connection-origin')!.cloneNode(true) as HTMLElement;
+      sourceQuote.querySelector('a')?.addEventListener('click', () => closePanel(false));
+      const copies = related.map((edge) => {
+        const copy = edge.cloneNode(true) as HTMLElement;
+        copy.querySelector('.connection-origin')?.remove();
+        return copy;
       });
+      relationList.replaceChildren(sourceQuote, ...copies);
       active = button;
       button.setAttribute('aria-expanded', 'true');
       claim.setAttribute('data-selected', '');
       panel.hidden = false;
+      panel.scrollTop = 0;
       panelTitle.focus();
     });
     claim.append(' ', button);
