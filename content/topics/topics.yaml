@@ -1,0 +1,80 @@
+- id: hci
+  title: 인간–컴퓨터 상호작용
+  facet: subject
+  description: 정보 표현과 상호작용을 설계해 사람이 수행하는 일을 돕는 연구.
+- id: cognitive-science
+  title: 인지과학
+  facet: subject
+  description: 인간이 정보를 처리하고 이해하고 판단하는 과정을 연구한다.
+- id: human-agent
+  title: 인간–에이전트 상호작용
+  facet: subject
+  parents: [hci]
+  description: 에이전트의 결과를 이해하고 작업의 방향을 조정하는 상호작용.
+- id: knowledge-systems
+  title: 지식 시스템
+  facet: subject
+  description: 출처와 관계를 보존하면서 지식을 쌓고 다시 사용하는 시스템.
+- id: cognition
+  title: 인간의 정보 처리
+  facet: concept
+  description: 작업 기억, 인지 부하, 의미 형성과 관련된 개념.
+- id: representation
+  title: 정보 표현
+  facet: concept
+  description: 정보 구조와 화면 표현이 탐색과 비교에 미치는 영향.
+- id: working-memory
+  title: 작업 기억
+  facet: concept
+  parents: [cognition]
+  description: 현재 과제에 필요한 정보를 잠시 유지하고 조작하는 기능.
+- id: cognitive-load
+  title: 인지 부하
+  facet: concept
+  parents: [cognition]
+  description: 과제를 수행할 때 필요한 인지적 노력과 그 측정.
+- id: external-cognition
+  title: 외부 인지
+  facet: concept
+  parents: [cognition, representation]
+  description: 외부 표상이 정보 처리 과제를 어떻게 바꾸는지 탐구한다.
+- id: sensemaking
+  title: 의미 형성
+  facet: concept
+  parents: [cognition, representation]
+  description: 단서를 모으고 설명을 구성하며 새 증거로 수정하는 과정.
+- id: result-comparison
+  title: 결과물 비교
+  facet: concept
+  parents: [representation]
+  description: 여러 답변에서 공통점, 차이, 충돌을 파악하는 표현.
+- id: steering
+  title: 방향 설정
+  facet: concept
+  description: 사용자가 목표, 조건, 다음 단계를 조정하는 상호작용.
+- id: memory
+  title: 에이전트 메모리
+  facet: concept
+  description: 작업을 이어갈 때 다시 사용할 근거, 결정, 상태를 관리하는 방법.
+- id: provenance
+  title: 출처 추적
+  facet: concept
+  parents: [memory]
+  description: 무엇을 근거로 언제 어떤 기록이 만들어졌는지 검증하는 방법.
+- id: understand
+  title: 이해하기
+  facet: purpose
+  description: 상황을 파악하고 설명을 세울 수 있도록 돕는다.
+- id: compare
+  title: 비교하기
+  facet: purpose
+  parents: [understand]
+  description: 판단에 중요한 차이와 공통된 가정을 찾는다.
+- id: verify
+  title: 검증하기
+  facet: purpose
+  description: 원문, 근거, 가정에 접근해 주장과 결과를 확인한다.
+- id: decide
+  title: 다음 단계 정하기
+  facet: purpose
+  description: 대안과 조건을 확인하고 다음 조사나 작업을 선택한다.

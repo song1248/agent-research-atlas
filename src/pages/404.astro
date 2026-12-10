@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import { url } from '../lib/paths';
+---
+<Site title="페이지를 찾을 수 없습니다">
+  <header class="page-heading">
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p><a href={url('notes/')}>연구 노트 목록</a>이나 상단 검색에서 원하는 내용을 찾아보세요.</p>
+  </header>
+</Site>

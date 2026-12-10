@@ -1,0 +1,26 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import { getResearch, references } from '../../lib/research';
+import { noteUrl } from '../../lib/paths';
+const { notes } = await getResearch();
+---
+<Site title="참고 문헌" section="sources">
+  <header class="page-heading">
+    <h1>참고 문헌</h1>
+    <p>노트에 인용한 원저, 프리프린트와 표준을 확인합니다.</p>
+  </header>
+  <ol class="citation-list reading-column">
+    {references.map((reference) => (
+      <li id={reference.id}>
+        <a href={reference.url}>{reference.title} <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <p>{reference.authors} · {reference.venue} · {reference.year}</p>
+        <div class="tag-list">
+          {notes.filter(({ data }) => data.sources.includes(reference.id)).map(({ id, data }) => (
+            <a href={noteUrl(id)}>{data.title}</a>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+</Site>

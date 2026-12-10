@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import TopicBranch from '../../components/TopicBranch.astro';
+import { facets, topics } from '../../lib/research';
+---
+<Site title="주제 트리" section="topics">
+  <header class="page-heading">
+    <h1>주제 트리</h1>
+    <p>연구 분야, 구체적인 개념, 해결하려는 문제 중 원하는 관점으로 노트를 찾습니다.</p>
+  </header>
+  <div class="topic-grid">
+    {Object.entries(facets).map(([facet, label]) => (
+      <section class="topic-card">
+        <h2>{label}</h2>
+        <ul class="topic-tree">
+          {topics.filter((topic) => topic.facet === facet && !topic.parents.length)
+            .map((topic) => <TopicBranch topic={topic} />)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Site>

@@ -1,0 +1,43 @@
+{
+  "name": "agent-research-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && node scripts/check-site.mjs && pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/react": "7.1.10",
+    "@radix-ui/react-tabs": "1.2.4",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.0",
+    "katex": "0.19.1",
+    "lucide-react": "1.89.0",
+    "oxc-transform-react": "0.156.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0",
+    "tailwindcss": "4.3.5",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "pagefind": "1.6.0",
+    "parse5": "8.1.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "katex": "$katex"
+  }
+}

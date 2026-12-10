@@ -1,0 +1,82 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { ArrowUpRight, BookOpen, FolderTree, House, MapIcon, Menu, LibraryBig } from 'lucide-react';
+import Search from '../components/Search.astro';
+import { url } from '../lib/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: string;
+}
+const {
+  title, description = '사람이 에이전트 결과를 이해하고 다음 방향을 선택하도록 돕는 연구 노트.',
+  section = 'home',
+} = Astro.props;
+const nav = [
+  { id: 'home', title: '홈', href: '', icon: House },
+  { id: 'notes', title: '연구 노트', href: 'notes/', icon: BookOpen },
+  { id: 'topics', title: '주제 트리', href: 'topics/', icon: FolderTree },
+  { id: 'learn', title: '학습 경로', href: 'learn/', icon: MapIcon },
+  { id: 'sources', title: '참고 문헌', href: 'sources/', icon: LibraryBig },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f4ec" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('icon.svg')} />
+    <title>{title ? title + ' · Agent Research Atlas' : 'Agent Research Atlas'}</title>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">본문으로 이동</a>
+    <div class="shell">
+      <aside class="sidebar" data-pagefind-ignore>
+        <a class="brand" href={url()}>
+          <img src={url('icon.svg')} alt="" width="38" height="38" />
+          <span>Agent Research<br /><strong>Atlas</strong></span>
+        </a>
+        <nav aria-label="주 메뉴">
+          {nav.map(({ id, title: label, href, icon: Icon }) => (
+            <a href={url(href)} aria-current={section === id ? 'true' : undefined}>
+              <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="rail-bottom">
+          <a href="https://github.com/song1248/agent-research-atlas">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar" data-pagefind-ignore>
+          <div class="topbar-inner">
+            <span class="page-label">{nav.find(({ id }) => id === section)?.title ?? 'Agent Research Atlas'}</span>
+            <details class="mobile-menu">
+              <summary><Menu size={21} aria-hidden="true" /><span>메뉴</span></summary>
+              <nav aria-label="모바일 주 메뉴">
+                {nav.map(({ id, title: label, href }) => (
+                  <a href={url(href)} aria-current={section === id ? 'true' : undefined}>{label}</a>
+                ))}
+              </nav>
+            </details>
+            <Search />
+          </div>
+        </header>
+        <main id="main" class="page-content">
+          <slot />
+        </main>
+        <footer class="site-footer" data-pagefind-ignore>
+          <span>Agent Research Atlas</span>
+          <a href="https://github.com/song1248/agent-research-atlas">소스 코드 ↗</a>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

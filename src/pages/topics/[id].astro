@@ -1,0 +1,38 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import NoteList from '../../components/NoteList.astro';
+import { topics, facets, getResearch, childrenOf, topicFamily, topicById } from '../../lib/research';
+import { topicUrl, url } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+
+const { topic } = Astro.props;
+const { notes } = await getResearch();
+const family = topicFamily(topic.id);
+const matches = notes.filter((note) => note.data.tags[topic.facet].some((tag) => family.has(tag)));
+const parents = topic.parents.map((id) => topicById.get(id)!);
+const children = childrenOf(topic.id);
+---
+<Site title={topic.title} description={topic.description} section="topics">
+  <a href={url('topics/')} class="back-link"><ArrowLeft size={16} aria-hidden="true" /> 주제 트리</a>
+  <header class="page-heading">
+    <p class="type-label">{facets[topic.facet]}</p>
+    <h1>{topic.title}</h1>
+    <p>{topic.description}</p>
+  </header>
+  <div class="reader-tags">
+    {parents.length > 0 && <div class="tag-list"><span>상위 주제</span>
+      {parents.map(({ id, title }) => <a href={topicUrl(id)}>{title}</a>)}
+    </div>}
+    {children.length > 0 && <div class="tag-list"><span>하위 주제</span>
+      {children.map(({ id, title }) => <a href={topicUrl(id)}>{title}</a>)}
+    </div>}
+  </div>
+  <section aria-label="연결된 연구 노트" class="reading-column">
+    <div class="section-heading"><h2>연구 노트 {matches.length}편</h2></div>
+    {matches.length ? <NoteList notes={matches} /> : <p>이 주제에서 준비 중인 노트는 학습 경로에서 확인할 수 있습니다.</p>}
+  </section>
+</Site>

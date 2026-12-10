@@ -1,0 +1,153 @@
+---
+import { render } from 'astro:content';
+import { ArrowDownRight, ArrowLeft, ArrowUpRight, GitBranch, Link2, X } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import { citationById, getResearch, dateISO, links, statuses, relations, facets, types, topicById } from '../../lib/research';
+import { url, noteUrl, topicUrl } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  const { notes } = await getResearch();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { byId } = await getResearch();
+const { Content, headings } = await render(note);
+const { data, id } = note;
+const noteSources = data.sources.map((source) => citationById.get(source)!);
+const sections = headings.filter(({ depth }) => depth === 2);
+const connectionGroups = [
+  { label: '이 글에서 이어지는 노트', items: links.filter(({ source }) => source.post === id), incoming: false },
+  { label: '이 글을 참조하는 노트', items: links.filter(({ target }) => target.post === id), incoming: true },
+].filter(({ items }) => items.length > 0);
+---
+<Site title={data.title} description={data.summary} section="notes">
+  <a href={url('notes/')} class="back-link"><ArrowLeft size={16} aria-hidden="true" /> 연구 노트</a>
+  <div class="reader-grid">
+    <article class="reader" data-pagefind-body>
+      <header class="reader-header">
+        <div class="note-meta">
+          <span>{types[data.type]}</span><span>{statuses[data.status]}</span>
+          <time datetime={dateISO(data.updated)}>수정 {dateISO(data.updated).replaceAll('-', '.')}</time>
+        </div>
+        <h1 data-pagefind-meta="title">{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <div class="reader-tags" data-pagefind-ignore>
+          {(Object.keys(facets) as (keyof typeof facets)[]).map((facet) => (
+            <div class="tag-list">
+              <span>{facets[facet]}</span>
+              {data.tags[facet].map((tag) => <a href={topicUrl(tag)}>{topicById.get(tag)!.title}</a>)}
+            </div>
+          ))}
+        </div>
+      </header>
+      <div class="prose" id="note-body"><Content /></div>
+
+      {noteSources.length > 0 && <section class="reader-section" aria-labelledby="references">
+        <h2 id="references">참고 문헌</h2>
+        <ol class="citation-list">
+          {noteSources.map(({ title, authors, year, venue, url: sourceUrl }) => (
+            <li><a href={sourceUrl}>{title} <ArrowUpRight size={14} aria-hidden="true" /></a>
+              <p>{authors} · {venue} · {year}</p>
+            </li>
+          ))}
+        </ol>
+      </section>}
+
+      <section class="reader-section" aria-labelledby="connections" data-pagefind-ignore>
+        <h2 id="connections"><GitBranch size={20} aria-hidden="true" /> 문장 연결 지도</h2>
+        {connectionGroups.length === 0 && <p>연결된 문장이 아직 없습니다.</p>}
+        {connectionGroups.map(({ label, items, incoming }) => (
+          <div class="connection-group">
+            <h3>{label}</h3>
+            {items.map((link) => {
+              const { source, target, relation, reason } = link;
+              const origin = incoming ? target : source;
+              const related = incoming ? source : target;
+              const relationName = incoming && relation === 'part_of' ? '하위 포스트' : relations[relation];
+              return <article class="connection-edge" data-origin={origin.anchor} data-incoming={String(incoming)}>
+                <p class="connection-origin"><Link2 size={14} aria-hidden="true" />
+                  <a href={`#${origin.anchor}`}>{origin.quote}</a>
+                </p>
+                <div class="connection-target">
+                  <div class="edge-kind"><ArrowDownRight size={14} aria-hidden="true" /><span>{incoming ? '역참조 · ' : ''}{relationName}</span></div>
+                  <a href={noteUrl(related.post, related.anchor)}>{byId.get(related.post)!.data.title} <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  <blockquote>{related.quote}</blockquote>
+                  <p>{reason}</p>
+                </div>
+              </article>;
+            })}
+          </div>
+        ))}
+      </section>
+    </article>
+
+    <aside class="reader-rail" data-pagefind-ignore>
+      <div class="reader-sticky">
+        <nav class="contents-nav" aria-label="이 글의 목차">
+          <h2>이 글의 목차</h2>
+          {sections.map(({ text, slug }) => <a href={`#${slug}`}>{text}</a>)}
+          {noteSources.length > 0 && <a href="#references">참고 문헌</a>}
+          <a href="#connections">문장 연결 지도</a>
+        </nav>
+        <section id="claim-panel" class="claim-panel" aria-labelledby="claim-panel-title" hidden>
+          <div class="dialog-header">
+            <h2 id="claim-panel-title" tabindex="-1">연결된 문장</h2>
+            <button id="claim-close" class="icon-button" type="button" aria-label="문장 연결 닫기"><X size={17} /></button>
+          </div>
+          <div id="claim-relations"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</Site>
+
+<script>
+  const body = document.querySelector('#note-body')!;
+  const panel = document.querySelector<HTMLElement>('#claim-panel')!;
+  const panelTitle = panel.querySelector<HTMLElement>('h2')!;
+  const relationList = panel.querySelector<HTMLElement>('#claim-relations')!;
+  let active: HTMLButtonElement | undefined;
+
+  function closePanel(restoreFocus = true) {
+    panel.hidden = true;
+    active?.setAttribute('aria-expanded', 'false');
+    active?.closest('[data-claim]')?.removeAttribute('data-selected');
+    if (restoreFocus) active?.focus();
+    active = undefined;
+  }
+
+  panel.querySelector('button')!.addEventListener('click', () => closePanel());
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden && !document.querySelector('dialog[open]')) closePanel();
+  });
+
+  const edges = Array.from(document.querySelectorAll<HTMLElement>('.connection-group .connection-edge'));
+  body.querySelectorAll<HTMLElement>('[data-claim]').forEach((claim) => {
+    const related = edges.filter((edge) => edge.dataset.origin === claim.id);
+    if (!related.length) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'claim-trigger';
+    button.textContent = `연결 ${related.length}`;
+    button.setAttribute('aria-controls', 'claim-panel');
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      if (active === button) {
+        closePanel();
+        return;
+      }
+      closePanel(false);
+      relationList.replaceChildren(...related.map((edge) => edge.cloneNode(true)));
+      relationList.querySelectorAll('.connection-origin a').forEach((anchor) => {
+        anchor.addEventListener('click', () => closePanel(false));
+      });
+      active = button;
+      button.setAttribute('aria-expanded', 'true');
+      claim.setAttribute('data-selected', '');
+      panel.hidden = false;
+      panelTitle.focus();
+    });
+    claim.append(' ', button);
+  });
+</script>

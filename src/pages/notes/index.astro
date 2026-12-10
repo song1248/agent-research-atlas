@@ -1,0 +1,18 @@
+---
+import NoteList from '../../components/NoteList.astro';
+import Site from '../../layouts/Site.astro';
+import { getResearch } from '../../lib/research';
+import { url } from '../../lib/paths';
+
+const { notes } = await getResearch();
+---
+<Site title="연구 노트" section="notes">
+  <header class="page-heading">
+    <h1>연구 노트</h1>
+    <p>한 편에 한 가지 개념, 방법 또는 연구 질문을 담습니다.</p>
+  </header>
+  <section aria-label="전체 연구 노트" class="reading-column">
+    <div class="section-heading"><h2>전체 {notes.length}편</h2><a href={url('topics/')}>주제별 탐색 ↗</a></div>
+    <NoteList notes={notes} />
+  </section>
+</Site>

@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight } from 'lucide-react';
+import { dateISO, statuses, topicById, types } from '../lib/research';
+import { noteUrl, topicUrl } from '../lib/paths';
+
+interface Props { notes: CollectionEntry<'notes'>[]; }
+const { notes } = Astro.props;
+---
+<ul class="note-list">
+  {notes.map(({ id, data }) => (
+    <li class="note-row">
+      <div class="note-row-main">
+        <div class="note-meta"><span>{types[data.type]}</span><span>{statuses[data.status]}</span></div>
+        <h3><a href={noteUrl(id)}>{data.title}<ArrowUpRight size={18} aria-hidden="true" /></a></h3>
+        <p>{data.summary}</p>
+        <div class="tag-list">
+          {data.tags.concept.slice(0, 3).map((tag) => (
+            <a href={topicUrl(tag)}>{topicById.get(tag)?.title}</a>
+          ))}
+        </div>
+      </div>
+      <time datetime={dateISO(data.updated)}>{dateISO(data.updated).replaceAll('-', '.')}</time>
+    </li>
+  ))}
+</ul>

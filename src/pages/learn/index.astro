@@ -1,0 +1,70 @@
+---
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import { curriculum } from '../../lib/research';
+import { noteUrl } from '../../lib/paths';
+
+const itemCount = curriculum.reduce((sum, module) => sum + module.items.length, 0);
+const firstSeries = [
+  { title: '작업 기억', note: 'working-memory' },
+  { title: '주의', module: 'human-cognition' },
+  { title: '인지 부하', note: 'cognitive-load' },
+  { title: '멘탈 모델', module: 'human-cognition' },
+  { title: '외부 인지', note: 'external-cognition' },
+  { title: '의미 형성', note: 'sensemaking' },
+  { title: '정보 채집 이론', module: 'sensemaking' },
+  { title: '시각화 과제 추상화', module: 'information-representation' },
+  { title: '점진적 정보 공개', module: 'information-representation' },
+  { title: '정보의 가치', module: 'information-selection' },
+];
+---
+<Site title="학습 경로" section="learn">
+  <header class="page-heading">
+    <h1>학습 경로</h1>
+    <p>인간의 정보 처리에서 출발해 에이전트의 결과 표현, 방향 설정, 메모리의 검증으로 이어집니다.</p>
+  </header>
+  <section class="first-series" aria-labelledby="first-series">
+    <div>
+      <p class="type-label">첫 번째 시리즈</p>
+      <h2 id="first-series">인간은 어떻게<br />정보를 이해하는가?</h2>
+      <p>기초 개념을 살펴본 뒤, 에이전트가 만든 결과를 사람이 검토하고 다음 작업을 고르는 화면으로 연결합니다.</p>
+      <a class="text-link" href={noteUrl('decision-interface')}>연구 가설 보기 <ArrowUpRight size={15} aria-hidden="true" /></a>
+    </div>
+    <ol>
+      {firstSeries.map(({ title, note, module }) => (
+        <li>{note ? <a href={noteUrl(note)}>{title} <ArrowUpRight size={14} aria-hidden="true" /></a>
+          : <a href={`#${module}`} class="planned-topic">{title} <span>예정</span></a>}</li>
+      ))}
+    </ol>
+  </section>
+  <section class="curriculum" aria-labelledby="curriculum-title">
+    <div class="section-heading"><h2 id="curriculum-title">전체 커리큘럼</h2><span>{curriculum.length}개 모듈 · {itemCount}개 주제</span></div>
+    {curriculum.map(({ id, title, description, items }, index) => (
+      <details class="module" id={id} open={index === 0}>
+        <summary>
+          <span>{title}</span>
+          <span class="module-count">{items.filter(({ note }) => note).length}/{items.length}개 노트</span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        <div class="module-inner">
+          <p>{description}</p>
+          <ol>
+            {items.map(({ title: label, note }) => (
+              <li>{note ? <a href={noteUrl(note)}>{label} <ArrowUpRight size={14} aria-hidden="true" /></a>
+                : <span>{label} <small>예정</small></span>}</li>
+            ))}
+          </ol>
+        </div>
+      </details>
+    ))}
+  </section>
+</Site>
+
+<script>
+  function revealModule() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  revealModule();
+  window.addEventListener('hashchange', revealModule);
+</script>

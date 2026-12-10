@@ -1,0 +1,69 @@
+---
+import { ArrowRight, ArrowUpRight, BookOpen, Waypoints, Compass, Database, MapIcon } from 'lucide-react';
+import Site from '../layouts/Site.astro';
+import NoteList from '../components/NoteList.astro';
+import { getResearch, links, curriculum } from '../lib/research';
+import { noteUrl, url } from '../lib/paths';
+
+const { notes, byId } = await getResearch();
+const featured = ['output-comparison', 'external-cognition', 'task-steering'].map((id) => byId.get(id)!);
+const mapItems = [
+  { title: '이해', icon: BookOpen, id: 'output-comparison', label: '결과의 차이 드러내기' },
+  { title: '검증', icon: Database, id: 'memory-provenance', label: '결정의 근거 되찾기' },
+  { title: '방향 설정', icon: Compass, id: 'task-steering', label: '작업 조건 수정하기' },
+];
+---
+<Site>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="hero-kicker"><span></span> 에이전트의 결과와 메모리를 연구하는 곳</p>
+      <h1 id="home-title">결과를 이해하고,<br />다음 방향을 정하다.</h1>
+      <p class="hero-summary">사람은 에이전트가 만든 방대한 결과에서 무엇을 보고, 어떤 근거로 다음 작업을 선택할까?</p>
+      <div class="hero-actions">
+        <a class="primary-button" href={noteUrl('decision-interface')}>연구 질문부터 읽기 <ArrowRight size={17} aria-hidden="true" /></a>
+        <a class="hero-secondary" href={url('learn/')}>학습 경로 <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </div>
+    <nav class="hero-map" aria-label="연구 질문별 입문 노트">
+      <a class="map-root" href={noteUrl('decision-interface', 'claim-decision-loop')}>
+        <Waypoints size={19} aria-hidden="true" /> 이해에서 다음 결정으로
+      </a>
+      <ul>
+        {mapItems.map(({ title, icon: Icon, id, label }) => (
+          <li><a href={noteUrl(id)}>
+            <span class="map-icon"><Icon size={16} aria-hidden="true" /></span>
+            <span><strong>{title}</strong><small>{label}</small></span>
+            <ArrowUpRight className="map-arrow" size={15} aria-hidden="true" />
+          </a></li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+
+  <div class="atlas-stats" aria-label="아틀라스 둘러보기">
+    <a href={url('notes/')}><strong>{notes.length}</strong> 연구 노트 <ArrowUpRight size={14} aria-hidden="true" /></a>
+    <a href={noteUrl('decision-interface', 'connections')}><strong>{links.length}</strong> 문장 연결 <ArrowUpRight size={14} aria-hidden="true" /></a>
+    <a href={url('learn/')}><strong>{curriculum.length}</strong> 학습 모듈 <ArrowUpRight size={14} aria-hidden="true" /></a>
+  </div>
+
+  <div class="home-columns">
+    <section aria-labelledby="featured-heading">
+      <div class="section-heading">
+        <h2 id="featured-heading">연구 노트</h2>
+        <a href={url('notes/')}>전체 보기 <ArrowRight size={15} aria-hidden="true" /></a>
+      </div>
+      <NoteList notes={featured} />
+    </section>
+    <section class="start-card" aria-labelledby="start-heading">
+      <MapIcon size={23} strokeWidth={1.5} aria-hidden="true" />
+      <h2 id="start-heading">첫 번째 학습 경로</h2>
+      <p>인간은 어떻게 정보를 이해하는가?</p>
+      <ol>
+        <li><a href={noteUrl('working-memory')}>작업 기억 <ArrowUpRight size={14} aria-hidden="true" /></a></li>
+        <li><a href={noteUrl('cognitive-load')}>인지 부하 <ArrowUpRight size={14} aria-hidden="true" /></a></li>
+        <li><a href={noteUrl('external-cognition')}>외부 인지 <ArrowUpRight size={14} aria-hidden="true" /></a></li>
+      </ol>
+      <a class="text-link" href={url('learn/#first-series')}>시리즈 전체 <ArrowRight size={15} aria-hidden="true" /></a>
+    </section>
+  </div>
+</Site>

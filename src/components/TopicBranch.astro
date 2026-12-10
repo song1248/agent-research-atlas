@@ -1,0 +1,16 @@
+---
+import TopicBranch from './TopicBranch.astro';
+import { childrenOf, getResearch, topicFamily, type Topic } from '../lib/research';
+import { topicUrl } from '../lib/paths';
+
+interface Props { topic: Topic; }
+const { topic } = Astro.props;
+const { notes } = await getResearch();
+const children = childrenOf(topic.id);
+const family = topicFamily(topic.id);
+const count = notes.filter((note) => note.data.tags[topic.facet].some((id) => family.has(id))).length;
+---
+<li>
+  <a href={topicUrl(topic.id)}>{topic.title} <span aria-label={`노트 ${count}편`}>{count}</span></a>
+  {children.length > 0 && <ul>{children.map((child) => <TopicBranch topic={child} />)}</ul>}
+</li>
