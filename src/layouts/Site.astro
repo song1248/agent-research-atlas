@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title ? title + ' · Agent Research Atlas' : 'Agent Research Atlas'}</title>
   </head>
   <body>
-    <header><a href={url()}>Agent Research Atlas</a></header>
+    <header class="site-header"><a href={url()}>Agent Research Atlas</a></header>
     <main><slot /></main>
   </body>
 </html>

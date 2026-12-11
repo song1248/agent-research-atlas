@@ -14,7 +14,7 @@ const standalone = notes.filter(({ id }) => !shownInIndex.has(id));
 ---
 <Site title="연구 노트">
   <h1>연구 노트</h1>
-  <ul>
+  <ul class="note-index">
     {[...roots, ...standalone].map(({ id, data }) => {
       const children = [...new Set(parts.filter(({ target }) => target.post === id).map(({ source }) => source.post))];
       return (

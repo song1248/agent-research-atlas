@@ -28,19 +28,21 @@ const citationLinks = data.sources.map((key) => {
 });
 ---
 <Site title={data.title} description={data.summary}>
-  <article>
-    <h1>{data.title}</h1>
-    {parents.map(({ target }) => (
-      <p class="citation">묶음 노트 <a href={noteUrl(target.post, target.anchor)}>{byId.get(target.post)!.data.title}</a></p>
-    ))}
-    <Content />
-    {children.length > 0 && <section aria-labelledby="series-notes">
+  <article class="note">
+    <header class="note-header">
+      {parents.map(({ target }) => (
+        <p class="note-parent">묶음 노트 <a href={noteUrl(target.post, target.anchor)}>{byId.get(target.post)!.data.title}</a></p>
+      ))}
+      <h1>{data.title}</h1>
+    </header>
+    <div class="note-body"><Content /></div>
+    {children.length > 0 && <section class="note-links" aria-labelledby="series-notes">
       <h2 id="series-notes">세부 노트</h2>
       <ol>
         {children.map(({ source }) => <li><a href={noteUrl(source.post, source.anchor)}>{byId.get(source.post)!.data.title}</a></li>)}
       </ol>
     </section>}
-    {related.length > 0 && <section aria-labelledby="related-notes">
+    {related.length > 0 && <section class="note-links" aria-labelledby="related-notes">
       <h2 id="related-notes">연결 노트</h2>
       <ul>
         {related.map(({ source, target }) => {
@@ -49,7 +51,7 @@ const citationLinks = data.sources.map((key) => {
         })}
       </ul>
     </section>}
-    {citationLinks.length > 0 && <footer>
+    {citationLinks.length > 0 && <footer class="note-source">
       {citationLinks.map(({ source, pdf, location }) => (
         <p class="citation">
           <a href={pdf}>{location ? `원문 ${location}` : source.title}</a>
