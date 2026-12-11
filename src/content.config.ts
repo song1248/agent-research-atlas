@@ -17,6 +17,7 @@ const notes = defineCollection({
   schema: z.object({
     title: text,
     summary: text,
+    kind: z.enum(['literature', 'research']),
     type: z.enum(['concept', 'principle', 'method', 'evidence', 'synthesis']),
     status: z.enum(['seed', 'developing', 'reviewed', 'mature', 'revising']),
     created: z.coerce.date(),

@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
 import { noteUrl, tagUrl, url } from '../../lib/paths';
-import { getResearch, topicById, topicChildren, topicNotes, topicPaths } from '../../lib/research';
+import { getResearch, noteKinds, topicById, topicChildren, topicNotes, topicPaths } from '../../lib/research';
 
 export function getStaticPaths() {
   return [...topicById.values()].map((topic) => ({ params: { id: topic.id }, props: { topic } }));
@@ -29,8 +29,12 @@ const children = topicChildren(topic.id);
   </section>}
   <section aria-labelledby="tag-notes">
     <h2 id="tag-notes">관련 노트 {matchingNotes.length}편</h2>
-    {matchingNotes.length ? (
-      <ul>{matchingNotes.map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
-    ) : <p>연결된 노트가 없습니다.</p>}
+    {matchingNotes.length ? Object.entries(noteKinds).map(([kind, label]) => {
+      const entries = matchingNotes.filter(({ data }) => data.kind === kind);
+      return entries.length > 0 && <>
+        <h3>{label}</h3>
+        <ul>{entries.map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
+      </>;
+    }) : <p>연결된 노트가 없습니다.</p>}
   </section>
 </Site>

@@ -51,7 +51,8 @@ li + li { margin-top: 0.24em; }
 .note-brief thead { background: #f3f5f7; }
 .note-brief tbody th { width: 25%; font-weight: 600; }
 
-.note-parent { margin: 0 0 0.55rem; color: #525c69; font-size: 0.82rem; }
+.note-parent, .note-kind { margin: 0 0 0.35rem; color: #525c69; font-size: 0.82rem; }
+.connection-reason { color: #525c69; }
 .note-header { border-bottom: 1px solid #dde1e6; margin-bottom: 1.15rem; }
 .note-links { margin-top: 1.5rem; }
 .note-links h2 { font-size: 1rem; }
@@ -140,7 +141,7 @@ button:focus-visible, select:focus-visible { outline: 2px solid #245588; outline
   p { orphans: 2; widows: 2; }
   .note-brief { break-inside: avoid; margin-bottom: 0.8rem; }
   .note-tags { margin-bottom: 0.45rem; }
-  .note-source-jump, .source-preview, .citation-locations button, .branch-summary { display: none; }
+  .note-source-jump, .source-preview, .citation-locations button, .branch-summary, .connection-reason { display: none; }
   .note-links { margin-top: 0.8rem; }
   .note-links h2, .note-source h2 { font-size: 11pt; }
   .note-source { break-inside: avoid; margin-top: 0.8rem; }

@@ -1,18 +1,25 @@
 ---
 import Site from '../layouts/Site.astro';
 import NoteBranch from '../components/NoteBranch.astro';
-import { getResearch } from '../lib/research';
+import { getResearch, noteKinds } from '../lib/research';
 
 const { notes, orderedReadings, parentsById } = await getResearch();
 const readingRank = new Map([...orderedReadings.keys()].map((id, rank) => [id, rank]));
 const roots = notes.filter(({ id }) => !parentsById.get(id)!.length);
 roots.sort((a, b) =>
-  (readingRank.get(a.id) ?? notes.length) - (readingRank.get(b.id) ?? notes.length),
+  (readingRank.get(a.id) ?? notes.length) - (readingRank.get(b.id) ?? notes.length) ||
+  (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER),
 );
 ---
 <Site title="연구 노트">
   <h1>연구 노트</h1>
-  <ol class="note-index">
-    {roots.map(({ id }) => <NoteBranch id={id} />)}
-  </ol>
+  {Object.entries(noteKinds).map(([kind, label]) => {
+    const entries = roots.filter(({ data }) => data.kind === kind);
+    return entries.length > 0 && <section aria-labelledby={`${kind}-notes`}>
+      <h2 id={`${kind}-notes`}>{kind === 'literature' ? label : '관점별 연구 노트'}</h2>
+      <ol class="note-index">
+        {entries.map(({ id }) => <NoteBranch id={id} showSummary={kind === 'research'} />)}
+      </ol>
+    </section>;
+  })}
 </Site>

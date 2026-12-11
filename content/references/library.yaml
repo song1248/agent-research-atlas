@@ -41,8 +41,9 @@
   authors: "Matthew Brehmer, Tamara Munzner"
   venue: "IEEE Transactions on Visualization and Computer Graphics"
   year: 2013
-  url: "https://pubmed.ncbi.nlm.nih.gov/24051804/"
+  url: "https://faculty.cc.gatech.edu/~stasko/4460/Reading/brehmer-infovis13.pdf"
   doi: "10.1109/TVCG.2013.124"
+  preview: true
 - id: munzner-2014
   title: "Visualization Analysis and Design"
   authors: "Tamara Munzner"
@@ -98,6 +99,14 @@
   year: 1987
   url: https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf
   doi: 10.1016/S0364-0213(87)80026-5
+  preview: true
+- id: park-2023
+  title: "Generative Agents: Interactive Simulacra of Human Behavior"
+  authors: "Joon Sung Park, Joseph C. O’Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, Michael S. Bernstein"
+  venue: "UIST ’23"
+  year: 2023
+  doi: "10.1145/3586183.3606763"
+  url: "https://arxiv.org/pdf/2304.03442"
   preview: true
 - id: pirolli-card-1999
   title: Information Foraging

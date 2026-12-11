@@ -51,6 +51,7 @@ export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
   }
 });
 export type Topic = (typeof topics)[number];
+export const noteKinds = { literature: '문헌 노트', research: '연구 노트' } as const;
 export const topicFacets = [
   { id: 'concept', title: '연구 주제' },
   { id: 'subject', title: '분야' },

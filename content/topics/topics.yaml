@@ -148,6 +148,11 @@
   facet: purpose
   parents: [understand]
   description: 여러 결과의 공통점과 차이를 확인한다.
+- id: agent-memory
+  title: 에이전트 메모리
+  facet: concept
+  parents: [representation]
+  description: 여러 작업에 걸쳐 관찰, 판단, 변경 이력을 기록하고 다시 찾는다.
 - id: explore
   title: 자료 찾기
   facet: purpose

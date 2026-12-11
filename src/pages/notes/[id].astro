@@ -4,7 +4,7 @@ import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
 import NoteBranch from '../../components/NoteBranch.astro';
 import SourcePreview from '../../components/SourcePreview.astro';
-import { citationById, getResearch, isPdfLocation, links, topicById, topicFacets, topicPaths } from '../../lib/research';
+import { citationById, getResearch, isPdfLocation, links, noteKinds, topicById, topicFacets, topicPaths } from '../../lib/research';
 import { noteUrl } from '../../lib/paths';
 
 export async function getStaticPaths() {
@@ -20,7 +20,13 @@ const parents = parentsById.get(id)!;
 const children = childrenById.get(id)!;
 const related = links.filter(({ source, target, relation }) =>
   relation !== 'part_of' && (source.post === id || target.post === id),
-);
+).map(({ source, target, reason }) => {
+  const other = source.post === id ? target : source;
+  const { kind, title } = byId.get(other.post)!.data;
+  return { kind, title, href: noteUrl(other.post, other.anchor), reason };
+});
+const sameKind = related.filter(({ kind }) => kind === data.kind);
+const crossKind = related.filter(({ kind }) => kind !== data.kind);
 
 const citationLinks = data.sources.map(({ id, locations }) => {
   const source = citationById.get(id)!;
@@ -43,6 +49,7 @@ const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ p
   <div class="note-workspace">
     <article class="note">
       <header class="note-header">
+        <p class="note-kind">{noteKinds[data.kind]}</p>
         <h1>{data.title}</h1>
         <dl class="note-tags" aria-label="노트 태그">
           {topicFacets.map(({ id: facet, title }) => <>
@@ -83,13 +90,18 @@ const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ p
           {children.map((child) => <NoteBranch id={child} parent={id} showSummary />)}
         </ol>
       </section>}
-      {related.length > 0 && <section class="note-links" aria-labelledby="related-notes">
+      {sameKind.length > 0 && <section class="note-links" aria-labelledby="related-notes">
         <h2 id="related-notes">연결 노트</h2>
         <ul>
-          {related.map(({ source, target }) => {
-            const other = source.post === id ? target : source;
-            return <li><a href={noteUrl(other.post, other.anchor)}>{byId.get(other.post)!.data.title}</a></li>;
-          })}
+          {sameKind.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}
+        </ul>
+      </section>}
+      {crossKind.length > 0 && <section class="note-links" aria-labelledby="research-connections">
+        <h2 id="research-connections">{data.kind === 'research' ? '근거 문헌 노트' : '이 문헌을 참고한 연구 노트'}</h2>
+        <ul>
+          {crossKind.map(({ href, title, reason }) => (
+            <li><a href={href}>{title}</a> <small class="connection-reason">{reason}</small></li>
+          ))}
         </ul>
       </section>}
       <section class="note-source" aria-labelledby="references">
