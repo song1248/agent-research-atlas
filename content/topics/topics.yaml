@@ -48,3 +48,118 @@
   facet: concept
   parents: [human-ai-interaction]
   description: AI의 제안을 받아들이거나 독립적으로 검증하는 판단.
+- id: information-work
+  title: 정보 분석과 탐색
+  facet: subject
+  parents: [hci]
+  description: 자료를 수집하고 근거를 분석하는 연구.
+- id: visual-analytics
+  title: 시각 분석
+  facet: subject
+  parents: [hci]
+  description: 정보 표현을 통해 탐색, 비교, 판단을 돕는 연구.
+- id: interactive-ai
+  title: 대화형 AI
+  facet: subject
+  parents: [hci]
+  description: AI 도구에서 사용자가 개입하고 결과를 검토하는 연구.
+- id: encodon
+  title: 스키마와 기록
+  facet: concept
+  parents: [representation]
+  description: 자료를 어떤 틀에 두고 어떤 값과 관계를 남길지 다룬다.
+- id: learning-loop
+  title: 학습 루프
+  facet: concept
+  parents: [sensemaking]
+  description: 자료를 정리하며 틀을 만들고 다시 고치는 과정.
+- id: hypothesis-review
+  title: 가설 검토
+  facet: concept
+  parents: [learning-loop]
+  description: 여러 설명을 가르는 근거를 찾고 판단을 갱신하는 방법.
+- id: data-extraction
+  title: 자료 추출
+  facet: concept
+  parents: [retrieval]
+  description: 필요한 원문을 찾고 해당 구간의 값을 기록하는 작업.
+- id: deadline
+  title: 마감과 초기 투자
+  facet: concept
+  parents: [cost]
+  description: 준비 비용과 마감 전까지 얻을 결과를 비교한다.
+- id: recurring-work
+  title: 반복 과제
+  facet: concept
+  parents: [cost]
+  description: 여러 회차에서 생기는 시간당 이득과 검토 비용을 다룬다.
+- id: information-foraging
+  title: 정보 채집
+  facet: concept
+  parents: [retrieval, cost]
+  description: 자료의 가치와 이동 비용에 따라 어디서 얼마나 탐색할지 정한다.
+- id: external-cognition
+  title: 외부 인지
+  facet: concept
+  parents: [representation]
+  description: 화면이나 종이가 기억, 탐색, 비교에 드는 일을 어떻게 바꾸는지 다룬다.
+- id: task-abstraction
+  title: 과업 추상화
+  facet: concept
+  parents: [visualization]
+  description: 실제 작업을 목적, 방법, 입력과 출력으로 표현한다.
+- id: design-validation
+  title: 설계 검증
+  facet: concept
+  parents: [visualization]
+  description: 문제, 데이터, 표현, 구현의 적절성을 각각 확인한다.
+- id: information-space
+  title: 정보 공간 구성
+  facet: concept
+  parents: [representation, retrieval]
+  description: 후보와 비교 기준을 펼쳐 다음 탐색으로 연결한다.
+- id: output-comparison
+  title: AI 답변 비교
+  facet: concept
+  parents: [visualization, human-ai-interaction]
+  description: 여러 답변의 공통점, 불일치, 근거의 출처를 비교한다.
+- id: interaction-cost
+  title: 개입의 비용
+  facet: concept
+  parents: [initiative, cost]
+  description: 시스템의 실행, 질문, 대기가 사용자의 작업에 주는 영향을 비교한다.
+- id: correction
+  title: 오류 수정
+  facet: concept
+  parents: [human-ai-interaction]
+  description: 잘못된 결과나 가정을 알아내고 수정하는 기능.
+- id: cognitive-forcing
+  title: 인지적 강제
+  facet: concept
+  parents: [reliance]
+  description: AI 조언을 따르기 전에 사용자가 판단할 기회를 만드는 설계.
+- id: task-decomposition
+  title: 과업 분해
+  facet: concept
+  parents: [initiative, correction]
+  description: 가정, 계획, 실행 중 어디를 확인하고 바꿀지 정한다.
+- id: compare
+  title: 비교하기
+  facet: purpose
+  parents: [understand]
+  description: 여러 결과의 공통점과 차이를 확인한다.
+- id: explore
+  title: 자료 찾기
+  facet: purpose
+  parents: [understand]
+  description: 검토에 필요한 자료와 다음 탐색 대상을 찾는다.
+- id: verify
+  title: 근거 확인하기
+  facet: purpose
+  parents: [decide]
+  description: 원문에서 주장과 판단의 근거를 확인한다.
+- id: steer
+  title: 작업 방향 바꾸기
+  facet: purpose
+  parents: [decide]
+  description: 다음 행동을 고르거나 잘못된 가정과 결과를 수정한다.

@@ -81,3 +81,24 @@
   year: 2024
   url: "https://advait.org/files/kazemitabaar_2024_steering.pdf"
   doi: "10.1145/3654777.3676345"
+- id: larkin-simon-1987
+  title: Why a Diagram Is (Sometimes) Worth Ten Thousand Words
+  authors: Jill H. Larkin, Herbert A. Simon
+  venue: Cognitive Science 11(1), 65–100
+  year: 1987
+  url: https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf
+  doi: 10.1016/S0364-0213(87)80026-5
+- id: pirolli-card-1999
+  title: Information Foraging
+  authors: Peter Pirolli, Stuart Card
+  venue: Psychological Review 106(4), 643–675
+  year: 1999
+  url: https://doi.org/10.1037/0033-295X.106.4.643
+  doi: 10.1037/0033-295X.106.4.643
+- id: munzner-2009
+  title: A Nested Model for Visualization Design and Validation
+  authors: Tamara Munzner
+  venue: IEEE Transactions on Visualization and Computer Graphics
+  year: 2009
+  url: https://vis.csail.mit.edu/classes/6.859/readings/pdfs/Munzner-ANestedModelForVisualizationDesignAndValidation.pdf
+  doi: 10.1109/TVCG.2009.111

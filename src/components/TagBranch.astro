@@ -1,0 +1,16 @@
+---
+import TagBranch from './TagBranch.astro';
+import { tagUrl } from '../lib/paths';
+import { topicChildren, type Topic } from '../lib/research';
+
+interface Props { topic: Topic; counts: Map<string, number>; }
+const { topic, counts } = Astro.props;
+const children = topicChildren(topic.id);
+---
+<li>
+  <a href={tagUrl(topic.id)}>{topic.title}</a>
+  <small class="tag-count">{counts.get(topic.id)}편</small>
+  {children.length > 0 && <ul>
+    {children.map((child) => <TagBranch topic={child} counts={counts} />)}
+  </ul>}
+</li>

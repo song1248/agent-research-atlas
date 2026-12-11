@@ -21,12 +21,14 @@ const indexNotes = [
   <ol class="note-index">
     {indexNotes.map(({ id, data }) => {
       const area = orderedReadings.get(id);
-      const source = area ? citationById.get(data.sources[0]) : undefined;
+      const source = area ? citationById.get(data.sources[0].id) : undefined;
       const children = [...new Set(parts.filter(({ target }) => target.post === id).map(({ source }) => source.post))];
       return (
         <li>
-          <a href={noteUrl(id)}>{source ? `${source.title} (${source.year})` : data.title}</a>
-          {area && <small class="reading-area">{area}</small>}
+          <a href={noteUrl(id)}>{data.title}</a>
+          {area && <small class="reading-area">
+            {area}{source && <> · <span lang="en">{source.title} ({source.year})</span></>}
+          </small>}
           {children.length > 0 && <ul>
             {children.map((child) => <li><a href={noteUrl(child)}>{byId.get(child)!.data.title}</a></li>)}
           </ul>}

@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro';
+import TagPath from '../../components/TagPath.astro';
+import { noteUrl, tagUrl, url } from '../../lib/paths';
+import { getResearch, topicById, topicChildren, topicNotes, topicPaths } from '../../lib/research';
+
+export function getStaticPaths() {
+  return [...topicById.values()].map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+
+const { topic } = Astro.props;
+const { notes } = await getResearch();
+const matchingNotes = topicNotes(topic, notes);
+const paths = topicPaths(topic);
+const children = topicChildren(topic.id);
+---
+<Site title={topic.title} description={topic.description}>
+  <p class="note-parent"><a href={url('tags/')}>태그 트리</a></p>
+  <h1>{topic.title}</h1>
+  <p>{topic.description}</p>
+  {topic.parents.length > 0 && <nav class="tag-trails" aria-label="상위 태그 경로">
+    {paths.map((path) => <TagPath path={path.slice(0, -1)} />)}
+  </nav>}
+  {children.length > 0 && <section aria-labelledby="child-tags">
+    <h2 id="child-tags">하위 태그</h2>
+    <ul>
+      {children.map((child) => <li><a href={tagUrl(child.id)}>{child.title}</a></li>)}
+    </ul>
+  </section>}
+  <section aria-labelledby="tag-notes">
+    <h2 id="tag-notes">관련 노트 {matchingNotes.length}편</h2>
+    {matchingNotes.length ? (
+      <ul>{matchingNotes.map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
+    ) : <p>연결된 노트가 없습니다.</p>}
+  </section>
+</Site>

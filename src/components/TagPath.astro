@@ -1,0 +1,11 @@
+---
+import { tagUrl } from '../lib/paths';
+import type { Topic } from '../lib/research';
+
+interface Props { path: Topic[]; }
+const { path } = Astro.props;
+---
+<span class="tag-path">{path.map((tag, index) => <>
+  {index > 0 && <span class="tag-separator" aria-hidden="true"> / </span>}
+  <a href={tagUrl(tag.id)}>{tag.title}</a>
+</>)}</span>

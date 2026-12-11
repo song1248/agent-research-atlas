@@ -9,7 +9,17 @@ tags:
   subject: [hci]
   concept: [sensemaking]
   purpose: [understand]
-sources: []
+brief:
+  columns: [핵심 항목, 요점]
+  rows:
+    - [개념, 먼저 알아야 할 핵심]
+    - [사례, 실제로 적용하는 방법]
+sources:
+  - id: russell-1993
+    locations:
+      - label: "pp. 270–271 · 그림 4"
+        usedFor: "세 학습 루프의 정의"
+        page: 3
 ---
 
 어떤 질문을 다루는지 구체적인 상황에서 시작한다.

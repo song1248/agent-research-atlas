@@ -1,20 +1,37 @@
 ---
-title: 학습 루프와 잔여
+title: "자료가 분류에 맞지 않을 때 기준을 어떻게 고칠까"
 summary: 자료를 채우면서 드러난 예외와 빈틈이 표상을 바꾸는 과정을 살펴본다.
 type: concept
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-11
 tags:
-  subject: [hci]
-  concept: [sensemaking, representation]
-  purpose: [understand]
-sources: [russell-1993]
-sourceLocation: pp. 270–272, 그림 4–5
-sourcePage: 3
+  subject: [information-work]
+  concept: [learning-loop, representation]
+  purpose: [verify]
+brief:
+  columns: ["발견한 문제", "다음 행동"]
+  rows:
+    - ["기존 범주로 설명하기 어려움", "빠진 조건을 찾고 범주를 나누거나 합친다."]
+    - ["필요한 자료가 빠짐", "항목을 유지하고 원문이나 부록을 찾는다."]
+    - ["기록한 항목이 쓰이지 않음", "다음 검토에서도 그 항목이 필요한지 확인한다."]
+sources:
+  - id: russell-1993
+    locations:
+      - label: "pp. 270–271 · 그림 4"
+        usedFor: "생성, 자료 채우기, 표상 전환의 세 루프와 잔여"
+        page: 3
+      - label: "pp. 271–272 · 그림 5"
+        usedFor: "여러 분석 과제에서 반복이 나타나는 방식"
+        page: 4
+  - id: pirolli-card-2005
+    locations:
+      - label: "§2.2 · 그림 2"
+        usedFor: "가설을 세운 뒤 원자료로 돌아가는 분석 흐름"
+        page: 3
 ---
 
-여러 에이전트가 조사한 결과를 표에 넣는데, 한 보고서는 효과가 있다고 결론 내리고 다른 보고서는 같은 근거를 들어 효과를 확인하기 어렵다고 쓴다. 두 보고서에 공통으로 나타나는 연구 이름과 결론은 쉽게 기록할 수 있다. 결론이 갈린 이유는 표가 무엇을 담도록 만들어졌는지에 따라 드러나거나 사라진다. 이런 작업에서 표의 빈칸과 어긋나는 항목을 살피는 일은 자료 검토를 넘어 질문을 다듬는 일이 된다.
+두 에이전트가 같은 연구를 읽고도 서로 다른 결론을 냈다고 하자. 결과만 적으면 왜 의견이 갈렸는지 알기 어렵다. 표본이나 실험 조건을 나눠 적으면 차이가 보일 수 있다. Russell 등의 학습 루프는 이렇게 자료를 분류해 보다가, 처음에 정한 분류 기준을 고치는 과정을 설명한다.
 
 자료를 표상에 넣었을 때 생긴 잔여는 표상을 수정해야 할 지점을 알려준다. [¶](#claim-residue)
 

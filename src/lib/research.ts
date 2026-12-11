@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import topicsRaw from '../../content/topics/topics.yaml?raw';
@@ -49,7 +49,12 @@ export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
     throw new Error(`links.jsonl:${index + 1} — ${error}`);
   }
 });
-type Topic = (typeof topics)[number];
+export type Topic = (typeof topics)[number];
+export const topicFacets = [
+  { id: 'concept', title: '연구 주제' },
+  { id: 'subject', title: '분야' },
+  { id: 'purpose', title: '목적' },
+] as const;
 
 function mapById<T extends { id: string }>(entries: T[], label: string) {
   const map = new Map(entries.map((entry) => [entry.id, entry]));
@@ -57,7 +62,7 @@ function mapById<T extends { id: string }>(entries: T[], label: string) {
   return map;
 }
 
-const topicById = mapById(topics, '태그');
+export const topicById = mapById(topics, '태그');
 export const citationById = mapById(references, '문헌');
 
 function checkTopicParents(topic: Topic, ancestors = new Set<string>()) {
@@ -73,6 +78,27 @@ function checkTopicParents(topic: Topic, ancestors = new Set<string>()) {
 }
 topics.forEach((topic) => checkTopicParents(topic));
 
+export const topicChildren = (id: string) => topics.filter(({ parents }) => parents.includes(id));
+export const topicRoots = (facet: Topic['facet']) =>
+  topics.filter((topic) => topic.facet === facet && !topic.parents.length);
+
+export function topicPaths(topic: Topic): Topic[][] {
+  return topic.parents.length
+    ? topic.parents.flatMap((id) => topicPaths(topicById.get(id)!).map((path) => [...path, topic]))
+    : [[topic]];
+}
+
+export function topicNotes(topic: Topic, notes: CollectionEntry<'notes'>[]) {
+  const descendants = new Set<string>();
+  function visit(id: string) {
+    if (descendants.has(id)) return;
+    descendants.add(id);
+    topicChildren(id).forEach((child) => visit(child.id));
+  }
+  visit(topic.id);
+  return notes.filter(({ data }) => data.tags[topic.facet].some((id) => descendants.has(id)));
+}
+
 const noteData = getCollection('notes').then((entries) => {
   const notes = entries.sort((a, b) =>
     b.data.updated.valueOf() - a.data.updated.valueOf() || a.id.localeCompare(b.id),
@@ -87,8 +113,19 @@ const noteData = getCollection('notes').then((entries) => {
         }
       }
     }
-    for (const id of note.data.sources) {
-      if (!citationById.has(id)) throw new Error(`${note.id}: 알 수 없는 문헌 ${id}`);
+    const sourceIds = new Set<string>();
+    for (const { id, locations } of note.data.sources) {
+      const source = citationById.get(id);
+      if (!source) throw new Error(`${note.id}: 알 수 없는 문헌 ${id}`);
+      if (sourceIds.has(id)) throw new Error(`${note.id}: 문헌 중복 ${id}`);
+      sourceIds.add(id);
+      for (const location of locations) {
+        const target = new URL(location.url ?? source.url);
+        if (location.page && !target.pathname.toLowerCase().includes('.pdf') &&
+            !target.pathname.startsWith('/pdf/')) {
+          throw new Error(`${note.id}: ${id}의 쪽 번호는 PDF 주소와 함께 사용하세요.`);
+        }
+      }
     }
   }
   const edgeKeys = new Set<string>();

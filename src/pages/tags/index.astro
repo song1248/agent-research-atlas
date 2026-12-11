@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import TagBranch from '../../components/TagBranch.astro';
+import { getResearch, topicById, topicFacets, topicNotes, topicRoots } from '../../lib/research';
+
+const { notes } = await getResearch();
+const counts = new Map([...topicById.values()].map((topic) => [topic.id, topicNotes(topic, notes).length]));
+---
+<Site title="태그 트리">
+  <h1>태그 트리</h1>
+  {topicFacets.map(({ id, title }) => (
+    <section aria-labelledby={`facet-${id}`}>
+      <h2 id={`facet-${id}`}>{title}</h2>
+      <ul class="tag-tree">
+        {topicRoots(id).map((topic) => <TagBranch topic={topic} counts={counts} />)}
+      </ul>
+    </section>
+  ))}
+</Site>
