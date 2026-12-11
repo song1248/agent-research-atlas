@@ -1,54 +1,7 @@
-- id: baddeley-1992
-  title: Working Memory
-  authors: Alan Baddeley
-  venue: Science
-  year: 1992
-  url: https://doi.org/10.1126/science.1736359
-- id: sweller-1988
-  title: "Cognitive Load During Problem Solving: Effects on Learning"
-  authors: John Sweller
-  venue: Cognitive Science
-  year: 1988
-  url: https://doi.org/10.1207/s15516709cog1202_4
-- id: scaife-rogers-1996
-  title: "External Cognition: How Do Graphical Representations Work?"
-  authors: Mike Scaife · Yvonne Rogers
-  venue: International Journal of Human–Computer Studies
-  year: 1996
-  url: https://doi.org/10.1006/ijhc.1996.0048
-- id: pirolli-card-2005
-  title: The Sensemaking Process and Leverage Points for Analyst Technology as Identified Through Cognitive Task Analysis
-  authors: Peter Pirolli · Stuart Card
-  venue: International Conference on Intelligence Analysis
-  year: 2005
-  url: https://andymatuschak.org/files/papers/Pirolli%2C%20Card%20-%202005%20-%20The%20sensemaking%20process%20and%20leverage%20points%20for%20analyst%20technology%20as.pdf
-- id: selenite-2024
-  title: "Selenite: Scaffolding Online Sensemaking with Comprehensive Overviews Elicited from Large Language Models"
-  authors: Michael Xieyang Liu 외
-  venue: CHI
-  year: 2024
-  url: https://doi.org/10.1145/3613904.3642149
-- id: gero-2024
-  title: Supporting Sensemaking of Large Language Model Outputs at Scale
-  authors: Katy Ilonka Gero 외
-  venue: CHI
-  year: 2024
-  url: https://doi.org/10.1145/3613904.3642139
-- id: task-decomposition-2024
-  title: Improving Steering and Verification in AI-Assisted Data Analysis with Interactive Task Decomposition
-  authors: Majeed Kazemitabaar 외
-  venue: UIST
-  year: 2024
-  url: https://www.microsoft.com/en-us/research/publication/improving-steering-and-verification-in-ai-assisted-data-analysis-with-interactive-task-decomposition/
-- id: memgpt-2023
-  title: "MemGPT: Towards LLMs as Operating Systems"
-  authors: Charles Packer 외
-  venue: arXiv 프리프린트
-  year: 2023
-  url: https://arxiv.org/abs/2310.08560
-- id: prov-dm-2013
-  title: "PROV-DM: The PROV Data Model"
-  authors: Luc Moreau · Paolo Missier (편집)
-  venue: W3C Recommendation
-  year: 2013
-  url: https://www.w3.org/TR/prov-dm/
+- id: russell-1993
+  title: The Cost Structure of Sensemaking
+  authors: Daniel M. Russell, Mark J. Stefik, Peter Pirolli, Stuart K. Card
+  venue: INTERCHI ’93
+  year: 1993
+  doi: 10.1145/169059.169209
+  url: https://www.markstefik.com/wp-content/uploads/2014/04/1993-Cost-Structure-of-Sensemaking.pdf

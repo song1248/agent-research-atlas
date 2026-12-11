@@ -4,19 +4,7 @@ import { parse } from 'yaml';
 import topicsRaw from '../../content/topics/topics.yaml?raw';
 import referencesRaw from '../../content/references/library.yaml?raw';
 import linksRaw from '../../content/relations/links.jsonl?raw';
-import pathsRaw from '../../content/paths/curriculum.yaml?raw';
 
-export const types = {
-  concept: '개념', principle: '원리', method: '방법', evidence: '근거', synthesis: '종합',
-};
-export const statuses = {
-  seed: '탐색', developing: '작성 중', reviewed: '원저 검토', mature: '정리 완료', revising: '수정 중',
-};
-export const facets = { subject: '분야', concept: '개념', purpose: '목적' };
-export const relations = {
-  explains: '상세 설명', requires: '선행 지식', extends: '확장 연구', applies: '적용 사례',
-  supports: '뒷받침 근거', contradicts: '상충 근거', compares: '비교', part_of: '상위 포스트',
-};
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const topicSchema = z.object({
   id: slug,
@@ -32,6 +20,7 @@ const citationSchema = z.object({
   venue: z.string(),
   year: z.number().int(),
   url: z.url().refine((value) => value.startsWith('https://')),
+  doi: z.string().optional(),
 });
 const endpointSchema = z.object({
   post: slug,
@@ -45,16 +34,8 @@ const relationSchema = z.object({
   relation: z.enum(['explains', 'requires', 'extends', 'applies', 'supports', 'contradicts', 'compares', 'part_of']),
   reason: z.string().min(1),
 });
-const pathSchema = z.object({
-  id: slug,
-  title: z.string(),
-  description: z.string(),
-  items: z.array(z.object({ title: z.string(), note: slug.optional() })).min(1),
-});
-
-export const topics = z.array(topicSchema).parse(parse(topicsRaw));
-export const references = z.array(citationSchema).parse(parse(referencesRaw));
-export const curriculum = z.array(pathSchema).parse(parse(pathsRaw));
+const topics = z.array(topicSchema).parse(parse(topicsRaw));
+const references = z.array(citationSchema).parse(parse(referencesRaw));
 export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
   if (!line.trim()) return [];
   try {
@@ -63,8 +44,7 @@ export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
     throw new Error(`links.jsonl:${index + 1} — ${error}`);
   }
 });
-export type Relation = (typeof links)[number];
-export type Topic = (typeof topics)[number];
+type Topic = (typeof topics)[number];
 
 function mapById<T extends { id: string }>(entries: T[], label: string) {
   const map = new Map(entries.map((entry) => [entry.id, entry]));
@@ -72,9 +52,8 @@ function mapById<T extends { id: string }>(entries: T[], label: string) {
   return map;
 }
 
-export const topicById = mapById(topics, '태그');
+const topicById = mapById(topics, '태그');
 export const citationById = mapById(references, '문헌');
-mapById(curriculum, '학습 모듈');
 
 function checkTopicParents(topic: Topic, ancestors = new Set<string>()) {
   if (ancestors.has(topic.id)) throw new Error(`태그 계층 순환: ${topic.id}`);
@@ -122,19 +101,8 @@ const noteData = getCollection('notes').then((entries) => {
     if (edgeKeys.has(key) || from === to) throw new Error(`연결 중복 또는 자기 연결: ${key}`);
     edgeKeys.add(key);
   }
-  for (const module of curriculum) {
-    for (const entry of module.items) {
-      if (entry.note && !byId.has(entry.note)) {
-        throw new Error(`${module.id}: 연결할 노트 없음: ${entry.note}`);
-      }
-    }
-  }
   return { notes, byId };
 });
 
 export const getResearch = () => noteData;
-export const dateISO = (date: Date) => date.toISOString().slice(0, 10);
-export const childrenOf = (id: string) => topics.filter((topic) => topic.parents.includes(id));
-export function topicFamily(id: string): Set<string> {
-  return new Set([id, ...childrenOf(id).flatMap((topic) => [...topicFamily(topic.id)])]);
-}
+const dateISO = (date: Date) => date.toISOString().slice(0, 10);

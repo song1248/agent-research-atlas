@@ -1,4 +1,4 @@
-// Markdown and MDX both parse [¶](#claim-id) as an ordinary inline link.
+// Markdown parses [¶](#claim-id) as an ordinary inline link.
 // Published pages use that marker to give the enclosing statement a stable ID.
 export default function claimAnchors() {
   return (tree, file) => {

@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const notes = defineCollection({
-  loader: glob({ pattern: '*.{md,mdx}', base: './content/notes' }),
+  loader: glob({ pattern: '*.md', base: './content/notes' }),
   schema: z.object({
     title: z.string().min(1),
     summary: z.string().min(1),
@@ -17,7 +17,8 @@ const notes = defineCollection({
       purpose: z.array(z.string()).min(1),
     }),
     sources: z.array(z.string()).default([]),
-    keywords: z.array(z.string()).default([]),
+    sourceLocation: z.string().optional(),
+    sourcePage: z.number().int().positive().optional(),
   }).refine(({ created, updated }) => updated >= created, {
     message: '수정일은 작성일 이후여야 합니다.',
     path: ['updated'],
