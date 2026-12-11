@@ -151,7 +151,10 @@ export function connectEvidence(
     const block = anchor.closest<HTMLElement>('p, h2, h3, li') ?? anchor;
     const reveal = () => openSource(block, anchor, [entry]);
     bindLink(anchor, reveal);
-    if (anchor.id) inlineLinks.set(anchor.id, reveal);
+    if (anchor.id) {
+      anchor.href = `#${anchor.id}`;
+      inlineLinks.set(anchor.id, reveal);
+    }
   }
 
   function openLinkedSource() {

@@ -188,7 +188,7 @@ form .reader-actions { margin-top: 0.55rem; }
 ::highlight(atlas-comments) { background: #e5f0ff; text-decoration: underline #6b8ebd; }
 ::highlight(atlas-active) { background: #cde2fd; }
 
-@media screen and (min-width: 68rem) {
+@media screen and (min-width: 60rem) {
   body:has(.reader-panel:not([hidden])) { max-width: 85rem; }
   .note-workspace:has(.reader-panel:not([hidden])) {
     display: grid;
@@ -199,7 +199,7 @@ form .reader-actions { margin-top: 0.55rem; }
   .reader-panel { position: sticky; top: 1rem; max-height: calc(100dvh - 3rem); overflow: auto; }
 }
 
-@media screen and (max-width: 67.999rem) {
+@media screen and (max-width: 59.999rem) {
   .note-workspace:has(.reader-panel:not([hidden])) { padding-bottom: 50dvh; }
   .reader-panel {
     position: fixed;
