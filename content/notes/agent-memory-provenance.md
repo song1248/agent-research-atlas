@@ -21,6 +21,7 @@ sources:
   - id: russell-1993
     locations:
       - label: "p. 269 · 그림 1 · 실제 부품 기록"
+        anchor: printer-record
         claims: [claim-memory-provenance]
         usedFor: "스키마와 자료를 채운 기록의 구분"
         page: 1
@@ -28,6 +29,7 @@ sources:
   - id: pirolli-card-2005
     locations:
       - label: "§2.2 · 그림 2"
+        anchor: analysis-loop
         claims: [claim-memory-provenance]
         usedFor: "추출한 증거와 잠정 가설 사이의 되먹임"
         page: 3
@@ -35,11 +37,13 @@ sources:
   - id: park-2023
     locations:
       - label: "§4.1 · 최근성, 중요도, 관련성으로 인출"
+        anchor: retrieval
         claims: [claim-memory-provenance]
         usedFor: "메모리 스트림, 최근성·중요도·관련성 기반 인출"
         page: 9
         pdfTop: 364
       - label: "§4.2 · 그림 7 · 성찰에 인용한 기억"
+        anchor: reflection
         claims: [claim-memory-provenance]
         usedFor: "성찰을 만들 때 사용된 이전 메모리로 이어지는 포인터"
         page: 10
@@ -50,7 +54,7 @@ sources:
 
 ## 문헌에서 가져온 단서
 
-Russell 등의 스키마와 엔코돈은 필요한 속성의 틀과 실제 기록을 나눈다. Pirolli와 Card는 원문에서 추출한 증거와 잠정 가설을 각각 다루고 그 사이의 되먹임을 묘사했다. Park 등의 Generative Agents에서는 여러 경험을 메모리 스트림에 저장하고 관련성·최근성·중요도로 불러온다. 상위 수준의 성찰에는 이를 만든 기억의 포인터가 남는다. Park 등의 평가는 사회적 시뮬레이션을 다루며, 이 노트에서 제안하는 사람의 정정 기록과 재검토 성과는 별도로 검증해야 한다. [기록 단위](../sensemaking-representation/#claim-schema-and-encodon) · [증거와 가설](../analyst-sensemaking-2005/#claim-main)
+Russell 등의 [스키마와 엔코돈](#source-printer-record)은 필요한 속성의 틀과 실제 기록을 나눈다. Pirolli와 Card는 원문에서 [추출한 증거와 잠정 가설](#source-analysis-loop)을 각각 다루고 그 사이의 되먹임을 묘사했다. Park 등의 Generative Agents에서는 여러 경험을 메모리 스트림에 저장하고 [관련성·최근성·중요도로 불러온다](#source-retrieval). 상위 수준의 성찰에는 [이를 만든 기억의 포인터](#source-reflection)가 남는다. Park 등의 평가는 사회적 시뮬레이션을 다루며, 이 노트에서 제안하는 사람의 정정 기록과 재검토 성과는 별도로 검증해야 한다. [기록 단위](../sensemaking-representation/#claim-schema-and-encodon) · [증거와 가설](../analyst-sensemaking-2005/#claim-main)
 
 ## 설계 제안
 

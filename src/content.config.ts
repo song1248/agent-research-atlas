@@ -6,10 +6,12 @@ const text = z.string().trim().min(1);
 const pair = z.tuple([text, text]);
 const httpsUrl = z.url().refine((value) => value.startsWith('https://'));
 const sourceLocation = z.object({
+  anchor: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
   label: text,
   usedFor: text,
   page: z.number().int().positive().optional(),
   pdfTop: z.number().int().nonnegative().optional(),
+  fitPage: z.boolean().optional(),
   excerpt: text.optional(),
   url: httpsUrl.optional(),
   claims: z.array(text.regex(/^claim-[a-z0-9]+(?:-[a-z0-9]+)*$/)).default([]),
@@ -17,6 +19,9 @@ const sourceLocation = z.object({
 }).refine(({ page, pdfTop }) => pdfTop === undefined || page !== undefined, {
   path: ['pdfTop'],
   message: 'PDF 위치에는 페이지 번호가 필요합니다.',
+}).refine(({ page, pdfTop, fitPage }) => !fitPage || (page !== undefined && pdfTop === undefined), {
+  path: ['fitPage'],
+  message: '한 페이지 보기는 페이지 번호만 지정할 때 사용할 수 있습니다.',
 });
 
 const notes = defineCollection({

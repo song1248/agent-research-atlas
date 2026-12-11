@@ -90,7 +90,7 @@ export function startReader() {
     annotationsView.hidden = view !== 'annotations';
     evidenceView.hidden = view !== 'evidence';
     if (view === 'annotations') evidence.close();
-    heading.textContent = view === 'annotations' ? '내 주석' : '이 문단의 근거';
+    heading.textContent = view === 'annotations' ? '내 주석' : '원문';
     panel.hidden = false;
     heading.focus({ preventScroll: true });
   }

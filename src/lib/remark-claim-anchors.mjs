@@ -1,10 +1,18 @@
 // Markdown parses [¶](#claim-id) as an ordinary inline link.
-// Published pages use that marker to give the enclosing statement a stable ID.
+// Published pages give claim paragraphs and inline source links stable IDs.
 export default function claimAnchors() {
   return (tree, file) => {
     const seen = new Set();
+    const sourceMentions = new Map();
 
     function walk(node) {
+      if (node.type === 'link' && /^#source-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(node.url)) {
+        const key = node.url.slice('#source-'.length);
+        const count = (sourceMentions.get(key) ?? 0) + 1;
+        sourceMentions.set(key, count);
+        node.data ??= {};
+        node.data.hProperties = { ...node.data.hProperties, id: `cite-${count}-${key}`, 'data-source-key': key };
+      }
       if (!node.children) return;
       if (node.type === 'paragraph') {
         const markers = node.children.filter((child) =>

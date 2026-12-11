@@ -6,8 +6,8 @@ export function connectEvidence(
   const picker = view.querySelector('select')!;
   const label = view.querySelector('label')!;
   const options = Array.from(picker.options);
-  const quote = view.querySelector<HTMLElement>('[data-evidence-quote]')!;
   const title = view.querySelector<HTMLElement>('[data-evidence-title]')!;
+  const documentTitle = view.querySelector<HTMLElement>('[data-evidence-document]')!;
   const use = view.querySelector<HTMLElement>('[data-evidence-use]')!;
   const figure = view.querySelector('figure')!;
   const image = figure.querySelector('img')!;
@@ -18,10 +18,10 @@ export function connectEvidence(
   const pdfButton = view.querySelector('button')!;
   const panel = view.closest<HTMLElement>('.reader-panel')!;
   let frame = view.querySelector('iframe')!;
-  let activeBlock: HTMLElement | undefined;
+  let active: { block: HTMLElement; trigger: HTMLAnchorElement } | undefined;
 
   function keepBlockVisible(block: HTMLElement) {
-    if (activeBlock !== block) return;
+    if (active?.block !== block) return;
     const rect = block.getBoundingClientRect();
     const panelRect = panel.getBoundingClientRect();
     const bottom = panelRect.left >= rect.right ? innerHeight : panelRect.top;
@@ -40,7 +40,7 @@ export function connectEvidence(
   function showPdf(url: string) {
     // A new browsing context reopens the destination even after scrolling inside this PDF.
     const viewer = frame.hasAttribute('src') ? frame.cloneNode(false) as HTMLIFrameElement : frame;
-    const block = activeBlock;
+    const block = active?.block;
     if (block) viewer.addEventListener('load', () => {
       if (viewer === frame) keepBlockVisible(block);
     }, { once: true });
@@ -58,7 +58,8 @@ export function connectEvidence(
   function showLocation() {
     const { href, title: sourceTitle, label: sourceLabel, use: purpose, pdf, excerpt: text, image: src, alt, credit } =
       picker.selectedOptions[0].dataset;
-    title.textContent = [sourceLabel, sourceTitle].filter(Boolean).join(' · ');
+    title.textContent = sourceLabel ?? '';
+    documentTitle.textContent = sourceTitle ?? '';
     use.textContent = purpose ?? '';
     link.href = href!;
     pdfButton.hidden = !pdf;
@@ -76,45 +77,39 @@ export function connectEvidence(
     else closePdf();
   }
 
-  const blocks = new Map<HTMLElement, () => void>();
-  for (const block of content.querySelectorAll<HTMLElement>('[data-claim]')) {
-    const entries = options.filter((option) => option.dataset.claimRefs!.split(' ').includes(block.id));
-    if (!entries.length) continue;
+  function clearSelection() {
+    active?.block.removeAttribute('data-evidence-active');
+    active?.trigger.removeAttribute('data-source-active');
+  }
 
-    const anchor = document.createElement('a');
-    anchor.className = 'evidence-anchor';
-    anchor.href = `#${block.id}`;
-    anchor.setAttribute('aria-label', '이 문단의 근거 보기');
+  function openSource(block: HTMLElement, trigger: HTMLAnchorElement, entries: HTMLOptionElement[]) {
+    const sameTrigger = active?.trigger === trigger;
+    clearSelection();
+    active = { block, trigger };
+    block.setAttribute('data-evidence-active', '');
+    trigger.setAttribute('data-source-active', '');
+    const hash = `#${trigger.id || block.id}`;
+    passage.href = hash;
+    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+
+    if (!sameTrigger) {
+      for (const option of options) {
+        option.disabled = !entries.includes(option);
+        option.hidden = option.disabled;
+      }
+      picker.value = entries[0].value;
+      picker.hidden = label.hidden = entries.length === 1;
+      title.hidden = !picker.hidden;
+    }
+    openPanel(trigger);
+    panel.scrollTop = 0;
+    showLocation();
+    requestAnimationFrame(() => keepBlockVisible(block));
+  }
+
+  function bindLink(anchor: HTMLAnchorElement, reveal: () => void) {
     anchor.setAttribute('aria-controls', 'reader-panel');
     anchor.setAttribute('aria-expanded', 'false');
-    block.setAttribute('data-evidence-block', '');
-    block.append(anchor);
-
-    function reveal() {
-      const sameBlock = activeBlock === block;
-      activeBlock?.removeAttribute('data-evidence-active');
-      activeBlock = block;
-      block.setAttribute('data-evidence-active', '');
-      passage.href = anchor.href;
-      if (location.hash !== anchor.hash) history.replaceState(history.state, '', anchor.hash);
-
-      quote.textContent = block.textContent?.trim() ?? '';
-      if (!sameBlock) {
-        for (const option of options) {
-          option.disabled = !entries.includes(option);
-          option.hidden = option.disabled;
-        }
-        picker.value = entries[0].value;
-        picker.hidden = label.hidden = entries.length === 1;
-        title.hidden = !picker.hidden;
-      }
-      openPanel(anchor);
-      panel.scrollTop = 0;
-      showLocation();
-      requestAnimationFrame(() => keepBlockVisible(block));
-    }
-
-    blocks.set(block, reveal);
     anchor.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -122,11 +117,55 @@ export function connectEvidence(
     });
   }
 
+  const blocks = new Map<HTMLElement, () => void>();
+  const claims = new Map<string, HTMLOptionElement[]>();
+  for (const option of options) {
+    for (const id of (option.dataset.claimRefs ?? '').split(' ').filter(Boolean)) {
+      const entries = claims.get(id) ?? [];
+      entries.push(option);
+      claims.set(id, entries);
+    }
+  }
+  for (const block of content.querySelectorAll<HTMLElement>('[data-claim]')) {
+    const entries = claims.get(block.id);
+    if (!entries) continue;
+
+    const anchor = document.createElement('a');
+    anchor.className = 'evidence-anchor';
+    anchor.href = `#${block.id}`;
+    anchor.setAttribute('aria-label', '이 문단의 근거 보기');
+    block.setAttribute('data-evidence-block', '');
+    block.append(anchor);
+
+    const reveal = () => openSource(block, anchor, entries);
+    blocks.set(block, reveal);
+    bindLink(anchor, reveal);
+  }
+
+  const byKey = new Map(options.map((option) => [option.value, option]));
+  const inlineLinks = new Map<string, () => void>();
+  const article = content.closest('article')!;
+  for (const anchor of article.querySelectorAll<HTMLAnchorElement>('a[data-source-key]')) {
+    const entry = byKey.get(anchor.dataset.sourceKey!);
+    if (!entry) continue;
+    const block = anchor.closest<HTMLElement>('p, h2, h3, li') ?? anchor;
+    const reveal = () => openSource(block, anchor, [entry]);
+    bindLink(anchor, reveal);
+    if (anchor.id) inlineLinks.set(anchor.id, reveal);
+  }
+
+  function openLinkedSource() {
+    inlineLinks.get(location.hash.slice(1))?.();
+  }
+  window.addEventListener('hashchange', openLinkedSource);
+  requestAnimationFrame(openLinkedSource);
+
   passage.addEventListener('click', (event) => {
-    if (!activeBlock || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!active || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const top = activeBlock.getBoundingClientRect().top;
+    const top = active.block.getBoundingClientRect().top;
     window.scrollBy(0, top - 24);
+    active.trigger.focus({ preventScroll: true });
   });
   picker.addEventListener('change', showLocation);
   pdfButton.addEventListener('click', () => {
@@ -140,8 +179,8 @@ export function connectEvidence(
       if (block) blocks.get(block)?.();
     },
     close() {
-      activeBlock?.removeAttribute('data-evidence-active');
-      activeBlock = undefined;
+      clearSelection();
+      active = undefined;
       closePdf();
     },
   };

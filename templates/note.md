@@ -20,6 +20,7 @@ sources:
   - id: russell-1993
     locations:
       - label: "pp. 270–271 · 그림 4"
+        anchor: figure-4
         usedFor: "세 학습 루프의 정의"
         page: 3
         claims: [claim-definition]
@@ -33,7 +34,7 @@ sources:
 
 ## 사례와 근거
 
-핵심 주장이 사례에서 어떻게 드러나는지 설명하고 출처를 남긴다.
+핵심 주장이 사례에서 어떻게 드러나는지 설명하고 [그림 4](#source-figure-4)처럼 정확한 위치를 연결한다.
 
 ## 결론과 근거의 범위
 

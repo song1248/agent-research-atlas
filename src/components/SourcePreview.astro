@@ -14,28 +14,28 @@ interface Props { entries: Evidence[]; }
 const { entries } = Astro.props;
 ---
 <section data-evidence-view hidden>
-  <blockquote data-evidence-quote></blockquote>
   <label for="source-preview-location">참고 위치</label>
   <select id="source-preview-location">
     {entries.map(({ key, label, usedFor, title, href, pdf, excerpt, claims, image }) => (
       <option value={key} data-claim-refs={claims.join(' ')} data-href={href} data-pdf={pdf} data-title={title}
         data-label={label} data-use={usedFor} data-excerpt={excerpt} data-image={image?.url}
         data-alt={image?.alt} data-credit={image?.credit}>
-        {label} · {title}
+        {label}
       </option>
     ))}
   </select>
-  <p data-evidence-title></p>
+  <h3 data-evidence-title></h3>
+  <p data-evidence-document></p>
   <p data-evidence-use></p>
+  <p class="reader-actions evidence-actions">
+    <a data-evidence-passage>본문 위치</a>
+    <a data-evidence-link target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+    <button type="button" data-evidence-pdf aria-controls="source-preview-pdf" aria-expanded="false" hidden>PDF 미리보기</button>
+  </p>
   <figure data-evidence-image hidden>
     <img alt="" referrerpolicy="no-referrer" />
     <figcaption></figcaption>
   </figure>
   <blockquote data-evidence-excerpt hidden><span class="reader-visually-hidden">원문 발췌</span><span></span></blockquote>
-  <p class="reader-actions">
-    <a data-evidence-passage>본문 위치</a>
-    <a data-evidence-link target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>
-    <button type="button" data-evidence-pdf aria-controls="source-preview-pdf" aria-expanded="false" hidden>PDF 미리보기</button>
-  </p>
   <iframe id="source-preview-pdf" title="참고 위치의 원문 PDF" referrerpolicy="no-referrer" hidden></iframe>
 </section>

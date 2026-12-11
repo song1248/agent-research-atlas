@@ -32,17 +32,18 @@ const citationLinks = data.sources.map(({ id, locations }) => {
   const source = citationById.get(id)!;
   return {
     source,
-    locations: locations.map(({ label, usedFor, page, pdfTop, url, excerpt, claims, image }, index) => {
+    locations: locations.map(({ anchor, label, usedFor, page, pdfTop, fitPage, url, excerpt, claims, image }, index) => {
       const href = new URL(url ?? source.url);
       if (page) href.hash = `page=${page}`;
       if (pdfTop !== undefined) href.hash += `&view=FitH,${Math.round(pdfTop * 96 / 72)}`;
+      if (fitPage) href.hash += '&view=Fit';
       const pdf = source.preview && isPdfLocation(href) ? new URL(href) : undefined;
       if (pdf) pdf.hash += `${pdf.hash ? '&' : '#'}navpanes=0`;
-      return { key: `${id}-${index}`, label, usedFor, title: source.title, href, pdf, excerpt, claims, image };
+      return { key: anchor ?? `${id}-${index}`, label, usedFor, title: source.title, href, pdf, excerpt, claims, image };
     }),
   };
 });
-const evidence = citationLinks.flatMap(({ locations }) => locations.filter(({ claims }) => claims.length > 0));
+const evidence = citationLinks.flatMap(({ locations }) => locations);
 ---
 <Site title={data.title} description={data.summary}>
   <button slot="navigation" type="button" data-reader-open aria-controls="reader-panel" aria-expanded="false" hidden>읽기 도구</button>
@@ -113,9 +114,9 @@ const evidence = citationLinks.flatMap(({ locations }) => locations.filter(({ cl
                 {source.doi && source.url !== `https://doi.org/${source.doi}` && <> · <a href={`https://doi.org/${source.doi}`}>DOI</a></>}
               </p>
               <ul class="citation-locations">
-                {locations.map(({ label, usedFor, href }) => (
-                  <li>
-                    <a href={href}>{label}</a><span> · {usedFor}</span>
+                {locations.map(({ key, label, usedFor, href }) => (
+                  <li id={`source-${key}`}>
+                    <a href={href} data-source-key={key}>{label}</a><span> · {usedFor}</span>
                   </li>
                 ))}
               </ul>

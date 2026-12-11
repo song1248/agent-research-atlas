@@ -21,6 +21,7 @@ sources:
   - id: horvitz-1999
     locations:
       - label: "Dialog as an Option for Action · 개입 또는 질의"
+        anchor: dialog
         claims: [claim-steering-scope]
         usedFor: "실행, 확인 질문, 대기를 선택하는 기대 이득"
         page: 6
@@ -33,8 +34,10 @@ sources:
         page: 7
         pdfTop: 169
       - label: "§6.3 · Verification"
+        anchor: verification
         usedFor: "검증에 사용한 단서와 참가자가 평가한 검증 난도"
         page: 13
+        pdfTop: 279
   - id: bucinca-2021
     locations:
       - label: "§3.2.2 · Update 조건"
@@ -43,15 +46,17 @@ sources:
         page: 7
         pdfTop: 423
       - label: "§4.1 · 표 2"
+        anchor: table-2
         usedFor: "AI 오답을 그대로 선택한 비율과 과업별 차이"
         page: 11
+        pdfTop: 70
 ---
 
 에이전트에게 문헌 비교를 맡기면 사용자는 중간에 조사 방향이 어긋났는지, 최종 결과가 믿을 만한지 판단해야 한다. 모든 단계에서 확인을 요구하면 검토가 길어진다. 결론만 보여 주면 잘못된 가정이 어디서 들어갔는지 찾기 어렵다. 이 노트는 방향 결정과 오류 수정을 서로 다른 위치에서 지원하는 설계를 제안한다.
 
 ## 문헌에서 가져온 단서
 
-Horvitz는 의도와 개입의 비용에 따라 실행·질의·대기를 고르는 모형을 설명했다. Kazemitabaar 등은 단계별·국면별 도구에서 검증이 더 쉽다고 보고한 참가자 응답을 얻었다. Buçinca 등은 잘못된 조언을 따르는 정도가 조언을 보여 주는 방식에 따라 달라짐을 보였다. 각 연구는 개입 여부, 개입 단위, 독립 판단의 기회라는 서로 다른 질문을 다룬다. [개입의 판단](../mixed-initiative-1999/#claim-main) · [과업 분해](../interactive-task-decomposition-2024/#claim-main) · [인지적 강제](../cognitive-forcing-2021/#claim-main)
+Horvitz는 의도와 개입의 비용에 따라 [실행·질의·대기를 고르는 모형](#source-dialog)을 설명했다. Kazemitabaar 등은 단계별·국면별 도구에서 [검증이 더 쉽다고 보고한 참가자 응답](#source-verification)을 얻었다. Buçinca 등은 [잘못된 조언을 따르는 정도](#source-table-2)가 조언을 보여 주는 방식에 따라 달라짐을 보였다. 각 연구는 개입 여부, 개입 단위, 독립 판단의 기회라는 서로 다른 질문을 다룬다. [개입의 판단](../mixed-initiative-1999/#claim-main) · [과업 분해](../interactive-task-decomposition-2024/#claim-main) · [인지적 강제](../cognitive-forcing-2021/#claim-main)
 
 ## 설계 제안
 

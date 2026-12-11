@@ -38,6 +38,8 @@ Node.js 24에서 `npm ci`를 실행한다. `npm run dev`로 미리 보고, `npm 
 
 문헌 등록부에 `preview: true`를 넣은 PDF는 `page`에 지정한 쪽에서 열린다. `pdfTop`에는 그 페이지 위에서부터 해당 문단, 표, 그림이 시작하기 직전까지의 거리를 PDF 포인트로 적는다. 뷰어가 위치 이동을 지원하면 해당 영역부터 보인다. 짧은 원문 발췌는 `excerpt`에 적는다. 노트 끝에는 문헌별 참고 위치가 표시된다.
 
+그림, 표, 식, 본문 구절에서 원문 하나를 바로 열려면 참고 위치에 `anchor: figure-4`처럼 노트 안에서 고유한 이름을 넣고 `[그림 4](#source-figure-4)`로 연결한다. 페이지 대부분을 차지하는 그림에는 `page`와 `fitPage: true`를 써서 한 페이지로 표시할 수 있다. 본문과 참고 목록의 위치 링크는 같은 원문 패널을 연다.
+
 사용이 허용된 그림은 참고 위치의 `image`에 `url`, `alt`, `credit`을 넣어 표시한다. 예시는 [시각화 설계의 네 층위](https://song1248.github.io/agent-research-atlas/notes/visualization-design-2014/#claim-main)의 Munzner 그림 4.2다.
 
 ## 읽기 도구

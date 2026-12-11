@@ -20,9 +20,15 @@ sources:
   - id: munzner-2014
     locations:
       - label: "4장 · 그림 4.1"
+        anchor: figure-4-1
         usedFor: "설계 층위에 따라 검증을 달리하는 방법"
         url: "https://www.cs.ubc.ca/~tmm/vadbook/eamonn-figs/fig4.1.pdf"
+        image:
+          url: "https://www.cs.ubc.ca/~tmm/vadbook/eamonn-figs/fig4.1.small.png"
+          alt: "시각화의 설계 단계에 따른 검증 방법"
+          credit: "Visualization Analysis and Design. Tamara Munzner, illustrations by Eamonn Maguire. A K Peters Visualization Series, CRC Press, 2014. CC BY 4.0."
       - label: "4장 · 그림 4.2"
+        anchor: figure-4-2
         claims: [claim-main]
         usedFor: "도메인, 추상화, 표현, 알고리즘의 네 설계 층위"
         url: "https://www.cs.ubc.ca/~tmm/vadbook/eamonn-figs/fig4.2.pdf"
@@ -58,4 +64,4 @@ Munzner의 책은 시각화 시스템을 분석할 때 그림의 모양부터 �
 
 ## 층위마다 다른 근거를 모은다
 
-저자는 도메인에서는 현장 관찰이나 관련 실무자와의 협업을, 추상화에서는 과업과 데이터가 실무를 적절히 옮겼는지 살피는 검토를 논한다. 시각 표현은 비교 실험이나 사용 관찰로 조사할 수 있고, 알고리즘은 실행 시간이나 처리 가능한 규모를 측정할 수 있다. 그림 4.1과 4.2는 앞의 층위가 뒤의 층위에 제약을 주는 관계와 검증의 위치를 보여 준다. 이 책의 4장은 이런 관계를 분석하는 설계 모형을 제시한다. 앞선 2009년 논문은 같은 틀의 검증 방법을 더 상세히 설명한다.
+저자는 도메인에서는 현장 관찰이나 관련 실무자와의 협업을, 추상화에서는 과업과 데이터가 실무를 적절히 옮겼는지 살피는 검토를 논한다. 시각 표현은 비교 실험이나 사용 관찰로 조사할 수 있고, 알고리즘은 실행 시간이나 처리 가능한 규모를 측정할 수 있다. [그림 4.1](#source-figure-4-1)과 [그림 4.2](#source-figure-4-2)는 앞의 층위가 뒤의 층위에 제약을 주는 관계와 검증의 위치를 보여 준다. 이 책의 4장은 이런 관계를 분석하는 설계 모형을 제시한다. 앞선 2009년 논문은 같은 틀의 검증 방법을 더 상세히 설명한다.

@@ -26,11 +26,14 @@ sources:
         page: 6
         pdfTop: 258
       - label: "§5.7.1 · 모델 비교 결과"
+        anchor: model-comparison
         usedFor: "찾은 차이의 수와 과제 시간의 차이"
         page: 11
+        pdfTop: 484
   - id: liu-2024
     locations:
       - label: "§4.2.2 · Local Grounding과 문단 주석"
+        anchor: local-grounding
         claims: [claim-output-evidence]
         usedFor: "주제별 기준과 문단 표시의 연결"
         page: 7
@@ -38,6 +41,7 @@ sources:
   - id: brehmer-munzner-2013
     locations:
       - label: "§4 · 서로 의존하는 과업의 사례"
+        anchor: task-chain
         claims: [claim-output-evidence]
         usedFor: "한 과업의 출력이 후속 과업의 입력이 되는 구조"
         page: 5
@@ -48,9 +52,9 @@ sources:
 
 ## 문헌에서 가져온 단서
 
-Gero 등은 답변 여러 개에서 일치 구절과 비슷한 문장을 표시했다. 모델 비교 과제에서는 더 많은 차이를 발견했고 평균 소요 시간도 길었다. [응답을 대응시킨 방법](../llm-outputs-at-scale-2024/#claim-main)
+Gero 등은 답변 여러 개에서 일치 구절과 비슷한 문장을 표시했다. [모델 비교 과제](#source-model-comparison)에서는 더 많은 차이를 발견했고 평균 소요 시간도 길었다. [응답을 대응시킨 방법](../llm-outputs-at-scale-2024/#claim-main)
 
-Liu 등의 Selenite는 비교 기준을 원문 문단에 연결했다. Brehmer와 Munzner는 여러 시각화 과업을 입력과 출력으로 이어지는 작업으로 묘사했다. 앞의 연구에서 얻은 단서는 읽을 근거의 위치를 화면에 표시하는 것이다. 뒤의 분류는 비교에서 발견한 차이를 후속 검증의 입력으로 삼는 설계로 연결된다. [기준과 원문의 연결](../selenite-2024/#claim-main) · [과업의 입출력](../visualization-tasks-2013/#claim-main)
+Liu 등의 Selenite는 [비교 기준을 원문 문단에 연결했다](#source-local-grounding). Brehmer와 Munzner는 여러 시각화 과업을 [입력과 출력으로 이어지는 작업](#source-task-chain)으로 묘사했다. 앞의 연구에서 얻은 단서는 읽을 근거의 위치를 화면에 표시하는 것이다. 뒤의 분류는 비교에서 발견한 차이를 후속 검증의 입력으로 삼는 설계로 연결된다. [기준과 원문의 연결](../selenite-2024/#claim-main) · [과업의 입출력](../visualization-tasks-2013/#claim-main)
 
 ## 설계 제안
 
