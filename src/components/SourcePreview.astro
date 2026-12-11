@@ -1,0 +1,87 @@
+---
+interface Preview {
+  key: string;
+  label: string;
+  usedFor: string;
+  title: string;
+  href: URL;
+  pdf?: URL;
+  excerpt?: string;
+}
+interface Props { entries: Preview[]; }
+const { entries } = Astro.props;
+---
+<aside id="source-preview" class="source-preview" aria-labelledby="source-preview-heading" hidden>
+  <div class="source-preview-header">
+    <h2 id="source-preview-heading" tabindex="-1">원문 미리보기</h2>
+    <button type="button" data-preview-close>닫기</button>
+  </div>
+  <label for="source-preview-location">참고 위치</label>
+  <select id="source-preview-location">
+    {entries.map(({ key, label, usedFor, title, href, pdf, excerpt }) => (
+      <option value={key} data-href={href} data-pdf={pdf} data-title={title} data-use={usedFor} data-excerpt={excerpt}>
+        {label} · {title}
+      </option>
+    ))}
+  </select>
+  <p id="source-preview-use" class="source-preview-use"></p>
+  <p class="source-preview-link"><a target="_blank" rel="noopener noreferrer" data-preview-link>원문 새 탭에서 열기</a></p>
+  <iframe title="참고 위치의 원문 PDF" referrerpolicy="no-referrer" hidden></iframe>
+  <div class="source-preview-excerpt" data-preview-excerpt hidden>
+    <p>원문 발췌</p>
+    <blockquote></blockquote>
+  </div>
+</aside>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('#source-preview')!;
+  const select = panel.querySelector('select')!;
+  const iframe = panel.querySelector('iframe')!;
+  const excerpt = panel.querySelector<HTMLElement>('[data-preview-excerpt]')!;
+  const quote = excerpt.querySelector('blockquote')!;
+  const link = panel.querySelector<HTMLAnchorElement>('[data-preview-link]')!;
+  const use = panel.querySelector<HTMLElement>('#source-preview-use')!;
+  const heading = panel.querySelector('h2')!;
+  let trigger: HTMLButtonElement | undefined;
+
+  function showLocation() {
+    const { pdf, href, title, excerpt: text, use: purpose } = select.selectedOptions[0].dataset;
+    link.href = href!;
+    use.textContent = purpose ?? '';
+    iframe.hidden = !pdf;
+    if (pdf) {
+      iframe.title = `${title} 원문 PDF`;
+      if (iframe.getAttribute('src') !== pdf) iframe.src = pdf;
+    } else {
+      iframe.removeAttribute('src');
+    }
+    excerpt.hidden = Boolean(pdf) || !text;
+    quote.textContent = text ?? '';
+  }
+
+  function closePreview() {
+    panel.hidden = true;
+    iframe.removeAttribute('src');
+    trigger?.setAttribute('aria-expanded', 'false');
+    trigger?.focus({ preventScroll: true });
+    trigger = undefined;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-preview-key]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      trigger?.setAttribute('aria-expanded', 'false');
+      trigger = button;
+      trigger.setAttribute('aria-expanded', 'true');
+      select.value = trigger.dataset.previewKey!;
+      panel.hidden = false;
+      showLocation();
+      heading.focus({ preventScroll: true });
+    });
+  });
+  select.addEventListener('change', showLocation);
+  panel.querySelector('[data-preview-close]')!.addEventListener('click', closePreview);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) closePreview();
+  });
+</script>

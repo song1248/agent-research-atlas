@@ -2,7 +2,9 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
-import { citationById, getResearch, links, topicById, topicFacets, topicPaths } from '../../lib/research';
+import NoteBranch from '../../components/NoteBranch.astro';
+import SourcePreview from '../../components/SourcePreview.astro';
+import { citationById, getResearch, isPdfLocation, links, topicById, topicFacets, topicPaths } from '../../lib/research';
 import { noteUrl } from '../../lib/paths';
 
 export async function getStaticPaths() {
@@ -11,11 +13,11 @@ export async function getStaticPaths() {
 }
 
 const { note } = Astro.props;
-const { byId } = await getResearch();
+const { byId, parentsById, childrenById, familyAnchors } = await getResearch();
 const { Content } = await render(note);
 const { id, data } = note;
-const parents = links.filter(({ source, relation }) => source.post === id && relation === 'part_of');
-const children = links.filter(({ target, relation }) => target.post === id && relation === 'part_of');
+const parents = parentsById.get(id)!;
+const children = childrenById.get(id)!;
 const related = links.filter(({ source, target, relation }) =>
   relation !== 'part_of' && (source.post === id || target.post === id),
 );
@@ -24,73 +26,96 @@ const citationLinks = data.sources.map(({ id, locations }) => {
   const source = citationById.get(id)!;
   return {
     source,
-    locations: locations.map(({ label, usedFor, page, url }) => {
+    locations: locations.map(({ label, usedFor, page, url, excerpt }, index) => {
       const href = new URL(url ?? source.url);
       if (page) href.hash = `page=${page}`;
-      return { label, usedFor, href: page || url ? href : undefined };
+      const pdf = source.preview && isPdfLocation(href) ? href : undefined;
+      const preview = pdf || excerpt
+        ? { key: `${id}-${index}`, label, usedFor, title: source.title, href, pdf, excerpt }
+        : undefined;
+      return { label, usedFor, href: page || url ? href : undefined, preview };
     }),
   };
 });
+const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ preview }) => preview ? [preview] : []));
 ---
 <Site title={data.title} description={data.summary}>
-  <article class="note">
-    <header class="note-header">
-      {parents.map(({ target }) => (
-        <p class="note-parent">묶음 노트 <a href={noteUrl(target.post, target.anchor)}>{byId.get(target.post)!.data.title}</a></p>
-      ))}
-      <h1>{data.title}</h1>
-      <dl class="note-tags" aria-label="노트 태그">
-        {topicFacets.map(({ id: facet, title }) => <>
-          <dt>{title}</dt>
-          <dd class="tag-trails">
-            {data.tags[facet].flatMap((key) => topicPaths(topicById.get(key)!))
-              .map((path) => <TagPath path={path} />)}
-          </dd>
-        </>)}
-      </dl>
-      <p class="note-source-jump"><a href="#references">참고 문서와 위치로 이동</a></p>
-    </header>
-    <table class="note-brief">
-      <caption>핵심 요약</caption>
-      <thead><tr>{data.brief.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-      <tbody>{data.brief.rows.map(([key, finding]) => (
-        <tr><th scope="row">{key}</th><td>{finding}</td></tr>
-      ))}</tbody>
-    </table>
-    <div class="note-body"><Content /></div>
-    {children.length > 0 && <section class="note-links" aria-labelledby="series-notes">
-      <h2 id="series-notes">세부 노트</h2>
-      <ol>
-        {children.map(({ source }) => <li><a href={noteUrl(source.post, source.anchor)}>{byId.get(source.post)!.data.title}</a></li>)}
-      </ol>
-    </section>}
-    {related.length > 0 && <section class="note-links" aria-labelledby="related-notes">
-      <h2 id="related-notes">연결 노트</h2>
-      <ul>
-        {related.map(({ source, target }) => {
-          const other = source.post === id ? target : source;
-          return <li><a href={noteUrl(other.post, other.anchor)}>{byId.get(other.post)!.data.title}</a></li>;
-        })}
-      </ul>
-    </section>}
-    <section class="note-source" aria-labelledby="references">
-      <h2 id="references">참고한 문서와 위치</h2>
-      <ul class="citation-documents">
-        {citationLinks.map(({ source, locations }) => (
-          <li>
-            <p class="citation">
-              <span>{source.authors} ({source.year}). </span>
-              <cite><a href={source.url}>{source.title}</a></cite>
-              {source.doi && source.url !== `https://doi.org/${source.doi}` && <> · <a href={`https://doi.org/${source.doi}`}>DOI</a></>}
-            </p>
-            <ul class="citation-locations">
-              {locations.map(({ label, usedFor, href }) => (
-                <li>{href ? <a href={href}>{label}</a> : <span>{label}</span>}<span> · {usedFor}</span></li>
+  <div class="note-workspace">
+    <article class="note">
+      <header class="note-header">
+        <h1>{data.title}</h1>
+        <dl class="note-tags" aria-label="노트 태그">
+          {topicFacets.map(({ id: facet, title }) => <>
+            <dt>{title}</dt>
+            <dd class="tag-trails">
+              {data.tags[facet].flatMap((key) => topicPaths(topicById.get(key)!))
+                .map((path) => <TagPath path={path} />)}
+            </dd>
+          </>)}
+          {parents.length > 0 && <>
+            <dt>상위 노트</dt>
+            <dd class="tag-trails">
+              {parents.map((parent) => (
+                <a class="tag-path" href={noteUrl(parent, familyAnchors.get(`${id}:${parent}`)?.parent)}>
+                  {byId.get(parent)!.data.title}
+                </a>
               ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </article>
+            </dd>
+          </>}
+        </dl>
+        <div class="note-source-jump">
+          <a href="#references">참고 문서와 위치로 이동</a>
+          {previews.length > 0 && <button type="button" data-preview-key={previews[0].key}
+            aria-controls="source-preview" aria-expanded="false" hidden>원문 나란히 보기</button>}
+        </div>
+      </header>
+      <table class="note-brief">
+        <caption>핵심 요약</caption>
+        <thead><tr>{data.brief.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+        <tbody>{data.brief.rows.map(([key, finding]) => (
+          <tr><th scope="row">{key}</th><td>{finding}</td></tr>
+        ))}</tbody>
+      </table>
+      <div class="note-body"><Content /></div>
+      {children.length > 0 && <section class="note-links" aria-labelledby="series-notes">
+        <h2 id="series-notes">세부 노트</h2>
+        <ol>
+          {children.map((child) => <NoteBranch id={child} parent={id} showSummary />)}
+        </ol>
+      </section>}
+      {related.length > 0 && <section class="note-links" aria-labelledby="related-notes">
+        <h2 id="related-notes">연결 노트</h2>
+        <ul>
+          {related.map(({ source, target }) => {
+            const other = source.post === id ? target : source;
+            return <li><a href={noteUrl(other.post, other.anchor)}>{byId.get(other.post)!.data.title}</a></li>;
+          })}
+        </ul>
+      </section>}
+      <section class="note-source" aria-labelledby="references">
+        <h2 id="references">참고한 문서와 위치</h2>
+        <ul class="citation-documents">
+          {citationLinks.map(({ source, locations }) => (
+            <li>
+              <p class="citation">
+                <span>{source.authors} ({source.year}). </span>
+                <cite><a href={source.url}>{source.title}</a></cite>
+                {source.doi && source.url !== `https://doi.org/${source.doi}` && <> · <a href={`https://doi.org/${source.doi}`}>DOI</a></>}
+              </p>
+              <ul class="citation-locations">
+                {locations.map(({ label, usedFor, href, preview }) => (
+                  <li>
+                    {href ? <a href={href}>{label}</a> : <span>{label}</span>}<span> · {usedFor}</span>
+                    {preview && <button type="button" data-preview-key={preview.key}
+                      aria-label={`${label} 나란히 보기`} aria-controls="source-preview" aria-expanded="false" hidden>나란히 보기</button>}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+    {previews.length > 0 && <SourcePreview entries={previews} />}
+  </div>
 </Site>

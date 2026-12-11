@@ -1,0 +1,24 @@
+---
+import NoteBranch from './NoteBranch.astro';
+import { citationById, getResearch } from '../lib/research';
+import { noteUrl } from '../lib/paths';
+
+interface Props { id: string; parent?: string; showSummary?: boolean; }
+const { id, parent, showSummary = false } = Astro.props;
+const { byId, childrenById, orderedReadings, familyAnchors } = await getResearch();
+const { data } = byId.get(id)!;
+const area = orderedReadings.get(id);
+const source = area ? citationById.get(data.sources[0].id) : undefined;
+const children = childrenById.get(id)!;
+const anchor = parent && showSummary ? familyAnchors.get(`${id}:${parent}`)?.child : undefined;
+---
+<li>
+  <a href={noteUrl(id, anchor)}>{data.title}</a>
+  {showSummary ? <small class="reading-area branch-summary">{data.summary}</small>
+    : area && <small class="reading-area">
+      {area}{source && <> · <span lang="en">{source.title} ({source.year})</span></>}
+    </small>}
+  {children.length > 0 && <ul>
+    {children.map((child) => <NoteBranch id={child} parent={id} showSummary={showSummary} />)}
+  </ul>}
+</li>

@@ -8,6 +8,7 @@ const sourceLocation = z.object({
   label: text,
   usedFor: text,
   page: z.number().int().positive().optional(),
+  excerpt: text.optional(),
   url: z.url().refine((value) => value.startsWith('https://')).optional(),
 });
 
@@ -20,10 +21,12 @@ const notes = defineCollection({
     status: z.enum(['seed', 'developing', 'reviewed', 'mature', 'revising']),
     created: z.coerce.date(),
     updated: z.coerce.date(),
+    order: z.number().int().nonnegative().optional(),
     tags: z.object({
       subject: z.array(text).min(1),
       concept: z.array(text).min(1),
       purpose: z.array(text).min(1),
+      parent: z.array(text).default([]),
     }),
     brief: z.object({ columns: pair, rows: z.array(pair).min(2).max(4) }),
     sources: z.array(z.object({ id: text, locations: z.array(sourceLocation).min(1) })).min(1),

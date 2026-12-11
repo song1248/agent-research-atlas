@@ -5,7 +5,9 @@ type: principle
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-11
+order: 4
 tags:
+  parent: [sensemaking-cost-1993]
   subject: [information-work]
   concept: [deadline]
   purpose: [decide]

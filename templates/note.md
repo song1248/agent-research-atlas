@@ -6,6 +6,7 @@ status: seed
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags:
+  parent: []
   subject: [hci]
   concept: [sensemaking]
   purpose: [understand]

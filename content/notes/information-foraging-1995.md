@@ -20,12 +20,17 @@ sources:
     locations:
       - label: "Example 1 · Patch Analysis, 그림 2"
         usedFor: "자료 묶음에 머무는 기준과 관련성 정렬의 모형 예측"
+        excerpt: "when the instantaneous gain rate equals the overall rate of gain"
+        url: "https://www.chi1995.chistatic.hosting.acm.org/proceedings/papers/ppp_bdy.htm#:~:text=when%20the%20instantaneous%20gain%20rate%20equals%20the%20overall%20rate%20of%20gain"
       - label: "Example 3 · Subjects, Measurements, and Procedures, 표 1"
         usedFor: "연구원 네 명의 조작 시간과 도구 응답 비용 측정"
+        excerpt: "time costs associated with various Scatter/Gather browsing operations"
+        url: "https://www.chi1995.chistatic.hosting.acm.org/proceedings/papers/ppp_bdy.htm#:~:text=time%20costs%20associated%20with%20various%20Scatter%2FGather%20browsing%20operations"
   - id: pirolli-card-1999
     locations:
       - label: "초록 · Information Scent Models"
         usedFor: "정보 단서와 탐색을 설명한 후속 모형"
+        excerpt: "information scent models, which address the identification of information value from proximal cues"
 ---
 
 한 묶음의 논문을 읽다 보면 처음 몇 편에서 새 근거를 얻고, 뒤의 문서에서는 같은 내용을 반복해서 만날 수 있다. 다른 묶음으로 옮기면 새 근거를 찾을 수 있지만 목록을 파악할 시간이 든다. Pirolli와 Card는 현재 묶음에 더 머물 때 얻는 이득과, 이동까지 포함한 탐색의 평균 이득을 비교했다.

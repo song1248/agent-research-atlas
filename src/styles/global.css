@@ -67,6 +67,67 @@ li + li { margin-top: 0.24em; }
 img { max-width: 100%; height: auto; }
 pre { overflow: auto; }
 
+.note-workspace > .note { min-width: 0; }
+.note-source-jump { display: flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; align-items: baseline; }
+.note-source-jump button, .citation-locations button, .source-preview-header button {
+  color: #245588;
+  background: #fff;
+  border: 1px solid #ccd5df;
+  border-radius: 0.2rem;
+  padding: 0.12em 0.48em;
+  font: inherit;
+  cursor: pointer;
+}
+.citation-locations button { margin-inline-start: 0.5em; }
+button:focus-visible, select:focus-visible { outline: 2px solid #245588; outline-offset: 0.16em; }
+.source-preview[hidden], .source-preview [hidden] { display: none; }
+.source-preview {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #ccd5df;
+  border-radius: 0.35rem;
+  padding: 0.8rem;
+  font-size: 0.875rem;
+}
+.source-preview-header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.source-preview-header h2 { margin: 0; font-size: 1rem; }
+.source-preview label { display: block; margin-top: 0.45rem; }
+.source-preview select { display: block; width: 100%; max-width: 100%; font: inherit; padding: 0.12rem; }
+.source-preview-use { color: #525c69; margin: 0.45rem 0 0; }
+.source-preview-link { margin: 0.25rem 0 0.65rem; }
+.source-preview iframe { display: block; border: 1px solid #dce1e7; width: 100%; box-sizing: border-box; height: min(65vh, 48rem); }
+.source-preview-excerpt p { margin-block: 0.35rem; color: #525c69; }
+.source-preview-excerpt blockquote {
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border-inline-start: 3px solid #bccad8;
+  background: #f3f5f7;
+}
+
+@media screen and (min-width: 68rem) {
+  body:has(.source-preview:not([hidden])) { max-width: 85rem; }
+  .note-workspace:has(.source-preview:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(23rem, 0.9fr);
+    align-items: start;
+    gap: 1.4rem;
+  }
+  .source-preview { position: sticky; top: 1rem; max-height: calc(100dvh - 3rem); overflow: auto; }
+}
+
+@media screen and (max-width: 67.999rem) {
+  .note-workspace:has(.source-preview:not([hidden])) { padding-bottom: 48dvh; }
+  .source-preview {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0.55rem 0.55rem;
+    max-height: 52dvh;
+    overflow: auto;
+    box-shadow: 0 0 1.25rem #202b3b26;
+  }
+  .source-preview iframe { height: 29dvh; }
+}
+
 @page { size: A4; margin: 17mm 24mm; }
 @media print {
   :root { color: #000; font-size: 11pt; line-height: 1.58; }
@@ -79,7 +140,7 @@ pre { overflow: auto; }
   p { orphans: 2; widows: 2; }
   .note-brief { break-inside: avoid; margin-bottom: 0.8rem; }
   .note-tags { margin-bottom: 0.45rem; }
-  .note-source-jump { display: none; }
+  .note-source-jump, .source-preview, .citation-locations button, .branch-summary { display: none; }
   .note-links { margin-top: 0.8rem; }
   .note-links h2, .note-source h2 { font-size: 11pt; }
   .note-source { break-inside: avoid; margin-top: 0.8rem; }

@@ -5,7 +5,9 @@ type: concept
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-11
+order: 1
 tags:
+  parent: [sensemaking-cost-1993]
   subject: [information-work]
   concept: [encodon]
   purpose: [compare]

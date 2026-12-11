@@ -18,8 +18,10 @@ brief:
 sources:
   - id: brehmer-munzner-2013
     locations:
-      - label: "§3 · 그림 1–3"
+      - label: "초록 · §3 · 그림 1–3"
         usedFor: "과업의 목적, 방법, 입력과 출력의 구분"
+        excerpt: "why and how a visualization task is performed, as well as what the task inputs and outputs are"
+        url: "https://doi.org/10.1109/TVCG.2013.124"
       - label: "§3 · Search와 Query"
         usedFor: "대상과 위치를 아는지에 따른 네 가지 탐색 방식"
       - label: "§4 · Overview 사례, §6.1–6.3"

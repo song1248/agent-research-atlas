@@ -22,6 +22,7 @@ const citationSchema = z.object({
   year: z.number().int(),
   url: z.url().refine((value) => value.startsWith('https://')),
   doi: z.string().optional(),
+  preview: z.boolean().default(false),
 });
 const endpointSchema = z.object({
   post: slug,
@@ -65,6 +66,10 @@ function mapById<T extends { id: string }>(entries: T[], label: string) {
 export const topicById = mapById(topics, '태그');
 export const citationById = mapById(references, '문헌');
 
+export function isPdfLocation(url: URL) {
+  return url.pathname.toLowerCase().endsWith('.pdf') || url.pathname.startsWith('/pdf/');
+}
+
 function checkTopicParents(topic: Topic, ancestors = new Set<string>()) {
   if (ancestors.has(topic.id)) throw new Error(`태그 계층 순환: ${topic.id}`);
   const path = new Set([...ancestors, topic.id]);
@@ -106,8 +111,8 @@ const noteData = getCollection('notes').then((entries) => {
   const byId = mapById(notes, '노트');
   for (const note of notes) {
     slug.parse(note.id);
-    for (const [facet, ids] of Object.entries(note.data.tags)) {
-      for (const id of ids) {
+    for (const { id: facet } of topicFacets) {
+      for (const id of note.data.tags[facet]) {
         if (topicById.get(id)?.facet !== facet) {
           throw new Error(`${note.id}: ${facet} 태그 ${id}를 확인하세요.`);
         }
@@ -121,13 +126,48 @@ const noteData = getCollection('notes').then((entries) => {
       sourceIds.add(id);
       for (const location of locations) {
         const target = new URL(location.url ?? source.url);
-        if (location.page && !target.pathname.toLowerCase().includes('.pdf') &&
-            !target.pathname.startsWith('/pdf/')) {
+        if (location.page && !isPdfLocation(target)) {
           throw new Error(`${note.id}: ${id}의 쪽 번호는 PDF 주소와 함께 사용하세요.`);
         }
       }
     }
   }
+  const parentsById = new Map<string, string[]>();
+  const childrenById = new Map<string, string[]>();
+  const titles = new Map<string, string[]>();
+  for (const { id, data } of notes) {
+    const title = data.title.normalize('NFC');
+    titles.set(title, [...(titles.get(title) ?? []), id]);
+    childrenById.set(id, []);
+  }
+  for (const { id, data } of notes) {
+    const parents = data.tags.parent.map((value) => {
+      if (byId.has(value)) return value;
+      const matches = titles.get(value.normalize('NFC')) ?? [];
+      if (matches.length !== 1) {
+        throw new Error(`${id}: 상위 노트 태그 “${value}”의 제목이나 고유 ID를 확인하세요.`);
+      }
+      return matches[0];
+    });
+    parentsById.set(id, [...new Set(parents)]);
+    for (const parent of parentsById.get(id)!) childrenById.get(parent)!.push(id);
+  }
+  const checked = new Set<string>();
+  function checkParents(id: string, path: string[]) {
+    if (path.includes(id)) throw new Error(`상위 노트 태그 순환: ${[...path, id].join(' → ')}`);
+    if (checked.has(id)) return;
+    for (const parent of parentsById.get(id)!) checkParents(parent, [...path, id]);
+    checked.add(id);
+  }
+  for (const { id } of notes) checkParents(id, []);
+  for (const children of childrenById.values()) {
+    children.sort((a, b) =>
+      (byId.get(a)!.data.order ?? Number.MAX_SAFE_INTEGER) -
+      (byId.get(b)!.data.order ?? Number.MAX_SAFE_INTEGER),
+    );
+  }
+
+  const familyAnchors = new Map<string, { child: string; parent: string }>();
   const edgeKeys = new Set<string>();
   for (const { source, target, relation } of links) {
     for (const endpoint of [source, target]) {
@@ -142,6 +182,12 @@ const noteData = getCollection('notes').then((entries) => {
     const key = `${from} ${relation} ${to}`;
     if (edgeKeys.has(key) || from === to) throw new Error(`연결 중복 또는 자기 연결: ${key}`);
     edgeKeys.add(key);
+    if (relation === 'part_of' && parentsById.get(source.post)?.includes(target.post)) {
+      const familyKey = `${source.post}:${target.post}`;
+      if (!familyAnchors.has(familyKey)) {
+        familyAnchors.set(familyKey, { child: source.anchor, parent: target.anchor });
+      }
+    }
   }
   const orderedReadings = new Map<string, string>();
   for (const { note, area } of readingPath) {
@@ -149,7 +195,7 @@ const noteData = getCollection('notes').then((entries) => {
     if (orderedReadings.has(note)) throw new Error(`학습 문헌 중복: ${note}`);
     orderedReadings.set(note, area);
   }
-  return { notes, byId, orderedReadings };
+  return { notes, byId, orderedReadings, parentsById, childrenById, familyAnchors };
 });
 
 export const getResearch = () => noteData;

@@ -5,7 +5,9 @@ type: principle
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-11
+order: 5
 tags:
+  parent: [sensemaking-cost-1993]
   subject: [information-work]
   concept: [recurring-work, information-foraging]
   purpose: [explore]
@@ -28,6 +30,8 @@ sources:
     locations:
       - label: "Example 1 · Information Patches"
         usedFor: "자료 묶음에 더 머물지 다른 묶음으로 옮길지 비교"
+        excerpt: "the optimal patch residence time"
+        url: "https://www.chi1995.chistatic.hosting.acm.org/proceedings/papers/ppp_bdy.htm#:~:text=the%20optimal%20patch%20residence%20time"
 ---
 
 매주 기술 동향을 정리할 때 모든 기사와 변경 문서를 읽을 수는 없다. 공식 문서는 드물지만 중요한 변경을 확인할 수 있고, 자주 들어오는 기사에는 이미 아는 내용이 반복될 수 있다. 이 노트는 어떤 종류의 자료를 계속 읽을지 정할 때 얻는 정보와 걸리는 시간을 함께 보는 방법을 다룬다.
