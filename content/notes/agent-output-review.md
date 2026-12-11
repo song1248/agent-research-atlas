@@ -20,25 +20,28 @@ brief:
 sources:
   - id: gero-2024
     locations:
-      - label: "§4.3.3–4.3.5 · 그림 1, 4–5"
+      - label: "§4.3.3–4.3.5 · 문장 대응과 두 가지 배열"
         claims: [claim-output-evidence]
         usedFor: "문장 대응과 격자·교차 배열"
         page: 6
+        pdfTop: 258
       - label: "§5.7.1 · 모델 비교 결과"
         usedFor: "찾은 차이의 수와 과제 시간의 차이"
         page: 11
   - id: liu-2024
     locations:
-      - label: "§4.1–4.2 · 그림 2"
+      - label: "§4.2.2 · Local Grounding과 문단 주석"
         claims: [claim-output-evidence]
         usedFor: "주제별 기준과 문단 표시의 연결"
-        page: 5
+        page: 7
+        pdfTop: 199
   - id: brehmer-munzner-2013
     locations:
-      - label: "§3.3–4 · 과업 입출력과 사례"
+      - label: "§4 · 서로 의존하는 과업의 사례"
         claims: [claim-output-evidence]
         usedFor: "한 과업의 출력이 후속 과업의 입력이 되는 구조"
-        page: 4
+        page: 5
+        pdfTop: 497
 ---
 
 같은 주제로 여러 에이전트가 낸 조사 결과를 받았을 때, 검토자는 결론을 바꿀 차이가 어디에 있는지 찾고 현재 근거로 그 차이를 판단할 수 있는지 확인한다. 이 노트는 그 판단을 돕는 화면의 설계 가설을 제시한다.

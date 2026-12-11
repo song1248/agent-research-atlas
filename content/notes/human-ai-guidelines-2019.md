@@ -19,10 +19,11 @@ brief:
 sources:
   - id: amershi-2019
     locations:
-      - label: "표 1 · G1–G18"
+      - label: "표 1 · G7–G11 · 오류 상황의 지침"
         claims: [claim-main]
         usedFor: "상호작용 네 시점의 지침과 적용 사례"
         page: 3
+        pdfTop: 276
       - label: "§3 · Phase 1, §4 · Phase 2"
         usedFor: "초기 지침의 수집, 정제 및 내부 평가"
         page: 4

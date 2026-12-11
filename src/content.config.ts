@@ -9,10 +9,14 @@ const sourceLocation = z.object({
   label: text,
   usedFor: text,
   page: z.number().int().positive().optional(),
+  pdfTop: z.number().int().nonnegative().optional(),
   excerpt: text.optional(),
   url: httpsUrl.optional(),
   claims: z.array(text.regex(/^claim-[a-z0-9]+(?:-[a-z0-9]+)*$/)).default([]),
   image: z.object({ url: httpsUrl, alt: text, credit: text }).optional(),
+}).refine(({ page, pdfTop }) => pdfTop === undefined || page !== undefined, {
+  path: ['pdfTop'],
+  message: 'PDF 위치에는 페이지 번호가 필요합니다.',
 });
 
 const notes = defineCollection({

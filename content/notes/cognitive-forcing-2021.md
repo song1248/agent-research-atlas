@@ -22,10 +22,11 @@ sources:
       - label: "§3.1–3.5"
         usedFor: "식재료 과제, 조언을 보여 주는 방식, 참가자 구성"
         page: 5
-      - label: "§4.1–4.3 · 표 1–3"
+      - label: "§4.1 · 표 2 · AI가 틀린 문항의 수행"
         claims: [claim-main]
         usedFor: "AI 오답 수용, 판단 정확도, 사용 경험"
-        page: 10
+        page: 11
+        pdfTop: 70
       - label: "§5–6 · 표 4–6"
         usedFor: "인지 욕구에 따른 효과와 다른 과제에 적용할 때의 한계"
         page: 12

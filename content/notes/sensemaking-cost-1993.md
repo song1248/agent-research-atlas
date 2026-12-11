@@ -26,18 +26,22 @@ sources:
         claims: [claim-representation-loop]
         usedFor: "스키마의 생성, 자료 포괄, 표상 전환과 엔코돈의 사용"
         page: 3
-      - label: "p. 273 · 자료 추출과 자동 군집화"
+        pdfTop: 82
+      - label: "p. 273 · 자료 추출 비용과 자동 군집화의 효과"
         claims: [claim-cost-shift]
         usedFor: "추출·부호화 비용과 반복 비교의 이득"
         page: 5
-      - label: "pp. 274–275 · 식 1–4, 그림 7"
+        pdfTop: 508
+      - label: "p. 274 · 비용 항목과 식 1"
         claims: [claim-cost-shift]
         usedFor: "비용의 분해와 단발·반복 과제 모형"
         page: 6
-      - label: "pp. 275–276 · Technology and Sensemaking"
+        pdfTop: 450
+      - label: "p. 275 · 노트북 비교표를 이용한 검색"
         claims: [claim-task-directed-retrieval]
         usedFor: "노트북 구매 사례와 자료 검색·추출 지원"
         page: 7
+        pdfTop: 625
 ---
 
 Russell 등은 정보가 많은 과제를 이해하려면 검색이 전체 작업에서 맡는 역할을 먼저 봐야 한다고 말한다. 문서를 빨리 찾아도 비교에 쓸 형태로 자료를 추출하고 정리하는 시간이 그대로라면 전체 과업은 여전히 느릴 수 있다. 논문에서 **의미 형성**은 특정 과제의 질문에 답할 수 있도록 표상을 찾고 자료를 그 안에 부호화하는 과정이다.

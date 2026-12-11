@@ -22,10 +22,16 @@ sources:
       - label: "§3.1 · Formative Study"
         usedFor: "낯선 분야에서 비교 기준을 만들 때 겪는 어려움"
         page: 4
-      - label: "§4.1–4.3 · 그림 2"
+      - label: "그림 2 · 전체 기준, 문단 주석, 후속 검색"
         claims: [claim-main]
         usedFor: "비교 기준을 원문 문단과 후속 검색에 연결하는 설계"
         page: 5
+        pdfTop: 72
+      - label: "§4.2.2 · Local Grounding과 문단 주석"
+        claims: [claim-main]
+        usedFor: "해당 기준을 언급한 문단 표시와 이동"
+        page: 7
+        pdfTop: 199
       - label: "§5 · 표 2"
         usedFor: "참조 목록을 기준으로 계산한 정밀도와 재현율"
         page: 10

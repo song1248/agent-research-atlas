@@ -32,10 +32,12 @@ const citationLinks = data.sources.map(({ id, locations }) => {
   const source = citationById.get(id)!;
   return {
     source,
-    locations: locations.map(({ label, usedFor, page, url, excerpt, claims, image }, index) => {
+    locations: locations.map(({ label, usedFor, page, pdfTop, url, excerpt, claims, image }, index) => {
       const href = new URL(url ?? source.url);
       if (page) href.hash = `page=${page}`;
-      const pdf = source.preview && isPdfLocation(href) ? href : undefined;
+      if (pdfTop !== undefined) href.hash += `&view=FitH,${Math.round(pdfTop * 96 / 72)}`;
+      const pdf = source.preview && isPdfLocation(href) ? new URL(href) : undefined;
+      if (pdf) pdf.hash += `${pdf.hash ? '&' : '#'}navpanes=0`;
       return { key: `${id}-${index}`, label, usedFor, title: source.title, href, pdf, excerpt, claims, image };
     }),
   };

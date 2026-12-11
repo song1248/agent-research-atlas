@@ -25,10 +25,12 @@ sources:
         claims: [claim-schema-and-encodon]
         usedFor: "부품의 구체적인 기록과 다른 엔코돈으로 이어지는 항목"
         page: 1
-      - label: "p. 270 · 그림 2, Learning Loops"
+        pdfTop: 440
+      - label: "p. 270 · 그림 2 · 스키마의 변화"
         claims: [claim-schema-and-encodon]
         usedFor: "스키마의 변화와 자료 부호화"
         page: 2
+        pdfTop: 52
       - label: "p. 273 · The Main Gain: Automated Clustering"
         usedFor: "네 버전에서 달라진 항목과 군집화에 미친 영향"
         page: 5

@@ -25,6 +25,7 @@ sources:
         claims: [claim-query-from-slot]
         usedFor: "제품 이름과 아직 비어 있는 속성에서 다음 질문 도출"
         page: 7
+        pdfTop: 625
       - label: "p. 276 · Technology and Sensemaking"
         usedFor: "문서 구간 검색, 관련 부분 표시, 값의 형식 통일 제안"
         page: 8

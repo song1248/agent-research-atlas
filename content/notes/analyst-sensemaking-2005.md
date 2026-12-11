@@ -23,10 +23,12 @@ sources:
         claims: [claim-main]
         usedFor: "문서 보관, 증거 구절, 스키마, 잠정 가설의 구분"
         page: 2
+        pdfTop: 472
       - label: "§2.2 · 그림 2"
         claims: [claim-main]
         usedFor: "문서 수집과 가설 검토를 오가는 분석 모형"
         page: 3
+        pdfTop: 51
       - label: "Leverage Points · pp. 4–6"
         usedFor: "두 설명을 가르는 근거와 반례를 찾는 설계 제안"
         page: 6

@@ -24,10 +24,11 @@ sources:
       - label: "p. 270 · Learning Loops in Sensemaking"
         usedFor: "생성과 자료 포괄, 표상 전환의 세 과정"
         page: 2
-      - label: "p. 271 · 그림 4"
+      - label: "p. 271 · 잔여에 관한 설명과 그림 4"
         claims: [claim-residue]
         usedFor: "잔여의 정의, 범주의 수정, 목표 과제에서 엔코돈의 사용"
         page: 3
+        pdfTop: 54
       - label: "p. 272 · 그림 5"
         usedFor: "여러 작업에 나타난 학습 루프와 작업별 차이"
         page: 4

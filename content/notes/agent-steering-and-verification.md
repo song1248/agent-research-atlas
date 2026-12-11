@@ -20,25 +20,28 @@ brief:
 sources:
   - id: horvitz-1999
     locations:
-      - label: "From Beliefs to Actions · 그림 4–6"
+      - label: "Dialog as an Option for Action · 개입 또는 질의"
         claims: [claim-steering-scope]
         usedFor: "실행, 확인 질문, 대기를 선택하는 기대 이득"
-        page: 5
+        page: 6
+        pdfTop: 350
   - id: kazemitabaar-2024
     locations:
-      - label: "§4.1–4.2 · 설계"
+      - label: "§4.1.2–4.1.3 · Phasewise와 Stepwise"
         claims: [claim-steering-scope]
         usedFor: "단계별과 국면별 도구의 개입 단위"
-        page: 6
+        page: 7
+        pdfTop: 169
       - label: "§6.3 · Verification"
         usedFor: "검증에 사용한 단서와 참가자가 평가한 검증 난도"
         page: 13
   - id: bucinca-2021
     locations:
-      - label: "§3.2 · 조건"
+      - label: "§3.2.2 · Update 조건"
         claims: [claim-steering-scope]
         usedFor: "AI 추천 전에 독립 판단을 하는 Update 조건"
-        page: 6
+        page: 7
+        pdfTop: 423
       - label: "§4.1 · 표 2"
         usedFor: "AI 오답을 그대로 선택한 비율과 과업별 차이"
         page: 11

@@ -22,10 +22,11 @@ sources:
       - label: "LookOut 사례 · 그림 1–3"
         usedFor: "일정 초안, 직접 호출, 주간 일정 표시와 거절·수정"
         page: 2
-      - label: "From Beliefs to Actions · 그림 4–6"
+      - label: "Dialog as an Option for Action · 질의의 기대 효용"
         claims: [claim-main]
         usedFor: "의도 확률과 실행, 질의, 대기의 기대 이득"
-        page: 5
+        page: 6
+        pdfTop: 350
       - label: "User Attention and the Timing of Service · 그림 7"
         usedFor: "사용자의 주의 상태와 개입 시점"
         page: 7

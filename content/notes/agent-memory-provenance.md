@@ -20,26 +20,30 @@ brief:
 sources:
   - id: russell-1993
     locations:
-      - label: "pp. 269–270 · 그림 1, Learning Loops"
+      - label: "p. 269 · 그림 1 · 실제 부품 기록"
         claims: [claim-memory-provenance]
         usedFor: "스키마와 자료를 채운 기록의 구분"
         page: 1
+        pdfTop: 440
   - id: pirolli-card-2005
     locations:
       - label: "§2.2 · 그림 2"
         claims: [claim-memory-provenance]
         usedFor: "추출한 증거와 잠정 가설 사이의 되먹임"
         page: 3
+        pdfTop: 51
   - id: park-2023
     locations:
-      - label: "§4.1 · Memory and Retrieval"
+      - label: "§4.1 · 최근성, 중요도, 관련성으로 인출"
         claims: [claim-memory-provenance]
         usedFor: "메모리 스트림, 최근성·중요도·관련성 기반 인출"
-        page: 8
-      - label: "§4.2 · Reflection"
+        page: 9
+        pdfTop: 364
+      - label: "§4.2 · 그림 7 · 성찰에 인용한 기억"
         claims: [claim-memory-provenance]
         usedFor: "성찰을 만들 때 사용된 이전 메모리로 이어지는 포인터"
         page: 10
+        pdfTop: 72
 ---
 
 연구 에이전트가 세션을 바꾸어 같은 조사를 이어받으면 이전 결론과 함께 그 결론이 나온 기준을 찾아야 한다. 근거로 삼은 논문의 실험 조건이 달랐거나, 사용자가 그 근거를 뒤에 기각했다면 요약 한 줄을 다시 읽는 것만으로는 작업을 이어가기 어렵다. 여기서 다루는 메모리는 이어서 조사할 사람이 이전 판단을 재검토할 수 있는 기록이다.

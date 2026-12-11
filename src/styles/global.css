@@ -70,7 +70,7 @@ img { max-width: 100%; height: auto; }
 pre { overflow: auto; }
 
 .note-workspace > .note { min-width: 0; }
-[data-reader-open], .claim-evidence, .reader-panel button, .selection-actions button {
+[data-reader-open], .reader-panel button, .selection-actions button {
   color: #245588;
   background: #fff;
   border: 1px solid #ccd5df;
@@ -80,14 +80,36 @@ pre { overflow: auto; }
   cursor: pointer;
 }
 [data-reader-open] { border: 0; padding: 0; font-size: 0.91rem; text-decoration: underline; text-underline-offset: 0.16em; }
-.claim-evidence {
-  margin-inline-start: 0.45em;
-  vertical-align: 0.05em;
-  font-size: 0.77em;
+[data-evidence-block] {
+  position: relative;
+  cursor: pointer;
+}
+.evidence-anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 100%;
+  width: 1.1rem;
+  text-align: center;
+  opacity: 0;
   user-select: none;
 }
-.claim-evidence::before { content: "근거"; }
-[data-claim] { border-inline-start: 2px solid #c6d4e3; padding-inline-start: 0.65em; }
+.evidence-anchor::before { content: "#"; }
+[data-evidence-active], [data-evidence-block]:focus-within {
+  background: #edf3fa;
+  box-shadow: 0.3em 0 #edf3fa, -0.3em 0 #edf3fa;
+}
+[data-evidence-active] .evidence-anchor, .evidence-anchor:focus-visible { opacity: 1; }
+
+@media (hover: hover) {
+  [data-evidence-block]:hover {
+    background: #f3f6fa;
+    box-shadow: 0.3em 0 #f3f6fa, -0.3em 0 #f3f6fa;
+  }
+  [data-evidence-block]:hover .evidence-anchor { opacity: 1; }
+}
+@media (hover: none) {
+  .evidence-anchor { opacity: 0.58; }
+}
 button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #245588; outline-offset: 0.16em; }
 .reader-panel[hidden], .reader-panel [hidden], .selection-actions[hidden] { display: none; }
 .reader-panel {
@@ -145,7 +167,7 @@ form .reader-actions { margin-top: 0.55rem; }
   font-size: 0.83rem;
 }
 .selection-actions button { border: 0; padding: 0.3rem 0.5rem; }
-.selection-actions button:hover, .reader-panel button:hover, .claim-evidence:hover { background: #f3f6fa; }
+.selection-actions button:hover, .reader-panel button:hover { background: #f3f6fa; }
 
 .reader-visually-hidden {
   position: absolute;
@@ -200,8 +222,8 @@ form .reader-actions { margin-top: 0.55rem; }
   p { orphans: 2; widows: 2; }
   .note-brief { break-inside: avoid; margin-bottom: 0.8rem; }
   .note-tags { margin-bottom: 0.45rem; }
-  [data-reader-open], .reader-panel, .selection-actions, .claim-evidence, .public-reader-status, .branch-summary, .connection-reason { display: none; }
-  [data-claim] { border: 0; padding-inline-start: 0; }
+  [data-reader-open], .reader-panel, .selection-actions, .evidence-anchor, .public-reader-status, .branch-summary, .connection-reason { display: none; }
+  [data-claim] { background: transparent !important; box-shadow: none !important; }
   ::highlight(atlas-important), ::highlight(atlas-comments), ::highlight(atlas-active) { background: transparent; text-decoration: none; }
   .note-links { margin-top: 0.8rem; }
   .note-links h2, .note-source h2 { font-size: 11pt; }

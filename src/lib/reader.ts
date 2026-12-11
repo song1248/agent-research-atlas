@@ -39,10 +39,11 @@ export function startReader() {
   const live = document.querySelector<HTMLElement>('[data-reader-live]')!;
   const keyPrefix = `atlas:reader:v1:${panel.dataset.note}:`;
 
-  let trigger: HTMLButtonElement | undefined;
+  let trigger: HTMLElement | undefined;
   let pending: ReadingAnchor | undefined;
   let draft: Annotation | undefined;
   let selectingWithPointer = false;
+  let completedDrag = false;
   let dragStart: { x: number; y: number; point: [Node, number] } | undefined;
   let matches: { id: string; range: Range }[] = [];
 
@@ -82,23 +83,23 @@ export function startReader() {
     }
   }
 
-  function showPanel(view: 'annotations' | 'evidence', from = opener) {
+  function showPanel(view: 'annotations' | 'evidence', from: HTMLElement = opener) {
     if (from !== trigger) trigger?.setAttribute('aria-expanded', 'false');
     trigger = from;
     trigger.setAttribute('aria-expanded', 'true');
     annotationsView.hidden = view !== 'annotations';
     evidenceView.hidden = view !== 'evidence';
-    if (view === 'annotations') closeEvidence();
-    heading.textContent = view === 'annotations' ? '내 주석' : '이 문장의 근거';
+    if (view === 'annotations') evidence.close();
+    heading.textContent = view === 'annotations' ? '내 주석' : '이 문단의 근거';
     panel.hidden = false;
     heading.focus({ preventScroll: true });
   }
 
-  const closeEvidence = connectEvidence(evidenceView, content, (button) => showPanel('evidence', button));
+  const evidence = connectEvidence(evidenceView, content, (anchor) => showPanel('evidence', anchor));
 
   function closePanel() {
     panel.hidden = true;
-    closeEvidence();
+    evidence.close();
     trigger?.setAttribute('aria-expanded', 'false');
     trigger?.focus({ preventScroll: true });
     trigger = undefined;
@@ -252,7 +253,8 @@ export function startReader() {
   };
   panel.querySelector('[data-reader-close]')!.addEventListener('click', closePanel);
   content.addEventListener('click', (event) => {
-    if (getSelection()?.toString() || (event.target as Element).closest('a, button')) return;
+    const target = event.target as Element;
+    if (completedDrag || getSelection()?.toString() || target.closest('a, button')) return;
     const annotation = matches.find(({ range }) => Array.from(range.getClientRects()).some((rect) =>
       rect.left <= event.clientX && event.clientX <= rect.right &&
       rect.top <= event.clientY && event.clientY <= rect.bottom,
@@ -261,6 +263,8 @@ export function startReader() {
       showPanel('annotations');
       renderAnnotations(annotation.id);
       if (CSS.highlights) CSS.highlights.set('atlas-active', new Highlight(annotation.range));
+    } else if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      evidence.revealFrom(target);
     }
   });
   document.addEventListener('selectionchange', positionActions);
@@ -276,6 +280,7 @@ export function startReader() {
     const target = event.target as Element;
     if (event.button !== 0 || !content.contains(target) || target.closest('a, button')) return;
     selectingWithPointer = true;
+    completedDrag = false;
     actions.hidden = true;
     const point = event.pointerType === 'mouse' ? caretAt(event.clientX, event.clientY) : undefined;
     dragStart = point && { x: event.clientX, y: event.clientY, point };
@@ -285,11 +290,11 @@ export function startReader() {
     selectingWithPointer = false;
     const start = dragStart;
     dragStart = undefined;
+    completedDrag = Boolean(start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6);
     requestAnimationFrame(() => {
       const selection = getSelection();
       // Some desktop browsers move the caret during a drag on Korean text without extending the selection.
-      if (event.type === 'pointerup' && start && selection?.isCollapsed &&
-          Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) {
+      if (event.type === 'pointerup' && start && completedDrag && selection?.isCollapsed) {
         const end = caretAt(event.clientX, event.clientY);
         if (end) selection.setBaseAndExtent(...start.point, ...end);
       }

@@ -21,10 +21,11 @@ brief:
 sources:
   - id: russell-1993
     locations:
-      - label: "pp. 272–273 · Example 1"
+      - label: "p. 273 · 자료 추출과 부호화에 든 시간"
         claims: [claim-extraction-cost]
         usedFor: "자료 추출·입력에 든 시간과 기종 분류 방식"
         page: 5
+        pdfTop: 606
       - label: "p. 273 · Anytime Algorithms"
         usedFor: "군집화 자동화 이후 비교한 속성 수의 증가"
         page: 5

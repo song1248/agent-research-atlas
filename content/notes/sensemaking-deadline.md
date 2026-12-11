@@ -21,14 +21,16 @@ brief:
 sources:
   - id: russell-1993
     locations:
-      - label: "p. 274 · 식 1–2"
+      - label: "p. 274 · 비용 항목과 식 1"
         claims: [claim-deadline]
         usedFor: "자료와 비교 틀을 준비하는 비용과 목표 과제 비용의 구분"
         page: 6
-      - label: "p. 274 · 그림 7"
+        pdfTop: 450
+      - label: "p. 274 · One-off Tasks와 그림 7"
         claims: [claim-deadline]
         usedFor: "수작업과 전산화 방식의 예상 이득이 교차하는 시점"
         page: 6
+        pdfTop: 254
       - label: "p. 273 · Anytime Algorithms"
         usedFor: "시간이 더 생기면 더 좋은 결과를 계속 찾는 방식"
         page: 5

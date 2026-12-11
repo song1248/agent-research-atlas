@@ -19,14 +19,16 @@ brief:
 sources:
   - id: scaife-rogers-1996
     locations:
-      - label: "pp. 188–189"
+      - label: "p. 188 · 외부 인지의 세 가지 특징"
         claims: [claim-main]
         usedFor: "계산 부담의 외부화, 재표현, 그래픽 제약 구분"
         page: 4
-      - label: "pp. 191–196 · 그림 2–3"
+        pdfTop: 591
+      - label: "p. 192 · 그림 1 · 기하 문제의 문장과 도식"
         claims: [claim-main]
-        usedFor: "기호 도식과 회로·조각 맞추기 실험에 대한 검토"
-        page: 7
+        usedFor: "같은 기하 문제를 문장과 도식으로 표현한 예"
+        page: 8
+        pdfTop: 433
       - label: "pp. 209–210"
         usedFor: "그래픽 표현의 효과를 과제별로 판단하는 논의"
         page: 25

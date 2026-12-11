@@ -19,10 +19,16 @@ brief:
 sources:
   - id: gero-2024
     locations:
-      - label: "§4.3 · 그림 1–5"
+      - label: "§4.3.1 · 일치 구절 표시"
         claims: [claim-main]
         usedFor: "일치 구절, 특징 단어, 위치 기반 문장 묶음"
         page: 5
+        pdfTop: 478
+      - label: "§4.3.2–4.3.3 · 특징 단어와 문장 대응"
+        claims: [claim-main]
+        usedFor: "응답별 특징 단어와 위치·어휘 기반 문장 묶음"
+        page: 6
+        pdfTop: 101
       - label: "§5.3, §5.6 · 이메일 과제"
         usedFor: "이메일 초안을 고르고 고치는 작업에서의 결과"
         page: 9

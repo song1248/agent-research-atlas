@@ -34,7 +34,9 @@ Node.js 24에서 `npm ci`를 실행한다. `npm run dev`로 미리 보고, `npm 
 
 ## 본문에 근거 달기
 
-참고 위치에 `claims: [claim-definition]`을 넣으면 해당 문장 옆에 **근거** 버튼이 생긴다. 여러 위치가 같은 문장을 뒷받침하면 패널에서 위치를 고를 수 있다. 문헌 등록부에 `preview: true`를 넣은 PDF는 `page`에 지정한 쪽에서 열리고, 짧은 원문 발췌는 `excerpt`에 적는다. 노트 끝에는 문헌별 참고 위치가 표시된다.
+참고 위치에 `claims: [claim-definition]`을 넣으면 해당 문단을 눌러 근거를 열 수 있다. 문단에 마우스를 올리거나 키보드로 포커스하면 왼쪽에 문단 링크가 표시된다. 여러 위치가 같은 문단을 뒷받침하면 패널에서 위치를 고를 수 있다. 같은 문단을 다시 누르면 선택한 참고 위치로 돌아간다.
+
+문헌 등록부에 `preview: true`를 넣은 PDF는 `page`에 지정한 쪽에서 열린다. `pdfTop`에는 그 페이지 위에서부터 해당 문단, 표, 그림이 시작하기 직전까지의 거리를 PDF 포인트로 적는다. 뷰어가 위치 이동을 지원하면 해당 영역부터 보인다. 짧은 원문 발췌는 `excerpt`에 적는다. 노트 끝에는 문헌별 참고 위치가 표시된다.
 
 사용이 허용된 그림은 참고 위치의 `image`에 `url`, `alt`, `credit`을 넣어 표시한다. 예시는 [시각화 설계의 네 층위](https://song1248.github.io/agent-research-atlas/notes/visualization-design-2014/#claim-main)의 Munzner 그림 4.2다.
 

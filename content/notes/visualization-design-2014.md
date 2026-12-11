@@ -36,6 +36,7 @@ sources:
         claims: [claim-main]
         usedFor: "중첩 모형의 네 층위 정의"
         page: 2
+        pdfTop: 44
       - label: "§3.2–3.6"
         usedFor: "층위별 검증과 시제품을 통한 반복"
         page: 3
