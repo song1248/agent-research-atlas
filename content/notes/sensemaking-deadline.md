@@ -22,9 +22,11 @@ sources:
   - id: russell-1993
     locations:
       - label: "p. 274 · 식 1–2"
+        claims: [claim-deadline]
         usedFor: "자료와 비교 틀을 준비하는 비용과 목표 과제 비용의 구분"
         page: 6
       - label: "p. 274 · 그림 7"
+        claims: [claim-deadline]
         usedFor: "수작업과 전산화 방식의 예상 이득이 교차하는 시점"
         page: 6
       - label: "p. 273 · Anytime Algorithms"

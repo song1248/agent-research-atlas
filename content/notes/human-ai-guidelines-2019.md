@@ -20,6 +20,7 @@ sources:
   - id: amershi-2019
     locations:
       - label: "표 1 · G1–G18"
+        claims: [claim-main]
         usedFor: "상호작용 네 시점의 지침과 적용 사례"
         page: 3
       - label: "§3 · Phase 1, §4 · Phase 2"

@@ -20,9 +20,11 @@ sources:
   - id: scaife-rogers-1996
     locations:
       - label: "pp. 188–189"
+        claims: [claim-main]
         usedFor: "계산 부담의 외부화, 재표현, 그래픽 제약 구분"
         page: 4
       - label: "pp. 191–196 · 그림 2–3"
+        claims: [claim-main]
         usedFor: "기호 도식과 회로·조각 맞추기 실험에 대한 검토"
         page: 7
       - label: "pp. 209–210"

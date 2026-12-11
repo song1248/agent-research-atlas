@@ -23,6 +23,7 @@ sources:
         usedFor: "낯선 분야에서 비교 기준을 만들 때 겪는 어려움"
         page: 4
       - label: "§4.1–4.3 · 그림 2"
+        claims: [claim-main]
         usedFor: "비교 기준을 원문 문단과 후속 검색에 연결하는 설계"
         page: 5
       - label: "§5 · 표 2"

@@ -22,6 +22,7 @@ sources:
   - id: russell-1993
     locations:
       - label: "pp. 272–273 · Example 1"
+        claims: [claim-extraction-cost]
         usedFor: "자료 추출·입력에 든 시간과 기종 분류 방식"
         page: 5
       - label: "p. 273 · Anytime Algorithms"

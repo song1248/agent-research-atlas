@@ -22,6 +22,7 @@ sources:
       - label: "pp. 270–271 · 그림 4"
         usedFor: "세 학습 루프의 정의"
         page: 3
+        claims: [claim-definition]
 ---
 
 저자가 다룬 문제와 글의 중심 주장을 소개한다.

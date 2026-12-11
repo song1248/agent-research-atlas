@@ -20,6 +20,7 @@ sources:
   - id: gero-2024
     locations:
       - label: "§4.3 · 그림 1–5"
+        claims: [claim-main]
         usedFor: "일치 구절, 특징 단어, 위치 기반 문장 묶음"
         page: 5
       - label: "§5.3, §5.6 · 이메일 과제"

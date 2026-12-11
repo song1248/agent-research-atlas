@@ -23,15 +23,19 @@ sources:
         usedFor: "의미 형성의 정의와 검색을 전체 과업에서 봐야 하는 이유"
         page: 1
       - label: "p. 271 · 그림 4"
+        claims: [claim-representation-loop]
         usedFor: "스키마의 생성, 자료 포괄, 표상 전환과 엔코돈의 사용"
         page: 3
       - label: "p. 273 · 자료 추출과 자동 군집화"
+        claims: [claim-cost-shift]
         usedFor: "추출·부호화 비용과 반복 비교의 이득"
         page: 5
       - label: "pp. 274–275 · 식 1–4, 그림 7"
+        claims: [claim-cost-shift]
         usedFor: "비용의 분해와 단발·반복 과제 모형"
         page: 6
       - label: "pp. 275–276 · Technology and Sensemaking"
+        claims: [claim-task-directed-retrieval]
         usedFor: "노트북 구매 사례와 자료 검색·추출 지원"
         page: 7
 ---

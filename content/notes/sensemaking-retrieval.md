@@ -22,6 +22,7 @@ sources:
   - id: russell-1993
     locations:
       - label: "p. 275 · 노트북 구매 사례"
+        claims: [claim-query-from-slot]
         usedFor: "제품 이름과 아직 비어 있는 속성에서 다음 질문 도출"
         page: 7
       - label: "p. 276 · Technology and Sensemaking"

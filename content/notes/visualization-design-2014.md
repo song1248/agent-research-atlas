@@ -23,11 +23,17 @@ sources:
         usedFor: "설계 층위에 따라 검증을 달리하는 방법"
         url: "https://www.cs.ubc.ca/~tmm/vadbook/eamonn-figs/fig4.1.pdf"
       - label: "4장 · 그림 4.2"
+        claims: [claim-main]
         usedFor: "도메인, 추상화, 표현, 알고리즘의 네 설계 층위"
         url: "https://www.cs.ubc.ca/~tmm/vadbook/eamonn-figs/fig4.2.pdf"
+        image:
+          url: "https://www.cs.ubc.ca/~tmm/vadbook/eamonn-figs/fig4.2.small.png"
+          alt: "바깥의 도메인부터 데이터와 과업 추상화, 시각 표현과 상호작용, 안쪽의 알고리즘으로 이어지는 네 층위"
+          credit: "Visualization Analysis and Design. Tamara Munzner, illustrations by Eamonn Maguire. A K Peters Visualization Series, CRC Press, 2014. CC BY 4.0."
   - id: munzner-2009
     locations:
       - label: "§2 · 그림 1"
+        claims: [claim-main]
         usedFor: "중첩 모형의 네 층위 정의"
         page: 2
       - label: "§3.2–3.6"

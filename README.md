@@ -32,6 +32,14 @@ Node.js 24에서 `npm ci`를 실행한다. `npm run dev`로 미리 보고, `npm 
 
 상위 노트와 홈에 세부 노트 목록이 자동으로 표시된다. 세부 노트도 각각 주제·분야·목적 태그, 요약표, 참고 위치를 가진다. 기존 `part_of` 문장 연결이 있으면 그 문장으로 이동하고, 새 묶음은 `links.jsonl`을 따로 수정할 필요 없이 동작한다. 홈의 관점별 글도 `order`로 순서를 정할 수 있다.
 
-## 원문 나란히 보기
+## 본문에 근거 달기
 
-출처가 브라우저 안에서 열 수 있는 PDF를 제공하면 문헌 등록부의 `preview: true`로 미리보기를 켠다. 노트에 `page`가 있으면 그 PDF 페이지부터 열린다. 직접 표시하기 어려운 문서의 짧은 원문 발췌는 참고 위치의 `excerpt`에 넣을 수 있다. 노트에서는 미리보기와 원문 새 탭 링크를 함께 제공한다.
+참고 위치에 `claims: [claim-definition]`을 넣으면 해당 문장 옆에 **근거** 버튼이 생긴다. 여러 위치가 같은 문장을 뒷받침하면 패널에서 위치를 고를 수 있다. 문헌 등록부에 `preview: true`를 넣은 PDF는 `page`에 지정한 쪽에서 열리고, 짧은 원문 발췌는 `excerpt`에 적는다. 노트 끝에는 문헌별 참고 위치가 표시된다.
+
+사용이 허용된 그림은 참고 위치의 `image`에 `url`, `alt`, `credit`을 넣어 표시한다. 예시는 [시각화 설계의 네 층위](https://song1248.github.io/agent-research-atlas/notes/visualization-design-2014/#claim-main)의 Munzner 그림 4.2다.
+
+## 읽기 도구
+
+본문에서 텍스트를 선택하면 **중요 표시**와 **내 댓글** 메뉴가 열린다. **읽기 도구**에는 목차와 해당 글에 저장한 주석이 표시된다. 개인 주석은 현재 브라우저에 저장된다. **공개 댓글**은 새 탭의 같은 글에서 Hypothesis를 열며 게시에는 Hypothesis 계정이 필요하다.
+
+문장을 다시 찾는 방식은 W3C의 Text Quote Selector와 저장 위치를 참고했다. 선택 메뉴와 사이드 주석의 흐름은 Hypothesis와 Recogito의 텍스트 주석 방식을 참고했다. [W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/) · [Hypothesis 주석 안내](https://web.hypothes.is/help/annotation-basics-in-the-hypothesis-web-app/) · [Recogito Text Annotator](https://github.com/recogito/text-annotator-js)

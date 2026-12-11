@@ -21,19 +21,23 @@ sources:
   - id: russell-1993
     locations:
       - label: "pp. 269–270 · 그림 1, Learning Loops"
+        claims: [claim-memory-provenance]
         usedFor: "스키마와 자료를 채운 기록의 구분"
         page: 1
   - id: pirolli-card-2005
     locations:
       - label: "§2.2 · 그림 2"
+        claims: [claim-memory-provenance]
         usedFor: "추출한 증거와 잠정 가설 사이의 되먹임"
         page: 3
   - id: park-2023
     locations:
       - label: "§4.1 · Memory and Retrieval"
+        claims: [claim-memory-provenance]
         usedFor: "메모리 스트림, 최근성·중요도·관련성 기반 인출"
         page: 8
       - label: "§4.2 · Reflection"
+        claims: [claim-memory-provenance]
         usedFor: "성찰을 만들 때 사용된 이전 메모리로 이어지는 포인터"
         page: 10
 ---

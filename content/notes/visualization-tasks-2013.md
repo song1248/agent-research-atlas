@@ -20,9 +20,11 @@ sources:
   - id: brehmer-munzner-2013
     locations:
       - label: "§3.1 · 그림 1–2"
+        claims: [claim-main]
         usedFor: "목적의 층위와 대상·위치에 따른 탐색 구분"
         page: 3
       - label: "§3.2–3.3 · 그림 3"
+        claims: [claim-main]
         usedFor: "수행 방법과 과업의 입출력"
         page: 4
       - label: "§4 · Case Study"

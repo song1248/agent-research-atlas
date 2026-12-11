@@ -23,6 +23,7 @@ sources:
         usedFor: "식재료 과제, 조언을 보여 주는 방식, 참가자 구성"
         page: 5
       - label: "§4.1–4.3 · 표 1–3"
+        claims: [claim-main]
         usedFor: "AI 오답 수용, 판단 정확도, 사용 경험"
         page: 10
       - label: "§5–6 · 표 4–6"

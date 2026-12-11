@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
 import NoteBranch from '../../components/NoteBranch.astro';
-import SourcePreview from '../../components/SourcePreview.astro';
+import ReaderPanel from '../../components/ReaderPanel.astro';
 import { citationById, getResearch, isPdfLocation, links, noteKinds, topicById, topicFacets, topicPaths } from '../../lib/research';
 import { noteUrl } from '../../lib/paths';
 
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 const { byId, parentsById, childrenById, familyAnchors } = await getResearch();
-const { Content } = await render(note);
+const { Content, headings } = await render(note);
 const { id, data } = note;
 const parents = parentsById.get(id)!;
 const children = childrenById.get(id)!;
@@ -32,20 +32,18 @@ const citationLinks = data.sources.map(({ id, locations }) => {
   const source = citationById.get(id)!;
   return {
     source,
-    locations: locations.map(({ label, usedFor, page, url, excerpt }, index) => {
+    locations: locations.map(({ label, usedFor, page, url, excerpt, claims, image }, index) => {
       const href = new URL(url ?? source.url);
       if (page) href.hash = `page=${page}`;
       const pdf = source.preview && isPdfLocation(href) ? href : undefined;
-      const preview = pdf || excerpt
-        ? { key: `${id}-${index}`, label, usedFor, title: source.title, href, pdf, excerpt }
-        : undefined;
-      return { label, usedFor, href: page || url ? href : undefined, preview };
+      return { key: `${id}-${index}`, label, usedFor, title: source.title, href, pdf, excerpt, claims, image };
     }),
   };
 });
-const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ preview }) => preview ? [preview] : []));
+const evidence = citationLinks.flatMap(({ locations }) => locations.filter(({ claims }) => claims.length > 0));
 ---
 <Site title={data.title} description={data.summary}>
+  <button slot="navigation" type="button" data-reader-open aria-controls="reader-panel" aria-expanded="false" hidden>읽기 도구</button>
   <div class="note-workspace">
     <article class="note">
       <header class="note-header">
@@ -70,20 +68,18 @@ const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ p
             </dd>
           </>}
         </dl>
-        <div class="note-source-jump">
-          <a href="#references">참고 문서와 위치로 이동</a>
-          {previews.length > 0 && <button type="button" data-preview-key={previews[0].key}
-            aria-controls="source-preview" aria-expanded="false" hidden>원문 나란히 보기</button>}
-        </div>
       </header>
-      <table class="note-brief">
-        <caption>핵심 요약</caption>
-        <thead><tr>{data.brief.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-        <tbody>{data.brief.rows.map(([key, finding]) => (
-          <tr><th scope="row">{key}</th><td>{finding}</td></tr>
-        ))}</tbody>
-      </table>
-      <div class="note-body"><Content /></div>
+      <p class="public-reader-status" data-public-status role="status" hidden></p>
+      <div data-reading-content>
+        <table class="note-brief" id="note-summary">
+          <caption>핵심 요약</caption>
+          <thead><tr>{data.brief.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+          <tbody>{data.brief.rows.map(([key, finding]) => (
+            <tr><th scope="row">{key}</th><td>{finding}</td></tr>
+          ))}</tbody>
+        </table>
+        <div class="note-body"><Content /></div>
+      </div>
       {children.length > 0 && <section class="note-links" aria-labelledby="series-notes">
         <h2 id="series-notes">세부 노트</h2>
         <ol>
@@ -115,11 +111,9 @@ const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ p
                 {source.doi && source.url !== `https://doi.org/${source.doi}` && <> · <a href={`https://doi.org/${source.doi}`}>DOI</a></>}
               </p>
               <ul class="citation-locations">
-                {locations.map(({ label, usedFor, href, preview }) => (
+                {locations.map(({ label, usedFor, href }) => (
                   <li>
-                    {href ? <a href={href}>{label}</a> : <span>{label}</span>}<span> · {usedFor}</span>
-                    {preview && <button type="button" data-preview-key={preview.key}
-                      aria-label={`${label} 나란히 보기`} aria-controls="source-preview" aria-expanded="false" hidden>나란히 보기</button>}
+                    <a href={href}>{label}</a><span> · {usedFor}</span>
                   </li>
                 ))}
               </ul>
@@ -128,6 +122,6 @@ const previews = citationLinks.flatMap(({ locations }) => locations.flatMap(({ p
         </ul>
       </section>
     </article>
-    {previews.length > 0 && <SourcePreview entries={previews} />}
+    <ReaderPanel {id} {evidence} headings={headings.filter(({ depth }) => depth === 2)} />
   </div>
 </Site>

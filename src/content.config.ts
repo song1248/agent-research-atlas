@@ -4,12 +4,15 @@ import { z } from 'astro/zod';
 
 const text = z.string().trim().min(1);
 const pair = z.tuple([text, text]);
+const httpsUrl = z.url().refine((value) => value.startsWith('https://'));
 const sourceLocation = z.object({
   label: text,
   usedFor: text,
   page: z.number().int().positive().optional(),
   excerpt: text.optional(),
-  url: z.url().refine((value) => value.startsWith('https://')).optional(),
+  url: httpsUrl.optional(),
+  claims: z.array(text.regex(/^claim-[a-z0-9]+(?:-[a-z0-9]+)*$/)).default([]),
+  image: z.object({ url: httpsUrl, alt: text, credit: text }).optional(),
 });
 
 const notes = defineCollection({

@@ -25,6 +25,7 @@ sources:
         usedFor: "정기 기업 정보 소식지의 예와 장기 이득률의 목표"
         page: 6
       - label: "p. 275 · 식 3–4"
+        claims: [claim-long-run-gain]
         usedFor: "자료 유형과 도착률에 따른 선택, 모형의 가정과 한계"
         page: 7
 ---

@@ -36,6 +36,7 @@ async function collect(directory) {
       const noteId = /^\/notes\/([^/]+)\/$/.exec(route)?.[1];
       const ids = new Set();
       const urls = [];
+      const evidenceClaims = new Set();
       const document = parse(await readFile(filename, 'utf8'));
       walk(document, (node) => {
         const attributes = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
@@ -47,9 +48,15 @@ async function collect(directory) {
         }
         if (href && ['a', 'link'].includes(node.tagName)) urls.push(href);
         if (src && ['img', 'script'].includes(node.tagName)) urls.push(src);
+        if (attributes['data-claim-refs']) {
+          for (const anchor of attributes['data-claim-refs'].split(' ')) evidenceClaims.add(anchor);
+        }
       });
       if (noteId) {
         noteIds.add(noteId);
+        for (const anchor of evidenceClaims) {
+          if (!claims.has(`${noteId}#${anchor}`)) errors.push(`${route}: evidence points to missing claim #${anchor}`);
+        }
         if (![...ids].some((id) => claims.has(`${noteId}#${id}`))) {
           errors.push(`${route}: no stable claim anchor`);
         }

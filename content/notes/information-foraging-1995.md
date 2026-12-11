@@ -20,6 +20,7 @@ sources:
   - id: pirolli-card-1995
     locations:
       - label: "Example 1 · Patch Analysis, 그림 2"
+        claims: [claim-main]
         usedFor: "자료 묶음에 머무는 기준과 관련성 정렬의 모형 예측"
         excerpt: "when the instantaneous gain rate equals the overall rate of gain"
         url: "https://www.chi1995.chistatic.hosting.acm.org/proceedings/papers/ppp_bdy.htm#:~:text=when%20the%20instantaneous%20gain%20rate%20equals%20the%20overall%20rate%20of%20gain"

@@ -21,6 +21,7 @@ sources:
   - id: gero-2024
     locations:
       - label: "§4.3.3–4.3.5 · 그림 1, 4–5"
+        claims: [claim-output-evidence]
         usedFor: "문장 대응과 격자·교차 배열"
         page: 6
       - label: "§5.7.1 · 모델 비교 결과"
@@ -29,11 +30,13 @@ sources:
   - id: liu-2024
     locations:
       - label: "§4.1–4.2 · 그림 2"
+        claims: [claim-output-evidence]
         usedFor: "주제별 기준과 문단 표시의 연결"
         page: 5
   - id: brehmer-munzner-2013
     locations:
       - label: "§3.3–4 · 과업 입출력과 사례"
+        claims: [claim-output-evidence]
         usedFor: "한 과업의 출력이 후속 과업의 입력이 되는 구조"
         page: 4
 ---

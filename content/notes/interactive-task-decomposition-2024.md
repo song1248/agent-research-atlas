@@ -23,6 +23,7 @@ sources:
         usedFor: "대화형 분석에서 검증과 방향 설정이 어려웠던 지점"
         page: 4
       - label: "§4.1–4.2 · 그림 1"
+        claims: [claim-main]
         usedFor: "대화형, 세부 과업별, 작업 국면별 인터페이스의 차이"
         page: 6
       - label: "§5.1–5.4 · User Evaluation"

@@ -21,11 +21,13 @@ sources:
   - id: horvitz-1999
     locations:
       - label: "From Beliefs to Actions · 그림 4–6"
+        claims: [claim-steering-scope]
         usedFor: "실행, 확인 질문, 대기를 선택하는 기대 이득"
         page: 5
   - id: kazemitabaar-2024
     locations:
       - label: "§4.1–4.2 · 설계"
+        claims: [claim-steering-scope]
         usedFor: "단계별과 국면별 도구의 개입 단위"
         page: 6
       - label: "§6.3 · Verification"
@@ -34,6 +36,7 @@ sources:
   - id: bucinca-2021
     locations:
       - label: "§3.2 · 조건"
+        claims: [claim-steering-scope]
         usedFor: "AI 추천 전에 독립 판단을 하는 Update 조건"
         page: 6
       - label: "§4.1 · 표 2"

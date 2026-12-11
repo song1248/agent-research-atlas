@@ -22,9 +22,11 @@ sources:
   - id: russell-1993
     locations:
       - label: "p. 269 · 그림 1"
+        claims: [claim-schema-and-encodon]
         usedFor: "부품의 구체적인 기록과 다른 엔코돈으로 이어지는 항목"
         page: 1
       - label: "p. 270 · 그림 2, Learning Loops"
+        claims: [claim-schema-and-encodon]
         usedFor: "스키마의 변화와 자료 부호화"
         page: 2
       - label: "p. 273 · The Main Gain: Automated Clustering"

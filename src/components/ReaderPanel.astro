@@ -1,0 +1,61 @@
+---
+import SourcePreview, { type Evidence } from './SourcePreview.astro';
+
+interface Props {
+  id: string;
+  evidence: Evidence[];
+  headings: { slug: string; text: string }[];
+}
+const { id, evidence, headings } = Astro.props;
+---
+<aside id="reader-panel" class="reader-panel" data-note={id} aria-labelledby="reader-heading" hidden>
+  <div class="reader-panel-header">
+    <h2 id="reader-heading" tabindex="-1">내 주석</h2>
+    <button type="button" data-reader-close>닫기</button>
+  </div>
+  <section data-annotations-view>
+    <details class="reader-outline">
+      <summary>이 글의 목차</summary>
+      <ul>
+        <li><a href="#note-summary">핵심 요약</a></li>
+        {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+        <li><a href="#references">참고한 문서와 위치</a></li>
+      </ul>
+    </details>
+    <form data-annotation-form hidden>
+      <blockquote data-draft-quote></blockquote>
+      <label for="reader-comment">내 댓글</label>
+      <textarea id="reader-comment" rows="3" maxlength="4000" required></textarea>
+      <div class="reader-actions">
+        <button type="submit">저장</button>
+        <button type="button" data-draft-cancel>취소</button>
+      </div>
+    </form>
+    <p class="reader-status" data-storage-error role="status" hidden></p>
+    <p class="reader-status" data-empty-annotations>본문을 드래그해 중요 표시나 댓글을 남길 수 있습니다.</p>
+    <ul class="reader-annotations" data-annotation-list></ul>
+    <p class="reader-footer">내 주석은 이 브라우저에 저장됩니다. <a href="?comments=public" target="_blank" rel="noopener">공개 댓글 ↗</a></p>
+  </section>
+  <SourcePreview entries={evidence} />
+</aside>
+<div class="selection-actions" data-selection-actions role="group" aria-label="선택한 문장에 주석 달기" hidden>
+  <button type="button" data-add-highlight>중요 표시</button>
+  <button type="button" data-add-comment aria-controls="reader-panel">내 댓글</button>
+</div>
+<span class="reader-visually-hidden" data-reader-live role="status"></span>
+<template id="reader-annotation-item">
+  <li>
+    <button type="button" class="reader-passage" data-find-annotation></button>
+    <p data-annotation-comment hidden></p>
+    <p class="reader-status" data-orphaned hidden>바뀐 본문에서 이 구절을 찾지 못했습니다.</p>
+    <div class="reader-actions">
+      <button type="button" data-edit-annotation>댓글 추가</button>
+      <button type="button" data-toggle-important aria-pressed="false">중요</button>
+      <button type="button" data-delete-annotation>삭제</button>
+    </div>
+  </li>
+</template>
+<script>
+  import { startReader } from '../lib/reader';
+  startReader();
+</script>
