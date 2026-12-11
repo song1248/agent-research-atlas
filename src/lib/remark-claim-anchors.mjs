@@ -1,5 +1,6 @@
 // Markdown parses [¶](#claim-id) as an ordinary inline link.
 // Published pages give claim paragraphs and inline source links stable IDs.
+// Headings can retain their published IDs when their wording changes.
 export default function claimAnchors() {
   return (tree, file) => {
     const seen = new Set();
@@ -14,6 +15,15 @@ export default function claimAnchors() {
         node.data.hProperties = { ...node.data.hProperties, id: `cite-${count}-${key}`, 'data-source-key': key };
       }
       if (!node.children) return;
+      if (node.type === 'heading') {
+        const last = node.children.at(-1);
+        const marker = last?.type === 'text' && / \{#([\p{L}\p{N}_-]+)\}$/u.exec(last.value);
+        if (marker) {
+          last.value = last.value.slice(0, marker.index);
+          node.data ??= {};
+          node.data.hProperties = { ...node.data.hProperties, id: marker[1] };
+        }
+      }
       if (node.type === 'paragraph') {
         const markers = node.children.filter((child) =>
           child.type === 'link' &&
