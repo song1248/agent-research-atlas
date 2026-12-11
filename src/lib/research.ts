@@ -4,6 +4,7 @@ import { parse } from 'yaml';
 import topicsRaw from '../../content/topics/topics.yaml?raw';
 import referencesRaw from '../../content/references/library.yaml?raw';
 import linksRaw from '../../content/relations/links.jsonl?raw';
+import readingPathRaw from '../../content/reading-path.yaml?raw';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const topicSchema = z.object({
@@ -34,6 +35,10 @@ const relationSchema = z.object({
   relation: z.enum(['explains', 'requires', 'extends', 'applies', 'supports', 'contradicts', 'compares', 'part_of']),
   reason: z.string().min(1),
 });
+const readingPath = z.array(z.object({
+  note: slug,
+  area: z.string().min(1),
+})).parse(parse(readingPathRaw));
 const topics = z.array(topicSchema).parse(parse(topicsRaw));
 const references = z.array(citationSchema).parse(parse(referencesRaw));
 export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
@@ -101,7 +106,13 @@ const noteData = getCollection('notes').then((entries) => {
     if (edgeKeys.has(key) || from === to) throw new Error(`연결 중복 또는 자기 연결: ${key}`);
     edgeKeys.add(key);
   }
-  return { notes, byId };
+  const orderedReadings = new Map<string, string>();
+  for (const { note, area } of readingPath) {
+    if (!byId.get(note)?.data.sources.length) throw new Error(`학습 문헌 노트 확인: ${note}`);
+    if (orderedReadings.has(note)) throw new Error(`학습 문헌 중복: ${note}`);
+    orderedReadings.set(note, area);
+  }
+  return { notes, byId, orderedReadings };
 });
 
 export const getResearch = () => noteData;

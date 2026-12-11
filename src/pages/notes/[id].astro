@@ -21,10 +21,10 @@ const related = links.filter(({ source, target, relation }) =>
 
 const citationLinks = data.sources.map((key) => {
   const source = citationById.get(key)!;
-  const pdf = new URL(source.url);
-  if (data.sources.length === 1 && data.sourcePage) pdf.hash = `page=${data.sourcePage}`;
+  const sourceUrl = new URL(source.url);
+  if (data.sources.length === 1 && data.sourcePage) sourceUrl.hash = `page=${data.sourcePage}`;
   const location = data.sources.length === 1 ? data.sourceLocation : undefined;
-  return { source, pdf, location };
+  return { source, sourceUrl, location };
 });
 ---
 <Site title={data.title} description={data.summary}>
@@ -52,9 +52,11 @@ const citationLinks = data.sources.map((key) => {
       </ul>
     </section>}
     {citationLinks.length > 0 && <footer class="note-source">
-      {citationLinks.map(({ source, pdf, location }) => (
+      {citationLinks.map(({ source, sourceUrl, location }) => (
         <p class="citation">
-          <a href={pdf}>{location ? `원문 ${location}` : source.title}</a>
+          <span>{source.authors} ({source.year}). </span>
+          <cite><a href={sourceUrl}>{source.title}</a></cite>
+          {location && <> · {location}</>}
           {source.doi && <> · <a href={`https://doi.org/${source.doi}`}>DOI</a></>}
         </p>
       ))}

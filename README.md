@@ -11,3 +11,5 @@ Node.js 24에서 `npm ci`를 실행한다. `npm run dev`로 미리 보고, `npm 
 연결할 문장의 문단 끝에는 `[¶](#claim-stable-id)` 형식으로 ID를 붙인다. `content/relations/links.jsonl`에 양쪽 문장의 노트 ID, 앵커, 인용문, 검토일을 기록한다. 하위 노트에서 묶음 노트로 향하는 관계는 `part_of`다. 빌드는 링크와 인용문이 실제 게시물과 일치하는지 확인한다.
 
 화면 서식은 `src/styles/global.css`에 있다.
+
+홈의 문헌 순서와 학습 영역은 `content/reading-path.yaml`에서 관리한다.

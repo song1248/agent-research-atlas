@@ -1,9 +1,9 @@
 ---
 import Site from '../layouts/Site.astro';
-import { getResearch, links } from '../lib/research';
+import { citationById, getResearch, links } from '../lib/research';
 import { noteUrl } from '../lib/paths';
 
-const { notes, byId } = await getResearch();
+const { notes, byId, orderedReadings } = await getResearch();
 const parts = links.filter(({ relation }) => relation === 'part_of');
 const shownAsPart = new Set(parts.map(({ source }) => source.post));
 const roots = notes.filter(({ id }) => !shownAsPart.has(id));
@@ -11,20 +11,27 @@ const shownInIndex = new Set([...roots.map(({ id }) => id), ...parts
   .filter(({ target }) => !shownAsPart.has(target.post))
   .map(({ source }) => source.post)]);
 const standalone = notes.filter(({ id }) => !shownInIndex.has(id));
+const indexNotes = [
+  ...[...orderedReadings.keys()].map((id) => byId.get(id)!),
+  ...[...roots, ...standalone].filter(({ id }) => !orderedReadings.has(id)),
+];
 ---
 <Site title="연구 노트">
   <h1>연구 노트</h1>
-  <ul class="note-index">
-    {[...roots, ...standalone].map(({ id, data }) => {
+  <ol class="note-index">
+    {indexNotes.map(({ id, data }) => {
+      const area = orderedReadings.get(id);
+      const source = area ? citationById.get(data.sources[0]) : undefined;
       const children = [...new Set(parts.filter(({ target }) => target.post === id).map(({ source }) => source.post))];
       return (
         <li>
-          <a href={noteUrl(id)}>{data.title}</a>
+          <a href={noteUrl(id)}>{source ? `${source.title} (${source.year})` : data.title}</a>
+          {area && <small class="reading-area">{area}</small>}
           {children.length > 0 && <ul>
             {children.map((child) => <li><a href={noteUrl(child)}>{byId.get(child)!.data.title}</a></li>)}
           </ul>}
         </li>
       );
     })}
-  </ul>
+  </ol>
 </Site>

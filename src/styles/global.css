@@ -28,7 +28,9 @@ p { margin: 0.8em 0; }
 ol, ul { padding-inline-start: 1.45em; }
 li + li { margin-top: 0.24em; }
 .note-index ul { margin-top: 0.35em; }
+.note-index > li + li { margin-top: 0.6em; }
 .note-index > li > a { font-weight: 650; }
+.reading-area { display: block; color: #525c69; font-size: 0.82rem; }
 
 .note-parent { margin: 0 0 0.55rem; color: #525c69; font-size: 0.82rem; }
 .note-header { border-bottom: 1px solid #dde1e6; margin-bottom: 1.15rem; }

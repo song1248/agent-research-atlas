@@ -29,3 +29,22 @@
   title: 다음 단계 정하기
   facet: purpose
   description: 비용과 예상 이득에 따라 조사 범위나 방식을 선택한다.
+- id: visualization
+  title: 시각화
+  facet: concept
+  parents: [representation]
+  description: 정보 표현의 구조와 상호작용을 목표 과제에 맞춘다.
+- id: human-ai-interaction
+  title: 인간–AI 상호작용
+  facet: concept
+  description: AI와 사람이 작업을 조정하고 오류를 다루는 방식을 살펴본다.
+- id: initiative
+  title: 주도권
+  facet: concept
+  parents: [human-ai-interaction]
+  description: 작업에 먼저 개입하거나 다음 행동을 선택할 주체를 정한다.
+- id: reliance
+  title: AI 의존
+  facet: concept
+  parents: [human-ai-interaction]
+  description: AI의 제안을 받아들이거나 독립적으로 검증하는 판단.
