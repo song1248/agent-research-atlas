@@ -1,10 +1,19 @@
 ---
 import Site from '../../layouts/Site.astro';
 import TagBranch from '../../components/TagBranch.astro';
+import { formatTree, sourceFacets, sourceFormatGroup, sourceOptions, sources, sourceTags, sourceTagUrl } from '../../lib/source-library';
 import { getResearch, topicById, topicFacets, topicNotes, topicRoots } from '../../lib/research';
 
 const { notes } = await getResearch();
 const counts = new Map([...topicById.values()].map((topic) => [topic.id, topicNotes(topic, notes).length]));
+const sourceCounts = new Map(sourceFacets.map(({ id }) => {
+  const counts = new Map<string, number>();
+  for (const source of sources) {
+    const { key } = sourceTags(source)[id];
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return [id, counts];
+}));
 ---
 <Site title="태그 트리">
   <h1>태그 트리</h1>
@@ -16,4 +25,27 @@ const counts = new Map([...topicById.values()].map((topic) => [topic.id, topicNo
       </ul>
     </section>
   ))}
+  <section aria-labelledby="source-tags">
+    <h2 id="source-tags">자료 태그</h2>
+    <ul class="tag-tree">
+      {sourceFacets.map(({ id, label }) => (
+        <li>{label}
+          <ul>
+            {id === 'format' ? formatTree.map(({ key, label, formats }) => (
+              <li><a href={sourceTagUrl(id, key)}>{label}</a>
+                <small class="tag-count">{sources.filter((source) => sourceFormatGroup(source) === key).length}건</small>
+                <ul>
+                  {Object.entries(formats).map(([key, name]) => <li>
+                    <a href={sourceTagUrl(id, key)}>{name}</a> <small class="tag-count">{sourceCounts.get(id)?.get(key) ?? 0}건</small>
+                  </li>)}
+                </ul>
+              </li>
+            )) : sourceOptions(id).map(({ key, label }) => <li>
+              <a href={sourceTagUrl(id, key)}>{label}</a> <small class="tag-count">{sourceCounts.get(id)?.get(key) ?? 0}건</small>
+            </li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Site>

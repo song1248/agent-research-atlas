@@ -18,7 +18,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header">
       <a href={url()}>Agent Research Atlas</a>
-      <nav aria-label="탐색"><slot name="navigation" /><a href={url('tags/')}>태그 트리</a></nav>
+      <nav aria-label="탐색"><slot name="navigation" /><a href={url('tags/')}>태그 트리</a><a href={url('sources/')}>자료</a><a href={url('archive/')}>기록</a></nav>
     </header>
     <main><slot /></main>
   </body>

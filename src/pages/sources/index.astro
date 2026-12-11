@@ -1,0 +1,137 @@
+---
+import Site from '../../layouts/Site.astro';
+import SourceTags from '../../components/SourceTags.astro';
+import { getResearch, topicById, topicFacets } from '../../lib/research';
+import { citationInfo, formatTree, sourceFacets, sourceFormatGroup, sourceOptions, sourceTags, sources } from '../../lib/source-library';
+import { noteUrl, url } from '../../lib/paths';
+
+const { notes, orderedReadings } = await getResearch();
+const notesBySource = new Map(sources.map(({ id }) => [id, [] as typeof notes]));
+for (const note of notes) {
+  for (const { id } of note.data.sources) notesBySource.get(id)!.push(note);
+}
+const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));
+---
+<Site title="자료 목록">
+  <h1>자료 목록</h1>
+  <p class="collection-links">
+    <a href={url('tags/#source-tags')}>자료 태그 트리</a>
+    <a href="https://github.com/song1248/agent-research-atlas#자료-추가">자료 추가 안내</a>
+    <a href={url('archive/sources/')}>자료 변경 기록</a>
+  </p>
+  <form class="library-filters" role="search" aria-label="자료 탐색" data-library-form hidden>
+    <label class="library-search">
+      검색
+      <input name="q" type="search" placeholder="제목, 저자, 연구 주제" />
+    </label>
+    {sourceFacets.map(({ id, label }) => (
+      <label>
+        {label}
+        <select name={id}>
+          <option value="">전체</option>
+          {id === 'format' ? formatTree.map(({ key, label, formats }) => (
+            <optgroup label={label}>
+              <option value={key}>{label} 전체</option>
+              {Object.entries(formats).map(([format, name]) => <option value={format}>{name}</option>)}
+            </optgroup>
+          )) : sourceOptions(id).map(({ key, label }) => <option value={key}>{label}</option>)}
+        </select>
+      </label>
+    ))}
+    <label>
+      정렬
+      <select name="sort">
+        <option value="">발행 연도순</option>
+        <option value="cited">인용수순</option>
+      </select>
+    </label>
+    <button type="reset">초기화</button>
+  </form>
+  <p class="library-status" role="status" data-library-count>자료 {entries.length}건</p>
+  <ol class="library-list" data-library-list>
+    {entries.map((source) => {
+      const { id, title, authors, year, venue, extent, doi } = source;
+      const linkedNotes = notesBySource.get(id)!;
+      const tags = sourceTags(source);
+      const linkedTerms = linkedNotes.flatMap(({ id, data }) => [
+        data.title, orderedReadings.get(id),
+        ...topicFacets.flatMap(({ id }) => data.tags[id].map((key) => topicById.get(key)?.title)),
+      ]);
+      const searchable = [id, title, authors, year, venue, doi, source.url,
+        ...linkedTerms, ...Object.values(tags).map(({ label }) => label),
+      ].join(' ');
+      const filters = Object.fromEntries(sourceFacets.map(({ id }) => ['data-' + id, tags[id].key]));
+      return <li id={`source-${id}`} data-search={searchable} data-format-group={sourceFormatGroup(source)} data-citations={citationInfo(source)?.count ?? -1} {...filters}>
+        <h2><a href={source.url}>{title}</a></h2>
+        <p>{[authors, year, venue].filter(Boolean).join(' · ')}</p>
+        <SourceTags {source} />
+        <p class="library-links">
+          <small>원문 {new URL(source.url).hostname}</small>
+          {doi && source.url.toLowerCase() !== `https://doi.org/${doi}`.toLowerCase() && <a href={`https://doi.org/${doi}`}>발행본 (DOI)</a>}
+          {extent?.basis && <small>분량 기준 {extent.basis}</small>}
+        </p>
+        {linkedNotes.length > 0 && <details class="library-notes">
+          <summary>연결 노트 {linkedNotes.length}편</summary>
+          <ul>{linkedNotes.map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
+        </details>}
+      </li>;
+    })}
+  </ol>
+</Site>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-library-form]')!;
+  const count = document.querySelector('[data-library-count]')!;
+  const list = document.querySelector<HTMLOListElement>('[data-library-list]')!;
+  const rows = Array.from(list.children) as HTMLLIElement[];
+  const search = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+  const selectors = Array.from(form.querySelectorAll('select'));
+  const matchesText = (value: string) => value.normalize('NFC').toLowerCase();
+  const searchable = new Map(rows.map((row) => [row, matchesText(row.dataset.search ?? '')]));
+
+  function applyFilters() {
+    const words = matchesText(search.value).trim().split(/\s+/).filter(Boolean);
+    const filters = selectors.filter(({ value, name }) => name !== 'sort' && value);
+    let found = 0;
+    for (const row of rows) {
+      row.hidden = !words.every((word) => searchable.get(row)!.includes(word))
+        || !filters.every(({ name, value }) => row.getAttribute('data-' + name) === value
+          || (name === 'format' && row.dataset.formatGroup === value));
+      if (!row.hidden) found++;
+    }
+    const sorting = form.querySelector<HTMLSelectElement>('select[name="sort"]')!.value;
+    const sorted = sorting === 'cited'
+      ? rows.toSorted((a, b) => Number(b.dataset.citations) - Number(a.dataset.citations))
+      : rows;
+    if (sorted.some((row, index) => list.children[index] !== row)) list.append(...sorted);
+    count.textContent = found ? `자료 ${found}건` : '조건에 맞는 자료가 없습니다.';
+  }
+
+  function readUrl() {
+    const parameters = new URLSearchParams(location.search);
+    for (const control of [search, ...selectors]) {
+      control.value = parameters.get(control.name) ?? '';
+      if (control instanceof HTMLSelectElement && control.selectedIndex < 0) control.selectedIndex = 0;
+    }
+    applyFilters();
+  }
+
+  function updateUrl() {
+    const target = new URL(location.href);
+    target.hash = '';
+    for (const control of [search, ...selectors]) {
+      if (control.value.trim()) target.searchParams.set(control.name, control.value.trim());
+      else target.searchParams.delete(control.name);
+    }
+    history.replaceState(null, '', target);
+    applyFilters();
+  }
+
+  search.addEventListener('input', updateUrl);
+  form.addEventListener('change', updateUrl);
+  form.addEventListener('submit', (event) => { event.preventDefault(); updateUrl(); });
+  form.addEventListener('reset', () => setTimeout(updateUrl));
+  window.addEventListener('popstate', readUrl);
+  readUrl();
+  form.hidden = false;
+</script>

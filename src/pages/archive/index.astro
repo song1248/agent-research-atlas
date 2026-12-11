@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import HistoryTimeline from '../../components/HistoryTimeline.astro';
+import { getHistory } from '../../lib/note-history';
+import { getResearch } from '../../lib/research';
+import { url } from '../../lib/paths';
+
+const { notes } = await getResearch();
+const latestNotes = new Set(notes.map(({ id }) => id));
+const entries = getHistory();
+---
+<Site title="변경 기록">
+  <h1>변경 기록</h1>
+  <p class="collection-links"><a href={url('archive/sources/')}>자료 등록부와 인용수 기록</a></p>
+  {entries.length > 0
+    ? <HistoryTimeline {entries} {latestNotes} showNoteLinks />
+    : <p>공개된 변경 기록이 없습니다.</p>}
+</Site>

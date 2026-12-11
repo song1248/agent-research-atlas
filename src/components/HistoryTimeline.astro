@@ -1,0 +1,35 @@
+---
+import type { HistoryEntry } from '../lib/note-history';
+import { noteUrl, url } from '../lib/paths';
+
+interface Props { entries: HistoryEntry[]; latestNotes: Set<string>; showNoteLinks?: boolean; }
+const { entries, latestNotes, showNoteLinks = false } = Astro.props;
+---
+<ol class="history-timeline">
+  {entries.map(({ sha, date, time, summary, changes }, index) => (
+    <li id={`change-${sha}`}>
+      <p class="history-meta"><time datetime={date}>{time}</time> · <code>{sha.slice(0, 7)}</code></p>
+      <p class="history-summary">{summary}</p>
+      <details open={index === 0 || changes.length <= 3}>
+        <summary>
+          {['A', 'M', 'D'].map((status, index) => {
+            const count = changes.filter((change) => change.status === status).length;
+            return count ? `${['추가', '수정', '삭제'][index]} ${count}건` : '';
+          }).filter(Boolean).join(' · ')}
+        </summary>
+        <ul class="history-changes">
+          {changes.map(({ id, title, status, label, revision, diff }) => (
+            <li>
+              <p>{label} · {showNoteLinks && id ? <a href={url(`archive/notes/${id}/`)}>{title}</a> : title}</p>
+              <p class="history-links">
+                {revision && <a href={revision}>{status === 'D' ? '삭제 전 버전' : '당시 버전'}</a>}
+                <a href={diff}>{status === 'A' ? '추가 내용' : status === 'D' ? '삭제 내용' : '변경 비교'}</a>
+                {showNoteLinks && id && latestNotes.has(id) && <a href={noteUrl(id)}>현재 노트</a>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </li>
+  ))}
+</ol>

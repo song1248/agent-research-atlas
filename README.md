@@ -10,6 +10,27 @@ Node.js 24에서 `npm ci`를 실행한다. `npm run dev`로 미리 보고, `npm 
 
 연결할 문장의 문단 끝에는 `[¶](#claim-stable-id)` 형식으로 ID를 붙인다. `content/relations/links.jsonl`에 양쪽 문장의 노트 ID, 앵커, 인용문, 검토일을 기록한다. 빌드는 링크와 인용문이 실제 게시물과 일치하는지 확인한다.
 
+## 자료 추가
+
+1. `templates/source.yaml`의 항목을 `content/references/library.yaml`에 복사하고 고유 ID, 제목, 원문 주소와 형태를 적는다. 노트를 작성하기 전에도 [자료 목록](https://song1248.github.io/agent-research-atlas/sources/)에서 찾을 수 있다.
+2. 학회·학술지의 검색용 이름은 `forum`에, 회차·권호 등 서지 표기는 `venue`에 적는다. `platform`에 공식 게시처를 적고, 확인할 수 없으면 원문 주소의 호스트가 사용된다. 저자 사이트나 공개 PDF를 읽기용 주소로 사용할 수 있다.
+3. `extent`에는 해당 판본의 쪽수(`pages`), 본문의 단어 수(`words`), 영상 길이(`minutes`)를 입력한다. 인쇄 쪽 범위, 공개 PDF 또는 출판사 판형처럼 분량의 기준도 적을 수 있다.
+4. DOI가 있으면 `npm run citations:refresh`로 Crossref 인용수·조회일을 갱신한다. 조회에 실패하면 직전 값을 보존하고, 조회 기록이 없는 자료는 ‘인용수 미확인’으로 표시한다. 공개 사이트는 저장된 스냅샷을 보여 준다. [Crossref Cited-by](https://www.crossref.org/documentation/cited-by/retrieve-citations/)
+5. 노트에서 자료를 사용하면 `sources`에 자료 ID와 참고한 위치를 적는다. 자료 목록의 연결 노트와 각 노트의 자료 태그가 자동으로 갱신된다.
+
+| 형태 | `format` |
+| --- | --- |
+| 논문 | `conference-paper`, `journal-article`, `preprint` |
+| 웹 문서 | `blog`, `news`, `web` |
+| 코드 | `github`, `code` |
+| 기타 | `book`, `video`, `report`, `dataset`, `other` |
+
+## 변경 기록
+
+[변경 기록](https://song1248.github.io/agent-research-atlas/archive/)은 배포에 포함된 Git 커밋을 기준으로 노트의 추가·수정·삭제를 보여 준다. 노트 상단의 **변경 기록**에서 해당 글만 볼 수 있고, 각 버전의 파일과 변경 비교는 GitHub에서 열린다. 자료 등록부와 인용수 스냅샷에도 같은 기록이 있다.
+
+파일명은 노트의 고유 ID로 사용한다. 노트 제목을 바꾸더라도 동일한 파일명을 사용하면 하나의 이력에서 찾을 수 있다. 빌드가 얕은 복제본에서 실행되면 Git 원격 저장소에서 남은 커밋을 받아 기록을 만든다.
+
 ## 문헌과 관점별 연구
 
 `kind: literature`는 문헌 노트다. 제목에 원문의 개념이나 결과를 쓰고, 저자의 문제 설정, 주장과 방법, 사례나 실험 결과, 결론의 범위를 설명한다. 한 문헌을 여러 주제로 나눌 때도 각 세부 글이 해당 문헌의 한 주제를 독립적으로 설명하게 한다.

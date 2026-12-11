@@ -238,3 +238,52 @@ form .reader-actions { margin-top: 0.55rem; }
   .citation-documents > li { margin-bottom: 0.45rem; }
   a, a:visited { color: inherit; }
 }
+
+.source-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.45rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+.source-tags li { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35rem; }
+.source-tags a {
+  border: 1px solid #dde1e6;
+  border-radius: 0.25rem;
+  padding-inline: 0.35em;
+  overflow-wrap: anywhere;
+}
+.source-tags small, .library-links small, .library-status, .history-meta { color: #525c69; }
+.citation-documents .source-tags { margin: 0.25rem 0; }
+.collection-links, .library-links, .history-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.library-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 0.65rem; }
+.library-filters label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem; min-width: 0; max-width: 100%; }
+.library-filters select, .library-filters input, .library-filters button {
+  max-width: 100%;
+  min-height: 2.25rem;
+  font: inherit;
+  color: inherit;
+}
+.library-filters[hidden], .library-list > [hidden] { display: none; }
+.library-search { flex-basis: 100%; }
+.library-list { list-style: none; padding: 0; }
+.library-list > li { border-top: 1px solid #dde1e6; padding: 0.85rem 0; overflow-wrap: anywhere; }
+.library-list > li:target { border-top-color: #245588; }
+.library-list h2 { margin: 0; font-size: 1.12rem; }
+.library-list p, .library-list ul { margin-block: 0.3rem; }
+.library-notes, .library-links, .history-links { font-size: 0.875rem; }
+.library-notes summary { cursor: pointer; }
+
+@media print {
+  .note .source-tags, .source-record-link, .note-history-link { display: none; }
+}
+
+.history-timeline { padding: 0; list-style: none; }
+.history-timeline > li { border-top: 1px solid #dde1e6; padding-block: 0.8rem; }
+.history-timeline p { margin: 0; }
+.history-timeline summary { cursor: pointer; }
+.history-summary { font-weight: 600; }
+.history-meta { font-size: 0.85rem; }
+.history-changes > li { margin-block: 0.5rem; }
+.note-history-link { margin-inline-start: 0.5rem; }

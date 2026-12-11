@@ -1,0 +1,18 @@
+---
+import { citationInfo, sourceFacets, sourceTags, sourceTagUrl, type Source } from '../lib/source-library';
+
+interface Props { source: Source; }
+const { source } = Astro.props;
+const tags = sourceTags(source);
+const citation = citationInfo(source);
+---
+<ul class="source-tags" aria-label="자료 태그">
+  {sourceFacets.map(({ id, label }) => (
+    <li>
+      <a href={sourceTagUrl(id, tags[id].key)} aria-label={`${label} ${tags[id].label}`}>
+        {id === 'cited' && citation ? `인용 ${tags[id].label}` : tags[id].label}
+      </a>
+      {id === 'cited' && citation && <small>Crossref <time datetime={citation.checkedAt}>{citation.date}</time></small>}
+    </li>
+  ))}
+</ul>

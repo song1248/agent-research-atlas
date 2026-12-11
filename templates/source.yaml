@@ -1,0 +1,14 @@
+# 이 항목을 content/references/library.yaml에 추가한다.
+- id: author-year-short-title
+  title: "자료 제목"
+  url: "https://example.com/article"
+  format: blog
+  # 확인 가능한 항목만 입력한다.
+  # authors: "저자 또는 단체"
+  # year: 2026
+  # forum: "CHI"
+  # venue: "CHI 2026"
+  # platform: "게시 매체 또는 공식 아카이브"
+  # doi: "10.1234/example"
+  # extent: { unit: words, value: 750, basis: "본문 기준" }
+  # preview: true  # 근거 패널에서 열 수 있는 PDF

@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import topicsRaw from '../../content/topics/topics.yaml?raw';
-import referencesRaw from '../../content/references/library.yaml?raw';
+import { citationById } from './source-library';
 import linksRaw from '../../content/relations/links.jsonl?raw';
 import readingPathRaw from '../../content/reading-path.yaml?raw';
 
@@ -13,16 +13,6 @@ const topicSchema = z.object({
   facet: z.enum(['subject', 'concept', 'purpose']),
   description: z.string(),
   parents: z.array(slug).default([]),
-});
-const citationSchema = z.object({
-  id: slug,
-  title: z.string(),
-  authors: z.string(),
-  venue: z.string(),
-  year: z.number().int(),
-  url: z.url().refine((value) => value.startsWith('https://')),
-  doi: z.string().optional(),
-  preview: z.boolean().default(false),
 });
 const endpointSchema = z.object({
   post: slug,
@@ -41,7 +31,6 @@ const readingPath = z.array(z.object({
   area: z.string().min(1),
 })).parse(parse(readingPathRaw));
 const topics = z.array(topicSchema).parse(parse(topicsRaw));
-const references = z.array(citationSchema).parse(parse(referencesRaw));
 export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
   if (!line.trim()) return [];
   try {
@@ -65,7 +54,6 @@ function mapById<T extends { id: string }>(entries: T[], label: string) {
 }
 
 export const topicById = mapById(topics, '태그');
-export const citationById = mapById(references, '문헌');
 
 export function isPdfLocation(url: URL) {
   return url.pathname.toLowerCase().endsWith('.pdf') || url.pathname.startsWith('/pdf/');

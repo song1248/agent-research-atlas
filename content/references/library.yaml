@@ -1,4 +1,8 @@
 - id: russell-1993
+  format: conference-paper
+  forum: "INTERCHI"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 8, basis: "269–276" }
   title: The Cost Structure of Sensemaking
   authors: Daniel M. Russell, Mark J. Stefik, Peter Pirolli, Stuart K. Card
   venue: INTERCHI ’93
@@ -7,6 +11,10 @@
   url: https://www.markstefik.com/wp-content/uploads/2014/04/1993-Cost-Structure-of-Sensemaking.pdf
   preview: true
 - id: pirolli-card-1995
+  format: conference-paper
+  forum: "CHI"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 8, basis: "51–58" }
   title: "Information Foraging in Information Access Environments"
   authors: "Peter Pirolli, Stuart Card"
   venue: "CHI ’95"
@@ -14,6 +22,10 @@
   url: "https://www.chi1995.chistatic.hosting.acm.org/proceedings/papers/ppp_bdy.htm"
   doi: "10.1145/223904.223911"
 - id: scaife-rogers-1996
+  format: journal-article
+  forum: "International Journal of Human-Computer Studies"
+  platform: "ScienceDirect"
+  extent: { unit: pages, value: 29, basis: "185–213" }
   title: "External Cognition: How Do Graphical Representations Work?"
   authors: "Mike Scaife, Yvonne Rogers"
   venue: "International Journal of Human-Computer Studies 45(2), 185–213"
@@ -22,6 +34,10 @@
   doi: "10.1006/ijhc.1996.0048"
   preview: true
 - id: horvitz-1999
+  format: conference-paper
+  forum: "CHI"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 8, basis: "159–166" }
   title: "Principles of Mixed-Initiative User Interfaces"
   authors: "Eric Horvitz"
   venue: "CHI ’99"
@@ -30,6 +46,9 @@
   doi: "10.1145/302979.303030"
   preview: true
 - id: pirolli-card-2005
+  format: conference-paper
+  forum: "International Conference on Intelligence Analysis"
+  extent: { unit: pages, value: 6, basis: "공개 PDF" }
   title: "The Sensemaking Process and Leverage Points for Analyst Technology as Identified Through Cognitive Task Analysis"
   authors: "Peter Pirolli, Stuart Card"
   venue: "International Conference on Intelligence Analysis"
@@ -37,6 +56,10 @@
   url: "https://andymatuschak.org/files/papers/Pirolli%2C%20Card%20-%202005%20-%20The%20sensemaking%20process%20and%20leverage%20points%20for%20analyst%20technology%20as.pdf"
   preview: true
 - id: brehmer-munzner-2013
+  format: journal-article
+  forum: "IEEE Transactions on Visualization and Computer Graphics"
+  platform: "IEEE Xplore"
+  extent: { unit: pages, value: 10, basis: "2376–2385" }
   title: "A Multi-Level Typology of Abstract Visualization Tasks"
   authors: "Matthew Brehmer, Tamara Munzner"
   venue: "IEEE Transactions on Visualization and Computer Graphics"
@@ -45,6 +68,9 @@
   doi: "10.1109/TVCG.2013.124"
   preview: true
 - id: munzner-2014
+  format: book
+  platform: "Taylor & Francis"
+  extent: { unit: pages, value: 428, basis: "출판사 1판" }
   title: "Visualization Analysis and Design"
   authors: "Tamara Munzner"
   venue: "A K Peters/CRC Press"
@@ -53,6 +79,10 @@
   doi: "10.1201/b17511"
   preview: true
 - id: amershi-2019
+  format: conference-paper
+  forum: "CHI"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 13, basis: "1–13" }
   title: "Guidelines for Human-AI Interaction"
   authors: "Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul N. Bennett, Kori Inkpen, Jaime Teevan, Ruth Kikin-Gil, and Eric Horvitz"
   venue: "CHI 2019"
@@ -61,6 +91,10 @@
   doi: "10.1145/3290605.3300233"
   preview: true
 - id: bucinca-2021
+  format: journal-article
+  forum: "PACM HCI · CSCW"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 21, basis: "1–21" }
   title: "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making"
   authors: "Zana Buçinca, Maja Barbara Malaya, Krzysztof Z. Gajos"
   venue: "Proceedings of the ACM on Human-Computer Interaction 5(CSCW1), Article 188"
@@ -69,6 +103,10 @@
   doi: "10.1145/3449287"
   preview: true
 - id: liu-2024
+  format: conference-paper
+  forum: "CHI"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 26, basis: "1–26" }
   title: "Selenite: Scaffolding Online Sensemaking with Comprehensive Overviews Elicited from Large Language Models"
   authors: "Michael Xieyang Liu, Tongshuang Wu, Tianying Chen, Franklin Mingzhe Li, Aniket Kittur, Brad A. Myers"
   venue: "CHI ’24"
@@ -77,6 +115,10 @@
   doi: "10.1145/3613904.3642149"
   preview: true
 - id: gero-2024
+  format: conference-paper
+  forum: "CHI"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 21, basis: "1–21" }
   title: "Supporting Sensemaking of Large Language Model Outputs at Scale"
   authors: "Katy Ilonka Gero, Chelse Swoopes, Ziwei Gu, Jonathan K. Kummerfeld, Elena L. Glassman"
   venue: "CHI ’24"
@@ -85,6 +127,10 @@
   doi: "10.1145/3613904.3642139"
   preview: true
 - id: kazemitabaar-2024
+  format: conference-paper
+  forum: "UIST"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 19, basis: "1–19" }
   title: "Improving Steering and Verification in AI-Assisted Data Analysis with Interactive Task Decomposition"
   authors: "Majeed Kazemitabaar, Jack Williams, Ian Drosos, Tovi Grossman, Austin Z. Henley, Carina Negreanu, Advait Sarkar"
   venue: "UIST ’24"
@@ -93,14 +139,22 @@
   doi: "10.1145/3654777.3676345"
   preview: true
 - id: larkin-simon-1987
+  format: journal-article
+  forum: "Cognitive Science"
+  platform: "Wiley Online Library"
+  extent: { unit: pages, value: 36, basis: "65–100" }
   title: Why a Diagram Is (Sometimes) Worth Ten Thousand Words
   authors: Jill H. Larkin, Herbert A. Simon
   venue: Cognitive Science 11(1), 65–100
   year: 1987
   url: https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf
-  doi: 10.1016/S0364-0213(87)80026-5
+  doi: 10.1111/j.1551-6708.1987.tb00863.x
   preview: true
 - id: park-2023
+  format: conference-paper
+  forum: "UIST"
+  platform: "ACM Digital Library"
+  extent: { unit: pages, value: 22, basis: "1–22" }
   title: "Generative Agents: Interactive Simulacra of Human Behavior"
   authors: "Joon Sung Park, Joseph C. O’Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, Michael S. Bernstein"
   venue: "UIST ’23"
@@ -109,6 +163,10 @@
   url: "https://arxiv.org/pdf/2304.03442"
   preview: true
 - id: pirolli-card-1999
+  format: journal-article
+  forum: "Psychological Review"
+  platform: "APA PsycNet"
+  extent: { unit: pages, value: 33, basis: "643–675" }
   title: Information Foraging
   authors: Peter Pirolli, Stuart Card
   venue: Psychological Review 106(4), 643–675
@@ -116,6 +174,10 @@
   url: https://doi.org/10.1037/0033-295X.106.4.643
   doi: 10.1037/0033-295X.106.4.643
 - id: munzner-2009
+  format: journal-article
+  forum: "IEEE Transactions on Visualization and Computer Graphics"
+  platform: "IEEE Xplore"
+  extent: { unit: pages, value: 8, basis: "921–928" }
   title: A Nested Model for Visualization Design and Validation
   authors: Tamara Munzner
   venue: IEEE Transactions on Visualization and Computer Graphics
