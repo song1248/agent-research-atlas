@@ -287,3 +287,15 @@ form .reader-actions { margin-top: 0.55rem; }
 .history-meta { font-size: 0.85rem; }
 .history-changes > li { margin-block: 0.5rem; }
 .note-history-link { margin-inline-start: 0.5rem; }
+
+.note-connections > li + li { margin-top: 0.8rem; }
+.connection-label { display: block; font-size: 0.8rem; }
+.note-connections .connection-reason { display: block; font-size: 0.875rem; }
+.note-connections details, .literature-expansion { font-size: 0.875rem; }
+.note-connections summary { cursor: pointer; }
+.note-connections dl { margin: 0.3rem 0; }
+.note-connections dt { font-weight: 600; }
+.note-connections dd { margin: 0 0 0.4rem; }
+@media print {
+  .note-connections .connection-reason, .note-connections details, .literature-expansion { display: none; }
+}

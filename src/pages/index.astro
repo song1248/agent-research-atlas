@@ -16,9 +16,9 @@ roots.sort((a, b) =>
   {Object.entries(noteKinds).map(([kind, label]) => {
     const entries = roots.filter(({ data }) => data.kind === kind);
     return entries.length > 0 && <section aria-labelledby={`${kind}-notes`}>
-      <h2 id={`${kind}-notes`}>{kind === 'literature' ? label : '관점별 연구 노트'}</h2>
+      <h2 id={`${kind}-notes`}>{label}</h2>
       <ol class="note-index">
-        {entries.map(({ id }) => <NoteBranch id={id} showSummary={kind === 'research'} />)}
+        {entries.map(({ id }) => <NoteBranch id={id} showSummary={kind !== 'literature'} />)}
       </ol>
     </section>;
   })}

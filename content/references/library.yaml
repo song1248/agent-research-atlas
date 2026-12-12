@@ -185,3 +185,15 @@
   url: https://vis.csail.mit.edu/classes/6.859/readings/pdfs/Munzner-ANestedModelForVisualizationDesignAndValidation.pdf
   doi: 10.1109/TVCG.2009.111
   preview: true
+- id: research-atlas-repository
+  format: github
+  title: Agent Research Atlas 저장소
+  authors: song1248
+  platform: GitHub
+  url: https://github.com/song1248/agent-research-atlas
+- id: crossref-rest-docs
+  format: web
+  title: Crossref REST API와 Cited-by 문서
+  authors: Crossref
+  platform: Crossref
+  url: https://www.crossref.org/documentation/retrieve-metadata/rest-api/

@@ -1,0 +1,34 @@
+---
+import { noteUrl } from '../lib/paths';
+import { relationLabels, type NoteRelation } from '../lib/research';
+
+interface Props {
+  entries: {
+    title: string;
+    outgoing: boolean;
+    relation: NoteRelation['relation'];
+    local: NoteRelation['source'];
+    other: NoteRelation['target'];
+    reason: string;
+  }[];
+}
+const { entries } = Astro.props;
+---
+<ul class="note-connections">
+  {entries.map(({ title, relation, outgoing, local, other, reason }) => (
+    <li data-note-relation={relation}>
+      <strong class="connection-label">{relationLabels[relation][outgoing ? 'outgoing' : 'incoming']}</strong>
+      <a href={noteUrl(other.post, other.anchor)}>{title}</a>
+      <span class="connection-reason">{reason}</span>
+      <details>
+        <summary>연결 문장 보기</summary>
+        <dl>
+          <dt><a href={`#${local.anchor}`}>이 노트의 문장</a></dt>
+          <dd>{local.quote}</dd>
+          <dt><a href={noteUrl(other.post, other.anchor)}>상대 노트의 문장</a></dt>
+          <dd>{other.quote}</dd>
+        </dl>
+      </details>
+    </li>
+  ))}
+</ul>

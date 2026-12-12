@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
 import NoteBranch from '../../components/NoteBranch.astro';
+import NoteConnections from '../../components/NoteConnections.astro';
 import ReaderPanel from '../../components/ReaderPanel.astro';
 import { getResearch, isPdfLocation, links, noteKinds, topicById, topicFacets, topicPaths } from '../../lib/research';
 import SourceTags from '../../components/SourceTags.astro';
@@ -23,11 +24,14 @@ const parents = parentsById.get(id)!;
 const children = childrenById.get(id)!;
 const related = links.filter(({ source, target, relation }) =>
   relation !== 'part_of' && (source.post === id || target.post === id),
-).map(({ source, target, reason }) => {
-  const other = source.post === id ? target : source;
+).map(({ source, target, relation, reason }) => {
+  const outgoing = source.post === id;
+  const local = outgoing ? source : target;
+  const other = outgoing ? target : source;
   const { kind, title } = byId.get(other.post)!.data;
-  return { kind, title, href: noteUrl(other.post, other.anchor), reason };
+  return { kind, title, relation, outgoing, local, other, reason };
 });
+const hasExpansion = related.some(({ relation }) => relation === 'expanded_from');
 const sameKind = related.filter(({ kind }) => kind === data.kind);
 const crossKind = related.filter(({ kind }) => kind !== data.kind);
 
@@ -95,18 +99,15 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
       </section>}
       {sameKind.length > 0 && <section class="note-links" aria-labelledby="related-notes">
         <h2 id="related-notes">연결 노트</h2>
-        <ul>
-          {sameKind.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}
-        </ul>
+        <NoteConnections entries={sameKind} />
       </section>}
       {crossKind.length > 0 && <section class="note-links" aria-labelledby="research-connections">
-        <h2 id="research-connections">{data.kind === 'research' ? '근거 문헌 노트' : '이 문헌을 참고한 연구 노트'}</h2>
-        <ul>
-          {crossKind.map(({ href, title, reason }) => (
-            <li><a href={href}>{title}</a> <small class="connection-reason">{reason}</small></li>
-          ))}
-        </ul>
+        <h2 id="research-connections">다른 유형의 노트와 연결</h2>
+        <NoteConnections entries={crossKind} />
       </section>}
+      {data.kind === 'investigation' && !hasExpansion && !mergedInto && <p class="note-links literature-expansion">
+        <a href="https://github.com/song1248/agent-research-atlas#조사적용-노트를-문헌-노트로-확장하기">문헌 노트로 확장하는 방법</a>
+      </p>}
       <section class="note-source" aria-labelledby="references">
         <h2 id="references">참고한 문서와 위치</h2>
         <ul class="citation-documents">

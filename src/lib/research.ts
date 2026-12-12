@@ -20,12 +20,29 @@ const endpointSchema = z.object({
   quote: z.string().min(1),
   revision: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
+const relationKind = z.enum([
+  'explains', 'requires', 'extends', 'applies', 'supports', 'contradicts',
+  'compares', 'tradeoff', 'expanded_from', 'part_of',
+]);
 const relationSchema = z.object({
   source: endpointSchema,
   target: endpointSchema,
-  relation: z.enum(['explains', 'requires', 'extends', 'applies', 'supports', 'contradicts', 'compares', 'part_of']),
+  relation: relationKind,
   reason: z.string().min(1),
 });
+export type NoteRelation = z.infer<typeof relationSchema>;
+export const relationLabels = {
+  explains: { outgoing: '설명함', incoming: '설명을 보탬' },
+  requires: { outgoing: '참고 근거', incoming: '이 문장을 참고함' },
+  extends: { outgoing: '확장함', incoming: '이 문장을 확장함' },
+  applies: { outgoing: '적용함', incoming: '이 문장을 적용함' },
+  supports: { outgoing: '같은 방향 · 뒷받침함', incoming: '같은 방향 · 이 문장을 뒷받침함' },
+  contradicts: { outgoing: '대립', incoming: '대립' },
+  compares: { outgoing: '비교', incoming: '비교' },
+  tradeoff: { outgoing: '설계상 절충', incoming: '설계상 절충' },
+  expanded_from: { outgoing: '이전 조사·적용 기록', incoming: '문헌 노트로 확장' },
+  part_of: { outgoing: '상위 노트', incoming: '세부 노트' },
+} satisfies Record<NoteRelation['relation'], { outgoing: string; incoming: string }>;
 const readingPath = z.array(z.object({
   note: slug,
   area: z.string().min(1),
@@ -40,7 +57,12 @@ export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
   }
 });
 export type Topic = (typeof topics)[number];
-export const noteKinds = { literature: '문헌 노트', research: '연구 노트' } as const;
+export const noteKinds = {
+  literature: '문헌 노트',
+  research: '관점별 연구 노트',
+  improvement: '운영 개선 노트',
+  investigation: '조사·적용 노트',
+} satisfies Record<CollectionEntry<'notes'>['data']['kind'], string>;
 export const topicFacets = [
   { id: 'concept', title: '연구 주제' },
   { id: 'subject', title: '분야' },
@@ -172,6 +194,10 @@ const noteData = getCollection('notes').then((entries) => {
       if (endpoint.revision < dateISO(note.data.created) || endpoint.revision > dateISO(note.data.updated)) {
         throw new Error(`연결 검토일 확인: ${endpoint.post}#${endpoint.anchor}`);
       }
+    }
+    if (relation === 'expanded_from' &&
+        (byId.get(source.post)?.data.kind !== 'literature' || byId.get(target.post)?.data.kind !== 'investigation')) {
+      throw new Error('문헌 노트 확장 연결은 문헌 노트에서 조사·적용 노트로 지정하세요.');
     }
     const from = `${source.post}#${source.anchor}`;
     const to = `${target.post}#${target.anchor}`;

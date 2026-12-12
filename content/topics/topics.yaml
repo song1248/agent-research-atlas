@@ -168,3 +168,16 @@
   facet: purpose
   parents: [decide]
   description: 다음 행동을 고르거나 잘못된 가정과 결과를 수정한다.
+- id: research-practice
+  title: 연구 블로그 운영과 조사
+  facet: subject
+  description: 조사 자료를 확인하고 게시물의 작성 기준과 변경 과정을 기록한다.
+- id: editorial-method
+  title: 노트 작성과 개정
+  facet: concept
+  description: 제목과 글의 범위를 정하고, 독자의 피드백을 받아 근거와 함께 수정한다.
+- id: source-verification
+  title: 출처와 자료 확인
+  facet: concept
+  parents: [retrieval]
+  description: 자료를 어디에서 찾았는지, 어떤 정보를 얻었고 어디까지 검증했는지 확인한다.
