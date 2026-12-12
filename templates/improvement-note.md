@@ -33,7 +33,7 @@ sources:
 
 ## 원문과 기존 노트를 대조해 바꾼 기준을 적는다 {#revision}
 
-수정 이유를 설명하고 [당시 기록](#source-change)에서 전후를 확인할 수 있게 한다. [¶](#claim-review-rule)
+수정 이유를 설명하고 [당시 기록](#source-change)을 연결한다. 변경을 소개하는 절에서는 `comparisons`에 실제 이전·이후 화면을 등록하고 여기서 비교 위치에 연결한다. [¶](#claim-review-rule)
 
 ## 수정한 뒤 확인한 결과와 다음 점검을 기록한다 {#verification}
 

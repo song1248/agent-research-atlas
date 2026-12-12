@@ -176,6 +176,11 @@
   title: 노트 작성과 개정
   facet: concept
   description: 제목과 글의 범위를 정하고, 독자의 피드백을 받아 근거와 함께 수정한다.
+- id: reading-annotations
+  title: 문장 주석
+  facet: concept
+  parents: [editorial-method]
+  description: 읽으면서 선택한 구절에 중요 표시와 댓글을 남기고 다시 찾는다.
 - id: source-verification
   title: 출처와 자료 확인
   facet: concept

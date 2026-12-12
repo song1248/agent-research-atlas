@@ -197,3 +197,43 @@
   authors: Crossref
   platform: Crossref
   url: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+- id: w3c-headings
+  format: web
+  title: "Understanding WCAG 2.2 · Headings and Labels"
+  authors: W3C Web Accessibility Initiative
+  platform: W3C
+  url: https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
+- id: klusewitz-lorch-2000
+  format: journal-article
+  forum: Memory & Cognition
+  platform: Springer Nature
+  title: Effects of headings and familiarity with a text on strategies for searching a text
+  authors: Madeline A. Klusewitz, Robert F. Lorch
+  year: 2000
+  doi: 10.3758/BF03201256
+  url: https://link.springer.com/article/10.3758/BF03201256
+- id: w3c-annotation-model
+  format: web
+  title: Web Annotation Data Model
+  authors: W3C Web Annotation Working Group
+  platform: W3C
+  year: 2017
+  url: https://www.w3.org/TR/annotation-model/
+- id: hypothesis-annotations
+  format: web
+  title: Annotation Basics in the Hypothesis Web App
+  authors: Hypothesis
+  platform: Hypothesis
+  url: https://web.hypothes.is/help/annotation-basics-in-the-hypothesis-web-app/
+- id: recogito-text-annotator
+  format: github
+  title: Recogito Text Annotator
+  authors: Recogito
+  platform: GitHub
+  url: https://github.com/recogito/text-annotator-js
+- id: chromium-pdf-params
+  format: github
+  title: Chromium PDF Open Parameters Parser
+  authors: The Chromium Authors
+  platform: GitHub
+  url: https://github.com/chromium/chromium/blob/main/chrome/browser/resources/pdf/open_pdf_params_parser.ts

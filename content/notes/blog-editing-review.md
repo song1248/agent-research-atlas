@@ -17,6 +17,35 @@ brief:
     - ["바꾼 기준", "제목에 대상·조건·결론을 드러내고, 문헌이 답하는 질문에 따라 기존 글을 합치거나 세부 노트를 만든다."]
     - ["확인한 결과", "이전 제목과 새 제목을 커밋에서 비교할 수 있고, 통합 전 주소에서 새 글의 해당 문단으로 이동할 수 있다."]
     - ["다음 점검", "목차만 먼저 읽고 나서 본문을 열어, 예상한 내용과 실제 주장 및 근거가 일치하는지 확인한다."]
+comparisons:
+  - id: headings
+    title: "비교 결과를 설명하는 소제목"
+    width: 1540
+    height: 930
+    before:
+      image: comparisons/headings-before.png
+      revision: af51f2386b2c39729bc5efd12823c35fce170d3d
+      alt: "이전 소제목은 무엇을 비교했는지 없이 더 많은 속성을 비교할 수 있었다고 적었다."
+      caption: "‘속성’의 대상과 비교 기준은 본문에서 찾아야 했다."
+    after:
+      image: comparisons/headings-after.png
+      revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
+      alt: "새 소제목은 부품 분류 자동화와 이전 작업 대비 2~3배라는 결과를 적었다."
+      caption: "누가 무엇을 얼마나 비교했는지가 소제목에 드러난다."
+  - id: grouping
+    title: "1993년 종합 노트의 세부 노트 목록"
+    width: 1540
+    height: 950
+    before:
+      image: comparisons/grouping-before.png
+      revision: b38a5fb9f8047fa8745e4801179c000b0c38fdca
+      alt: "종합 노트 아래에 학습 루프, 단발 과제, 반복 과제, 노트북 검색 등이 포함된 세부 노트 여섯 편이 보인다."
+      caption: "종합 글에서 이미 설명한 노트북 검색 사례도 별도 글로 있었다."
+    after:
+      image: comparisons/grouping-after.png
+      revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
+      alt: "정리 이후에는 프린터 기록 틀, 프린터 교육 사례, 단발과 반복 과제를 묶은 세부 노트 세 편이 보인다."
+      caption: "프린터 기록과 학습 루프, 단발과 반복 과제를 각각 묶고 노트북 사례를 종합 글에 합쳤다."
 sources:
   - id: research-atlas-repository
     locations:
@@ -41,13 +70,13 @@ sources:
 
 ## 비교 대상이 빠진 제목에는 누가 무엇을 얼마나 비교했는지 넣었다 {#headlines}
 
-[이전 프린터 사례](#source-before-headlines)에는 “한 번에 더 많은 속성을 비교할 수 있었다”는 소제목이 있었다. 목차만 보면 어떤 속성인지, 누가 비교했는지, 얼마나 범위가 넓어졌는지 알기 어려웠다. 본문을 다시 읽고 “Xerox가 부품 분류를 자동화한 뒤 비교한 속성 수는 이전 교육 작업의 2~3배였다”로 바꿨다. 교육 순서 후보 수처럼 팀이 추정한 값에는 제목에도 ‘추정했다’를 넣었다. [제목 개정 기록](#source-title-revision)에서 두 종류의 표현을 확인할 수 있다.
+[이전 프린터 사례](#source-before-headlines)에는 “한 번에 더 많은 속성을 비교할 수 있었다”는 소제목이 있었다. 목차만 보면 어떤 속성인지, 누가 비교했는지, 얼마나 범위가 넓어졌는지 알기 어려웠다. 본문을 다시 읽고 “Xerox가 부품 분류를 자동화한 뒤 비교한 속성 수는 이전 교육 작업의 2~3배였다”로 바꿨다. 교육 순서 후보 수처럼 팀이 추정한 값에는 제목에도 ‘추정했다’를 넣었다. [제목 개정 기록](#source-title-revision)에서 두 종류의 표현을 확인할 수 있다. [이전과 이후 소제목](#comparison-headings) · [제목 작성에 참고한 자료](../headings-in-context-trial/#claim-blog-headings)
 
 ## 한 문헌 안에서 같은 질문을 되풀이한 글은 함께 읽을 수 있도록 묶었다 {#note-scope}
 
 처음에는 1993년 논문을 일곱 편으로 풀어 쓰고, 이후 문헌에는 대표 글을 한 편씩 추가했다. 그 결과 노트북 검색 사례는 종합 글과 세부 글에 반복됐고, 다른 논문을 읽는 독자는 별도로 살펴볼 만한 평가 절차를 짧은 문단으로만 만날 수 있었다.
 
-[재구성 기록](#source-scope-revision)에서 노트북 사례는 종합 글에 합쳤고, 프린터 기록 양식과 양식을 고치는 과정도 한 글에 모았다. 반대로 도구가 기준을 찾는 능력과 사람이 기준을 수집하는 능력을 어떻게 재었는지는 [Selenite 평가 노트](../selenite-evaluation-2024/#claim-two-evaluations)에 별도로 풀었다. [통합 전 노트북 글](../sensemaking-retrieval/)에서는 당시 본문을 읽고 통합된 문단으로 이동할 수 있다.
+[재구성 기록](#source-scope-revision)에서 노트북 사례는 종합 글에 합쳤고, 프린터 기록 양식과 양식을 고치는 과정도 한 글에 모았다. 반대로 도구가 기준을 찾는 능력과 사람이 기준을 수집하는 능력을 어떻게 재었는지는 [Selenite 평가 노트](../selenite-evaluation-2024/#claim-two-evaluations)에 별도로 풀었다. [통합 전 노트북 글](../sensemaking-retrieval/)에서는 당시 본문을 읽고 통합된 문단으로 이동할 수 있다. [이전과 이후 세부 노트 목록](#comparison-grouping)
 
 ## 다음 편집에서도 발견한 문제와 수정 이유를 당시 버전에 연결한다 {#repeatable-review}
 

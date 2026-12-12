@@ -5,6 +5,22 @@ import { z } from 'astro/zod';
 const text = z.string().trim().min(1);
 const pair = z.tuple([text, text]);
 const httpsUrl = z.url().refine((value) => value.startsWith('https://'));
+const comparisonFrame = z.object({
+  image: text.regex(/^comparisons\/[a-z0-9-]+\.png$/),
+  alt: text,
+  caption: text,
+  revision: text.regex(/^[0-9a-f]{40}$/),
+});
+const comparison = z.object({
+  id: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  title: text,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  before: comparisonFrame,
+  after: comparisonFrame,
+}).refine(({ before, after }) => before.revision !== after.revision && before.image !== after.image, {
+  message: '전후 비교에는 서로 다른 버전의 화면 두 장이 필요합니다.',
+});
 const sourceLocation = z.object({
   anchor: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
   label: text,
@@ -46,6 +62,7 @@ const notes = defineCollection({
       parent: z.array(text).default([]),
     }),
     brief: z.object({ columns: pair, rows: z.array(pair).min(2).max(4) }),
+    comparisons: z.array(comparison).default([]),
     sources: z.array(z.object({ id: text, locations: z.array(sourceLocation).min(1) })).min(1),
   }).refine(({ created, updated }) => updated >= created, {
     message: '수정일은 작성일 이후여야 합니다.',

@@ -17,6 +17,21 @@ brief:
     - ["적용", "조회 명령으로 DOI별 집계 수와 날짜를 저장하고, 정적 자료 목록에서 함께 표시했다."]
     - ["확인한 결과", "초기 16건 중 15건의 Crossref 조회값을 저장했다. 조회값이 없는 한 자료에는 미확인이라고 표시했다."]
     - ["적용 범위", "Crossref에 연결된 인용 관계와 해당 조회 시점의 기록이다."]
+comparisons:
+  - id: citations
+    title: "1993년 논문의 참고 표시와 자료 목록"
+    width: 1540
+    height: 820
+    before:
+      image: comparisons/citations-before.png
+      revision: af51f2386b2c39729bc5efd12823c35fce170d3d
+      alt: "자료 목록 추가 전에는 종합 노트 아래의 참고 목록에서 논문과 참고 쪽을 찾았다."
+      caption: "논문 제목과 참고 위치가 노트 안에 표시됐다."
+    after:
+      image: comparisons/citations-after.png
+      revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
+      alt: "현재 자료 목록에는 1993년 논문의 인용 428회와 Crossref 조회일이 함께 표시된다."
+      caption: "자료 목록에서 인용수와 집계처, 조회일을 나란히 볼 수 있다."
 sources:
   - id: crossref-rest-docs
     locations:
@@ -51,3 +66,5 @@ sources:
 이 블로그는 Crossref 인용수를 조회일과 함께 표시하고, 조회값이 없는 자료는 미확인으로 표시한다. [¶](#claim-citation-observation)
 
 [처음 저장한 기록](#source-initial-snapshot)에서 Russell 등의 1993년 논문은 2026년 12월 11일에 428회로 조회됐다. DOI가 등록부에 없던 Pirolli·Card의 2005년 자료에는 미확인 값을 표시했다. 이렇게 하면 같은 목록에서 출처와 확인 시점을 보면서 인용수 구간을 고를 수 있다. Crossref가 연결한 인용 관계에 대한 숫자이므로 다른 집계처를 도입하면 제공자와 날짜부터 구분해 비교해야 한다.
+
+[이전과 이후 자료 화면](#comparison-citations)

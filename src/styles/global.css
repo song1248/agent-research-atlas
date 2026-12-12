@@ -57,6 +57,24 @@ li + li { margin-top: 0.24em; }
 .note-header { border-bottom: 1px solid #dde1e6; margin-bottom: 1.15rem; }
 .note-links { margin-top: 1.5rem; }
 .note-links h2 { font-size: 1rem; }
+.note-comparisons { border-top: 1px solid #dde1e6; margin-top: 1.5rem; }
+.comparison-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.comparison-frames figure { margin: 0; font-size: 0.875rem; }
+.comparison-frames figcaption { display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 0.3rem; }
+.comparison-frames p { margin-block: 0.35rem 0; }
+.comparison-image { display: block; border: 1px solid #dde1e6; border-radius: 0.25rem; }
+.comparison-image img { display: block; width: 100%; }
+@media screen and (min-width: 60rem) {
+  .note-workspace:not(:has(.reader-panel:not([hidden]))) .note-comparisons {
+    position: relative;
+    inset-inline-start: 50%;
+    width: min(74rem, 100vw - 3rem);
+    transform: translateX(-50%);
+  }
+}
+@media screen and (max-width: 40rem) {
+  .comparison-frames { grid-template-columns: 1fr; }
+}
 .note-source { border-top: 1px solid #dde1e6; margin-top: 1.5rem; padding-top: 0.4rem; }
 .citation, .citation-locations { font-size: 0.875rem; }
 .note-source h2 { font-size: 1rem; margin-top: 0.45rem; }

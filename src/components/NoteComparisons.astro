@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/paths';
+
+interface Props {
+  comparisons: CollectionEntry<'notes'>['data']['comparisons'];
+}
+const { comparisons } = Astro.props;
+const commitUrl = 'https://github.com/song1248/agent-research-atlas/commit/';
+---
+<section class="note-comparisons" aria-labelledby="screen-comparisons">
+  <h2 id="screen-comparisons">전후 화면 비교</h2>
+  {comparisons.map(({ id, title, width, height, before, after }) => (
+    <section aria-labelledby={`comparison-${id}`}>
+      <h3 id={`comparison-${id}`}>{title}</h3>
+      <div class="comparison-frames">
+        {([['이전', before], ['이후', after]] as const).map(([label, frame]) => (
+          <figure>
+            <figcaption>
+              <strong>{label}</strong>
+              <a href={commitUrl + frame.revision} aria-label={`${title} ${label} 버전 ${frame.revision.slice(0, 7)}`}>
+                <code>{frame.revision.slice(0, 7)}</code>
+              </a>
+            </figcaption>
+            <a class="comparison-image" href={url(frame.image)} aria-label={`${title} ${label} 화면 크게 보기. ${frame.alt}`}>
+              <img src={url(frame.image)} alt={frame.alt} {width} {height} loading="lazy" decoding="async" />
+            </a>
+            <p>{frame.caption}</p>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+</section>

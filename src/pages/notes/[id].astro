@@ -4,6 +4,7 @@ import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
 import NoteBranch from '../../components/NoteBranch.astro';
 import NoteConnections from '../../components/NoteConnections.astro';
+import NoteComparisons from '../../components/NoteComparisons.astro';
 import ReaderPanel from '../../components/ReaderPanel.astro';
 import { getResearch, isPdfLocation, links, noteKinds, topicById, topicFacets, topicPaths } from '../../lib/research';
 import SourceTags from '../../components/SourceTags.astro';
@@ -91,6 +92,7 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
         </table>
         <div class="note-body"><Content /></div>
       </div>
+      {data.comparisons.length > 0 && <NoteComparisons comparisons={data.comparisons} />}
       {children.length > 0 && <section class="note-links" aria-labelledby="series-notes">
         <h2 id="series-notes">세부 노트</h2>
         <ol>
