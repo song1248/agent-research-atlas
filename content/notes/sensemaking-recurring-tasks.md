@@ -6,6 +6,7 @@ type: principle
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-12
+mergedInto: { note: sensemaking-deadline, anchor: claim-long-run-gain }
 order: 5
 tags:
   parent: [sensemaking-cost-1993]

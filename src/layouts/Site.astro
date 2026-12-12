@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { url } from '../lib/paths';
 
-interface Props { title?: string; description?: string; }
-const { title, description } = Astro.props;
+interface Props { title?: string; description?: string; noIndex?: boolean; }
+const { title, description, noIndex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -12,6 +12,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {description && <meta name="description" content={description} />}
+    {noIndex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <title>{title ? title + ' · Agent Research Atlas' : 'Agent Research Atlas'}</title>
   </head>

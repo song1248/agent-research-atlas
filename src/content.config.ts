@@ -35,6 +35,10 @@ const notes = defineCollection({
     created: z.coerce.date(),
     updated: z.coerce.date(),
     order: z.number().int().nonnegative().optional(),
+    mergedInto: z.object({
+      note: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      anchor: text.regex(/^claim-[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    }).optional(),
     tags: z.object({
       subject: z.array(text).min(1),
       concept: z.array(text).min(1),

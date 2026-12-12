@@ -6,6 +6,7 @@ type: method
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-12
+mergedInto: { note: sensemaking-cost-1993, anchor: claim-query-from-slot }
 order: 6
 tags:
   parent: [sensemaking-cost-1993]

@@ -10,14 +10,15 @@ import { citationById, sourceUrl } from '../../lib/source-library';
 import { noteUrl, url } from '../../lib/paths';
 
 export async function getStaticPaths() {
-  const { notes } = await getResearch();
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+  const { allNotes } = await getResearch();
+  return allNotes.map((note) => ({ params: { id: note.id }, props: { note } }));
 }
 
 const { note } = Astro.props;
 const { byId, parentsById, childrenById, familyAnchors } = await getResearch();
 const { Content, headings } = await render(note);
 const { id, data } = note;
+const mergedInto = data.mergedInto;
 const parents = parentsById.get(id)!;
 const children = childrenById.get(id)!;
 const related = links.filter(({ source, target, relation }) =>
@@ -47,13 +48,14 @@ const citationLinks = data.sources.map(({ id, locations }) => {
 });
 const evidence = citationLinks.flatMap(({ locations }) => locations);
 ---
-<Site title={data.title} description={data.summary}>
+<Site title={data.title} description={data.summary} noIndex={!!mergedInto}>
   <button slot="navigation" type="button" data-reader-open aria-controls="reader-panel" aria-expanded="false" hidden>읽기 도구</button>
   <div class="note-workspace">
     <article class="note">
       <header class="note-header">
-        <p class="note-kind">{noteKinds[data.kind]} <a class="note-history-link" href={url(`archive/notes/${id}/`)}>변경 기록</a></p>
+        <p class="note-kind">{mergedInto ? '통합 전 노트' : noteKinds[data.kind]} <a class="note-history-link" href={url(`archive/notes/${id}/`)}>변경 기록</a></p>
         <h1>{data.title}</h1>
+        {mergedInto && <p><a href={noteUrl(mergedInto.note, mergedInto.anchor)}>통합된 노트에서 이어서 읽기</a></p>}
         <dl class="note-tags" aria-label="노트 태그">
           {topicFacets.map(({ id: facet, title }) => <>
             <dt>{title}</dt>

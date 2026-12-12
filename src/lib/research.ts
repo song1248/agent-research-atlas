@@ -94,12 +94,19 @@ export function topicNotes(topic: Topic, notes: CollectionEntry<'notes'>[]) {
 }
 
 const noteData = getCollection('notes').then((entries) => {
-  const notes = entries.sort((a, b) =>
+  const allNotes = entries.sort((a, b) =>
     b.data.updated.valueOf() - a.data.updated.valueOf() || a.id.localeCompare(b.id),
   );
-  const byId = mapById(notes, '노트');
-  for (const note of notes) {
+  const notes = allNotes.filter(({ data }) => !data.mergedInto);
+  const byId = mapById(allNotes, '노트');
+  for (const note of allNotes) {
     slug.parse(note.id);
+    if (note.data.mergedInto) {
+      const destination = byId.get(note.data.mergedInto.note);
+      if (!destination || destination.data.mergedInto) {
+        throw new Error(`${note.id}: 통합 대상은 현재 노트여야 합니다.`);
+      }
+    }
     for (const { id: facet } of topicFacets) {
       for (const id of note.data.tags[facet]) {
         if (topicById.get(id)?.facet !== facet) {
@@ -121,17 +128,17 @@ const noteData = getCollection('notes').then((entries) => {
       }
     }
   }
-  const parentsById = new Map<string, string[]>();
-  const childrenById = new Map<string, string[]>();
+  const parentsById = new Map(allNotes.map(({ id }) => [id, [] as string[]]));
+  const childrenById = new Map(allNotes.map(({ id }) => [id, [] as string[]]));
   const titles = new Map<string, string[]>();
   for (const { id, data } of notes) {
     const title = data.title.normalize('NFC');
     titles.set(title, [...(titles.get(title) ?? []), id]);
-    childrenById.set(id, []);
   }
   for (const { id, data } of notes) {
     const parents = data.tags.parent.map((value) => {
-      if (byId.has(value)) return value;
+      const parent = byId.get(value);
+      if (parent && !parent.data.mergedInto) return value;
       const matches = titles.get(value.normalize('NFC')) ?? [];
       if (matches.length !== 1) {
         throw new Error(`${id}: 상위 노트 태그 “${value}”의 제목이나 고유 ID를 확인하세요.`);
@@ -161,7 +168,7 @@ const noteData = getCollection('notes').then((entries) => {
   for (const { source, target, relation } of links) {
     for (const endpoint of [source, target]) {
       const note = byId.get(endpoint.post);
-      if (!note) throw new Error(`연결 대상 노트 없음: ${endpoint.post}`);
+      if (!note || note.data.mergedInto) throw new Error(`현재 연결 대상 노트 없음: ${endpoint.post}`);
       if (endpoint.revision < dateISO(note.data.created) || endpoint.revision > dateISO(note.data.updated)) {
         throw new Error(`연결 검토일 확인: ${endpoint.post}#${endpoint.anchor}`);
       }
@@ -180,11 +187,12 @@ const noteData = getCollection('notes').then((entries) => {
   }
   const orderedReadings = new Map<string, string>();
   for (const { note, area } of readingPath) {
-    if (!byId.get(note)?.data.sources.length) throw new Error(`학습 문헌 노트 확인: ${note}`);
+    const entry = byId.get(note);
+    if (!entry?.data.sources.length || entry.data.mergedInto) throw new Error(`학습 문헌 노트 확인: ${note}`);
     if (orderedReadings.has(note)) throw new Error(`학습 문헌 중복: ${note}`);
     orderedReadings.set(note, area);
   }
-  return { notes, byId, orderedReadings, parentsById, childrenById, familyAnchors };
+  return { notes, allNotes, byId, orderedReadings, parentsById, childrenById, familyAnchors };
 });
 
 export const getResearch = () => noteData;

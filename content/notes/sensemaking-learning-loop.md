@@ -6,6 +6,7 @@ type: concept
 status: reviewed
 created: 2026-12-11
 updated: 2026-12-12
+mergedInto: { note: sensemaking-representation, anchor: claim-residue }
 order: 2
 tags:
   parent: [sensemaking-cost-1993]

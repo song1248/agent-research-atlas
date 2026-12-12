@@ -6,9 +6,9 @@ import { getResearch } from '../../../lib/research';
 import { noteUrl, url } from '../../../lib/paths';
 
 export async function getStaticPaths() {
-  const { notes } = await getResearch();
+  const { allNotes } = await getResearch();
   const ids = new Set([
-    ...notes.map(({ id }) => id),
+    ...allNotes.map(({ id }) => id),
     ...getHistory().flatMap(({ changes }) => changes.flatMap(({ id }) => id ? [id] : [])),
   ]);
   return [...ids].map((id) => ({ params: { id } }));
@@ -17,13 +17,14 @@ export async function getStaticPaths() {
 const id = Astro.params.id!;
 const { byId } = await getResearch();
 const note = byId.get(id);
+const mergedInto = note?.data.mergedInto;
 const entries: HistoryEntry[] = getHistory().map((entry) => ({
   ...entry, changes: entry.changes.filter((change) => change.id === id),
 })).filter(({ changes }) => changes.length > 0);
 const title = note?.data.title ?? entries[0].changes[0].title;
 ---
 <Site title={`${title} · 변경 기록`}>
-  <p class="collection-links"><a href={url('archive/')}>전체 변경 기록</a>{note && <a href={noteUrl(id)}>현재 노트</a>}</p>
+  <p class="collection-links"><a href={url('archive/')}>전체 변경 기록</a>{note && <a href={noteUrl(id)}>{mergedInto ? '통합 전 노트' : '현재 노트'}</a>}{mergedInto && <a href={noteUrl(mergedInto.note, mergedInto.anchor)}>통합된 노트</a>}</p>
   <h1>{title}</h1>
   <h2>변경 기록</h2>
   {entries.length > 0

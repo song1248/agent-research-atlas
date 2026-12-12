@@ -8,8 +8,8 @@ created: 2026-12-11
 updated: 2026-12-12
 tags:
   subject: [information-work]
-  concept: [cost]
-  purpose: [understand]
+  concept: [cost, data-extraction]
+  purpose: [understand, explore]
 brief:
   columns: [구분, 요점]
   rows:
@@ -44,7 +44,7 @@ sources:
         pdfTop: 450
       - label: "p. 275 · 노트북 비교표를 이용한 검색"
         anchor: laptop-case
-        claims: [claim-task-directed-retrieval]
+        claims: [claim-task-directed-retrieval, claim-query-from-slot]
         usedFor: "노트북 구매 사례와 자료 검색·추출 지원"
         page: 7
         pdfTop: 625
@@ -53,6 +53,11 @@ sources:
         usedFor: "여러 의미 형성 과제의 반복 구조"
         page: 4
         fitPage: true
+      - label: "p. 276 · Technology and Sensemaking"
+        anchor: query-generation
+        usedFor: "비교표의 항목을 검색어와 추출할 값에 연결하는 도구 제안"
+        page: 8
+        pdfTop: 55
 ---
 
 자료를 빨리 찾아도, 그 안에서 비교에 필요한 내용을 꺼내 정리하는 데 오래 걸리면 결정은 늦어진다. Russell 등은 질문에 답할 수 있도록 자료의 정리 방식을 고르고, 그 방식에 맞춰 정보를 기록하는 과정을 [**의미 형성**](#source-aim)이라고 불렀다.
@@ -77,6 +82,8 @@ Xerox 교육팀은 여러 레이저 프린터에 공통으로 쓰이는 원리�
 
 논문의 [노트북 구매 사례](#source-laptop-case)에서 비교표의 빈칸은 다음에 찾아야 할 정보를 알려 준다. [¶](#claim-task-directed-retrieval)
 
-비교표에 기종명이 있고 메모리 용량이 비었다면, 다음에 필요한 값은 그 기종의 메모리 용량이다. 저자들이 제안한 검색 도구는 이 정보를 활용해 관련 문서 구절을 찾아 보여 주고, 값을 표에 맞는 형식으로 바꾼다. 검색, 자료 정리, 최종 판단을 하나의 작업으로 보고 비용을 따져야 한다는 것이 논문의 결론이다.
+비교표에 기종 이름이 있고 메모리 용량 칸이 비어 있다면, 다음 검색 질문은 그 기종의 메모리 용량이다. [¶](#claim-query-from-slot)
 
-[논문의 서론](#source-aim)은 검색 속도의 개선이 전체 과제에서 큰 차이를 만들지 못할 수 있다고 지적한다. 노트북 기사 열 편을 빨리 찾더라도 제품과 용량을 구분하기 어렵다면 비교표를 완성하는 시간은 여전히 길다. 이 사례에서 검색의 역할은 문서를 많이 보여 주는 것보다, 판단에 필요한 값을 찾고 기록하는 일을 줄여 주는 데 있다.
+검색은 세 가지 일로 나뉜다. 먼저 해당 기종의 사양이 들어 있는 문서를 찾는다. 다음으로 문단이나 사양표에서 계산과 비교에 쓸 값을 고른다. 마지막으로 다른 기종의 값과 나란히 볼 수 있는 단위와 형식으로 옮긴다. 예를 들어 ‘기본 8GB, 최대 16GB’라는 설명에서 출고 상태를 비교할 때 필요한 값은 8GB다.
+
+저자들은 채워진 기종명과 빈 항목을 사용해 검색어를 만들고, [관련 구절을 찾아 값을 표에 맞추는 도구](#source-query-generation)를 제안했다. 예산이나 휴대성이 새 기준이 되면 표의 열과 검색 질문도 바뀐다. 자료를 정리하는 구조가 분석을 가능하게 하는 동시에, 다음 자료를 어떻게 찾아야 할지도 알려 주는 사례다.
