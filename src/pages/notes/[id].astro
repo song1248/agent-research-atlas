@@ -21,6 +21,8 @@ const { note } = Astro.props;
 const { byId, parentsById, childrenById, familyAnchors } = await getResearch();
 const { Content, headings } = await render(note);
 const { id, data } = note;
+const created = data.created.toISOString().slice(0, 10);
+const updated = data.updated.toISOString().slice(0, 10);
 const mergedInto = data.mergedInto;
 const caseLinks = (await getImprovements()).flatMap((entry) => entry.rounds.flatMap((round) => {
   const result = round.outcome?.note === id;
@@ -62,6 +64,7 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
       <header class="note-header">
         <p class="note-kind">{mergedInto ? '통합 전 노트' : noteKinds[data.kind]}</p>
         <h1>{data.title}</h1>
+        <p class="note-dates"><span>최초 작성 <time datetime={created}>{created}</time></span><span>마지막 수정 <time datetime={updated}>{updated}</time></span></p>
         {mergedInto && <p><a href={noteUrl(mergedInto.note, mergedInto.anchor)}>통합된 노트에서 이어서 읽기</a></p>}
         <div class="note-tools">
           <button type="button" data-reader-open aria-controls="reader-panel" aria-expanded="false" hidden>읽기 도구</button>

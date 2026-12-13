@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [visual-analytics]
   concept: [output-comparison]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "두 모델이 비슷한 위치에서 가격을 언급한다면 해당 문장을 옆에 두고 각각 무엇을 말했는지 살핀다."]
     - ["원문 근거", "대학원생 24명의 비교 연구에서 탐색 화면을 쓴 참가자는 두 모델의 차이를 더 많이 기록했다. 비교 시간도 길었다."]
     - ["적용 범위", "발견한 차이의 수와 투입 시간을 측정했다. 모델의 답 자체의 정확도는 별도의 원문 검증으로 확인해야 한다."]
+examples:
+  claim-main:
+    kind: "설명용 예시"
+    title: "두 보증 설명에 ‘구입일부터’라는 말이 반복될 때"
+    rows:
+      - ["일치 구절 표시", "‘구입일부터’가 두 답변에 그대로 나온다는 것을 보여 준다."]
+      - ["비슷한 문장 대응", "같은 위치의 보증 문장을 나란히 놓으면 ‘1년’과 ‘2년’의 차이를 읽을 수 있다. 어느 값이 맞는지는 보증 원문을 확인해야 한다."]
+    refs: ["exact-matches", "gero-2024-1"]
 sources:
   - id: gero-2024
     locations:

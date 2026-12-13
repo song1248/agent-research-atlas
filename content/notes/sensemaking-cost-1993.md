@@ -5,7 +5,7 @@ kind: literature
 type: synthesis
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [information-work]
   concept: [cost, data-extraction]
@@ -17,6 +17,35 @@ brief:
     - ["예시", "Xerox 교육팀은 프린터 부품을 같은 항목에 기록한 뒤 여러 기종의 공통 기능을 찾았다."]
     - ["원문 근거", "프린터 프로젝트의 시간 기록과 비교 작업, 다른 분석 과제의 흐름, 일회·반복 과제 모형을 함께 제시했다."]
     - ["적용 범위", "프린터 프로젝트의 시간 비중은 사례 관찰값이고, 마감과 반복 작업의 선택 기준은 저자들의 모형이다."]
+examples:
+  claim-representation-loop:
+    kind: "원문 사례"
+    title: "프린터 부품을 기록하다 기존 항목에 맞지 않는 정보가 나오면"
+    rows:
+      - ["칸에 들어가는 정보", "정해 둔 항목에 부품 특징을 채워 다른 기종과 대조한다."]
+      - ["칸에 들어가지 않는 정보", "나중에 비교해야 할 차이가 기록되지 않으면 양식을 고치고 다시 자료를 채운다."]
+    refs: ["figure-4", "figure-5"]
+  claim-cost-shift:
+    kind: "모형 비교"
+    title: "교육안을 만들 때 준비에 시간을 쓰면 어디에서 이득이 생기나"
+    rows:
+      - ["수작업 비교", "공통 양식을 만드는 준비는 적지만 비교 기준을 바꿀 때 다시 살펴야 한다."]
+      - ["자료를 부호화한 뒤 비교", "처음에는 추출·기록 비용이 들고 이후에는 기준을 바꿔 군집을 다시 계산할 수 있다. 총비용에는 두 단계가 모두 들어간다."]
+    refs: ["data-cost", "russell-1993-3"]
+  claim-task-directed-retrieval:
+    kind: "원문 사례"
+    title: "노트북 후보를 추가할 때 비교표가 드러내는 두 종류의 공백"
+    rows:
+      - ["기존 기종의 값이 빠짐", "그 기종의 빈 항목을 채울 사양을 찾는다."]
+      - ["새 기종을 후보에 넣음", "새 행에도 같은 항목을 채워야 다른 기종과 대조할 수 있다."]
+    refs: ["laptop-case"]
+  claim-query-from-slot:
+    kind: "설명용 예시"
+    title: "같은 기종의 메모리 용량 칸을 확인하면"
+    rows:
+      - ["빈칸", "‘이 기종의 메모리 용량은 얼마인가?’가 다음 검색 질문이 된다."]
+      - ["용량 확인 후", "채운 값을 다른 후보의 같은 열과 비교하고, 아직 비어 있는 항목으로 넘어간다."]
+    refs: ["laptop-case", "query-generation"]
 sources:
   - id: russell-1993
     locations:

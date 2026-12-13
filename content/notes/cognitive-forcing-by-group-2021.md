@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 order: 1
 tags:
   parent: [cognitive-forcing-2021]
@@ -19,6 +19,14 @@ brief:
     - ["예시", "AI와 다른 재료를 올바르게 지목해도 적절한 대체 재료를 고르는 일은 별도로 남는다."]
     - ["원문 근거", "표 4·5는 두 집단에서 즉시 설명과 인지적 강제 조건의 수행을 비교한다."]
     - ["적용 범위", "음식 사진 실험의 집단별 추정값이다. 두 집단 간 개선 폭을 직접 비교하는 판단에는 별도의 분석이 필요하다."]
+examples:
+  claim-group-results:
+    kind: "실험 결과"
+    title: "틀린 조언이 나온 문항에서 올바른 재료를 찾은 추정 비율"
+    rows:
+      - ["인지 욕구가 높은 집단", "즉시 설명 8% → 조언 전 절차 29%."]
+      - ["인지 욕구가 낮은 집단", "즉시 설명 9% → 조언 전 절차 26%. 각 집단 안의 조건 비교이며, 집단 간 개선 폭의 검정은 별개다."]
+    refs: ["performance-by-group"]
 sources:
   - id: bucinca-2021
     locations:

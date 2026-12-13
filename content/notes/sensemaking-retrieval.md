@@ -5,7 +5,7 @@ kind: literature
 type: method
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 mergedInto: { note: sensemaking-cost-1993, anchor: claim-query-from-slot }
 order: 6
 tags:
@@ -20,6 +20,14 @@ brief:
     - ["예시", "기종명은 채워져 있고 메모리 칸만 비었다면 해당 기종의 메모리 용량을 찾는다."]
     - ["원문 근거", "저자들은 노트북 구매 사례로 절차를 설명하고, 기입한 정보로 질의를 만들어 관련 구절을 가져오는 도구를 제안했다."]
     - ["적용 범위", "도구 설명의 근거 범위는 저자들이 제시한 설계까지다."]
+examples:
+  claim-query-from-slot:
+    kind: "설명용 예시"
+    title: "같은 기종의 메모리 용량 칸을 확인하면"
+    rows:
+      - ["빈칸", "‘이 기종의 메모리 용량은 얼마인가?’가 다음 검색 질문이 된다."]
+      - ["용량 확인 후", "채운 값을 다른 후보의 같은 열과 비교하고, 아직 비어 있는 항목으로 넘어간다."]
+    refs: ["laptop-case", "query-generation"]
 sources:
   - id: russell-1993
     locations:

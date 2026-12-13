@@ -5,7 +5,7 @@ kind: literature
 type: principle
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [visual-analytics]
   concept: [external-cognition, visualization]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "기하 도식에서는 여러 문장으로 조합해야 할 선분의 만남을 그림에서 바로 확인할 수 있다."]
     - ["원문 근거", "Scaife와 Rogers는 기존 연구와 사례를 검토해 계산 부담의 외부화, 재표현, 그래픽 제약을 구분했다."]
     - ["적용 범위", "표현의 효과는 풀려는 문제와 독자가 이미 익힌 읽기 방식에 달려 있다."]
+examples:
+  claim-main:
+    kind: "원문 사례"
+    title: "그림 1의 기하 문제에서 어느 선이 만나는지 찾으려면"
+    rows:
+      - ["문장으로 읽기", "각 선의 조건을 읽고 앞에서 읽은 정보와 결합해 교차 관계를 구성한다."]
+      - ["도식으로 보기", "교차점을 그림에서 가리킬 수 있다. 관계를 드러내는 표현이 추론의 일부를 맡는다."]
+    refs: ["figure-1", "external-cognition"]
 sources:
   - id: scaife-rogers-1996
     locations:

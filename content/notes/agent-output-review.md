@@ -5,7 +5,7 @@ kind: research
 type: synthesis
 status: developing
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 order: 1
 tags:
   subject: [interactive-ai, visual-analytics]
@@ -18,6 +18,14 @@ brief:
     - ["예시", "두 답변이 같은 방법을 추천해도 하나가 속도, 다른 하나가 정확도를 근거로 들면 두 기준을 분리해 표시한다."]
     - ["참고 근거", "답변 비교 연구의 문장 대응, Selenite의 원문 연결, 시각화 과업 분류의 입출력 개념을 참고했다."]
     - ["검증 방법", "차이를 표시한 화면과 기본 목록에서 사용자가 중요한 차이를 정확한 원문으로 확인한 비율을 잰다."]
+examples:
+  claim-output-evidence:
+    kind: "설계 예시"
+    title: "두 답변이 모두 방법 A를 추천한다면"
+    rows:
+      - ["답변 1의 근거", "A로 과제를 더 빨리 끝냈다는 시간 측정값을 든다."]
+      - ["답변 2의 근거", "A로 정답을 더 많이 맞혔다는 정확도 측정값을 든다. 두 표를 열어 같은 조건을 비교했는지 살핀다."]
+    refs: ["model-comparison", "local-grounding"]
 sources:
   - id: gero-2024
     locations:

@@ -64,6 +64,11 @@ const notes = defineCollection({
       parent: z.array(text).default([]),
     }),
     brief: z.object({ columns: pair, rows: z.array(pair).min(2).max(4) }),
+    examples: z.record(text.regex(/^claim-[a-z0-9-]+$/), z.union([
+      z.strictObject({ kind: z.enum(['실험 결과', '원문 사례', '모형 비교', '설명용 예시', '설계 예시', '적용 기록']),
+        title: text, rows: z.array(pair).min(2), refs: z.array(text).min(1) }),
+      z.strictObject({ comparison: text, refs: z.array(text).min(1) }),
+    ])),
     comparisons: z.array(comparison).default([]),
     sources: z.array(z.object({ id: text, primary: z.boolean().optional(), locations: z.array(sourceLocation).min(1) })).min(1),
   }).refine(({ created, updated }) => updated >= created, {

@@ -5,7 +5,7 @@ kind: literature
 type: method
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [information-work]
   concept: [hypothesis-review]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "어떤 사건이 반복된 이유를 설명하려는 분석가는 가설을 세운 뒤 그 가설을 가를 날짜나 증언을 찾는다."]
     - ["원문 근거", "인지 과업 분석과 사고 구술의 초기 결과를 바탕으로 그림 2에 문서 수집과 분석 과정을 그렸다."]
     - ["적용 범위", "연구의 범위는 분석 과정에 관한 초기 기술과 도구의 설계 가능성이다."]
+examples:
+  claim-main:
+    kind: "설명용 예시"
+    title: "사건의 날짜와 가설이 맞지 않을 때"
+    rows:
+      - ["문서에서 새 날짜를 발견", "기존 사건표의 순서를 고치고 설명이 여전히 성립하는지 본다."]
+      - ["사건표에 빈 구간을 발견", "그때 어떤 일이 있었는지 확인할 원자료를 다시 찾는다."]
+    refs: ["figure-2", "leverage-points"]
 sources:
   - id: pirolli-card-2005
     locations:

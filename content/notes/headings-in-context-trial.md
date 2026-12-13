@@ -39,6 +39,14 @@ comparisons:
           box: [4.6, 3, 81, 6.1]
         - label: "교육 순서 후보 약 10배와 팀의 추정이라는 표시"
           box: [4.6, 70.9, 89, 6.5]
+examples:
+  claim-blog-headings:
+    kind: "적용 기록"
+    title: "프린터 교육 노트의 소제목만 읽으면 무엇을 알 수 있나"
+    rows:
+      - ["이전 제목", "‘더 많은 속성’이라고 적어 무엇보다 얼마나 많았는지 본문을 읽어야 했다."]
+      - ["수정한 제목", "부품 분류 자동화 후 이전 교육 작업 대비 2~3배의 속성을 비교했다고 밝혔다. 교육 순서 후보 수는 팀의 추정으로 표시했다."]
+    refs: ["printer-results", "teaching-sequence", "headings-commit"]
 sources:
   - id: w3c-headings
     locations:

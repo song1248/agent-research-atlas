@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 order: 3
 tags:
   parent: [sensemaking-cost-1993]
@@ -19,6 +19,14 @@ brief:
     - ["예시", "성능이 다른 두 프린터라도 기능과 고장 유형이 유사하면 같은 교육 주제로 묶을 수 있었다."]
     - ["원문 근거", "추출·기록에 전체 시간의 75% 넘게 들었고 비교 속성 수는 이전의 2~3배가 됐다."]
     - ["적용 범위", "교육 순서 후보가 약 10배였다는 값은 팀의 추정이다. 두 배수의 평가 대상은 팀이 검토한 후보와 속성 수다."]
+examples:
+  claim-extraction-cost:
+    kind: "원문 사례"
+    title: "Xerox 팀이 최종 교육 개요를 만들기까지 쓴 전체 시간을 나누면"
+    rows:
+      - ["자료 추출과 기록", "기종별 자료에서 필요한 정보를 찾아 부호화하는 데 전체 시간의 75%를 넘게 썼다."]
+      - ["그 밖의 작업 전체", "남은 몫은 25% 미만이다. 이 비율은 앞의 관찰값에서 계산한 나머지이며 자동화로 절약한 시간의 비율은 아니다."]
+    refs: ["extraction"]
 sources:
   - id: russell-1993
     locations:

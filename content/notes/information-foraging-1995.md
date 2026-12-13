@@ -5,7 +5,7 @@ kind: literature
 type: principle
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [information-work]
   concept: [information-foraging]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "관련 기사를 많이 찾던 폴더에서 새 정보가 거의 나오지 않으면 다른 폴더를 찾아볼 시점이다."]
     - ["원문 근거", "그림 2의 묶음 이동 모형과 표 1의 Scatter/Gather 사용 시간은 서로 역할이 다르다."]
     - ["적용 범위", "이동 시점은 가정 아래의 최적 기준이다. 연구원 4명의 관찰은 모형에 쓸 탐색 조작 시간을 제공한다."]
+examples:
+  claim-main:
+    kind: "모형 비교"
+    title: "현재 문서 묶음의 추가 이득이 줄어드는 상황"
+    rows:
+      - ["다른 묶음에 금방 도달", "이동 비용이 작아 더 일찍 새 묶음으로 옮기는 것이 유리해진다."]
+      - ["다음 묶음까지 오래 걸림", "이동 시간을 포함한 평균 이득률이 낮아져 현재 묶음에 더 오래 머무는 해가 나온다."]
+    refs: ["figure-2"]
 sources:
   - id: pirolli-card-1995
     locations:

@@ -7,7 +7,7 @@ const create = repository + '/new/main/content/improvement-decisions';
 ---
 <section>
   <h3>결정 남기기</h3>
-  <p>블로그를 관리하는 대화에서 선택과 이유를 알려 주거나 아래 양식을 이용하세요.</p>
+  <p>블로그를 관리하는 대화에서 선택을 알려 주거나 아래 양식을 이용하세요.</p>
   <details class="decision-entry" data-decision data-key={proposal} data-file={file} data-create={create}>
     <summary>GitHub에 결정 남기기</summary>
     <form>
@@ -18,8 +18,7 @@ const create = repository + '/new/main/content/improvement-decisions';
           <option value="revisit">다시 조사</option><option value="record">조사 결과만 정리</option><option value="defer">보류</option>
         </select>
       </label>
-      <label>이유 또는 다시 살펴볼 질문<textarea name="reason" rows="2" required maxlength="600"></textarea></label>
-      <label>결정자 이름 또는 별명<input name="by" required maxlength="70" /></label>
+      <label>의견이나 질문 (선택)<textarea name="reason" rows="2" maxlength="600"></textarea></label>
       <button type="submit">결정 파일 준비</button>
     </form>
     <div data-ready hidden>
@@ -42,13 +41,9 @@ const create = repository + '/new/main/content/improvement-decisions';
       event.preventDefault();
       const fields = new FormData(form);
       const [action, option] = String(fields.get('choice')).split('/');
-      for (const name of ['by', 'reason']) {
-        const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
-        if (!field.value.trim()) { field.value = ''; field.reportValidity(); return; }
-      }
       const decision = { proposal: box.dataset.key,
         date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()),
-        by: String(fields.get('by')).trim(), via: 'repository', action, option, reason: String(fields.get('reason')).trim() };
+        via: 'repository', action, option, reason: String(fields.get('reason') ?? '').trim() || undefined };
       const value = JSON.stringify(decision, null, 2) + '\n';
       const target = new URL(box.dataset.create!);
       target.search = new URLSearchParams({ filename: box.dataset.file!, value }).toString();

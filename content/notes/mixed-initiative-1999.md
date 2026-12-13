@@ -5,7 +5,7 @@ kind: literature
 type: principle
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [interactive-ai]
   concept: [interaction-cost]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "메일에서 일정을 추정한 LookOut은 달력이나 수정 가능한 일정 초안을 보여 주고 필요할 때 질문했다."]
     - ["원문 근거", "그림 4~6의 기대 이득 모형과 LookOut의 작동 사례를 통해 선택 조건을 설명한다."]
     - ["적용 범위", "제시된 확률과 비용은 방식의 비교를 설명한다. 각 인터페이스에는 그 사례의 비용과 확률을 넣어야 한다."]
+examples:
+  claim-main:
+    kind: "설명용 예시"
+    title: "같은 약속 메일에서도 먼저 실행할 행동은 달라진다"
+    rows:
+      - ["해당 날짜의 달력 열기", "의도 추정이 틀려도 달력을 닫으면 된다. 잘못 개입했을 때의 비용이 작다."]
+      - ["초대장 보내기", "추정이 틀리면 다른 사람에게 정정해야 한다. 실행 전에 의사를 물을 가치가 커진다."]
+    refs: ["dialog", "figure-5", "figure-6"]
 sources:
   - id: horvitz-1999
     locations:

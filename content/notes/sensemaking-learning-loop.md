@@ -5,7 +5,7 @@ kind: literature
 type: concept
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 mergedInto: { note: sensemaking-representation, anchor: claim-residue }
 order: 2
 tags:
@@ -20,6 +20,14 @@ brief:
     - ["예시", "정비 문서의 고장 원인과 증상을 한 칸에 쓰다 비교가 어려워지면 두 항목을 나눌 수 있다."]
     - ["원문 근거", "그림 4는 세 루프와 기록의 사용을 보여 주며, 그림 5는 네 과제에서 반복과 순서가 달랐음을 보여 준다."]
     - ["적용 범위", "세 루프는 조사한 사례를 설명하는 모형이다. 네 사례에서 루프의 순서는 달랐다."]
+examples:
+  claim-residue:
+    kind: "설명용 예시"
+    title: "‘고장 원인’ 칸이 비었을 때 다음 작업을 고르는 법"
+    rows:
+      - ["값만 빠진 경우", "매뉴얼에 원인이 있다면 찾아서 기존 칸에 넣는다."]
+      - ["항목이 맞지 않는 경우", "증상과 원인을 한 칸에 섞어 기록해 비교하기 어렵다면, 양식에 두 항목을 따로 둔다."]
+    refs: ["figure-4", "loops"]
 sources:
   - id: russell-1993
     locations:

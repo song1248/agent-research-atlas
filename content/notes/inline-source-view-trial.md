@@ -39,6 +39,14 @@ comparisons:
           box: [1.4, 11, 56.5, 23.8]
         - label: "오른쪽 패널에 표시된 원문 272쪽과 PDF 4쪽"
           box: [60, 12, 37.3, 38.5]
+examples:
+  claim-inline-source:
+    kind: "적용 기록"
+    title: "본문에서 그림 번호를 눌렀을 때 패널의 첫 위치"
+    rows:
+      - ["그림 4", "PDF 3쪽에서 그림이 있는 위치를 지정해 연다."]
+      - ["그림 5", "PDF 4쪽 전체가 보이도록 연다. 같은 패널에서도 클릭한 그림에 따라 목적지가 바뀐다."]
+    refs: ["figure-4-example", "figure-5-example", "inline-change"]
 sources:
   - id: research-atlas-repository
     locations:

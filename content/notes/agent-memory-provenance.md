@@ -5,7 +5,7 @@ kind: research
 type: synthesis
 status: developing
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 order: 3
 tags:
   subject: [interactive-ai, information-work]
@@ -18,6 +18,14 @@ brief:
     - ["예시", "“A가 낫다”를 “이 실험에서 A가 빨랐다”로 고칠 때 실험 조건과 바꾼 이유도 기록한다."]
     - ["참고 근거", "기록의 항목을 정하는 사례, 증거와 가설을 오가는 분석 모형, 에이전트가 해석에 사용한 기억을 가리킨 사례를 참고했다."]
     - ["검증 방법", "예전 판단을 재현하는 시간, 찾은 원문 위치의 정확도, 철회한 판단을 다시 쓴 횟수를 비교한다."]
+examples:
+  claim-memory-provenance:
+    kind: "설계 예시"
+    title: "같은 표본 오류를 고친 뒤 연구를 다시 열면"
+    rows:
+      - ["요약만 저장", "‘일부 참가자만 분석했다’는 최신 결론을 읽는다. 처음에 누구를 포함했다고 보았는지는 다시 찾아야 한다."]
+      - ["주장과 이력을 연결", "최신 결론에서 결과 표를 열고, ‘전체 참가자’라고 썼던 이전 판단과 정정 이유를 함께 확인한다."]
+    refs: ["analysis-loop", "reflection"]
 sources:
   - id: russell-1993
     locations:

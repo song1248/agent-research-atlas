@@ -37,6 +37,14 @@ comparisons:
           box: [2.35, 20, 21.5, 6.4]
         - label: "오른쪽에 저장한 인용문과 예시 댓글"
           box: [59.9, 20, 36, 21.9]
+examples:
+  claim-passage-annotation:
+    kind: "적용 기록"
+    title: "문장이 편집된 뒤 저장했던 주석의 위치 찾기"
+    rows:
+      - ["위치와 문맥이 그대로", "저장한 글자 위치에서 선택한 구절과 앞뒤 문맥을 대조해 주석을 다시 붙인다."]
+      - ["앞부분에 문장이 추가됨", "이전 위치가 어긋나면 같은 구절을 찾고 주변 문맥으로 후보를 가른다. 구분할 근거가 부족하면 위치를 확정하지 않는다."]
+    refs: ["quote-selector", "anchor-recovery"]
 sources:
   - id: hypothesis-annotations
     locations:

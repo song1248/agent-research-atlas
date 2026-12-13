@@ -5,7 +5,7 @@ kind: literature
 type: principle
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 mergedInto: { note: sensemaking-deadline, anchor: claim-long-run-gain }
 order: 5
 tags:
@@ -20,6 +20,14 @@ brief:
     - ["예시", "업계 뉴스레터를 만드는 분석가가 짧은 기사와 긴 보고서 중 어떤 유형을 계속 읽을지 정한다."]
     - ["원문 근거", "식 3은 유형별 이득률을, 식 4는 자료 유형의 도착 빈도를 포함한 전체 이득률을 다룬다."]
     - ["적용 범위", "자료를 한 번에 하나씩 살피고, 각 유형의 도착과 처리에 모형의 가정이 맞는 경우에 적용한다."]
+examples:
+  claim-long-run-gain:
+    kind: "설명용 예시"
+    title: "반복 과제에서 읽는 시간당 이득을 먼저 계산하면"
+    rows:
+      - ["기사 한 건", "가치 2를 5분에 얻으면 분당 0.4다."]
+      - ["보고서 한 건", "가치 4를 20분에 얻으면 분당 0.2다. 전체 선택에서는 각 자료가 얼마나 자주 들어오는지도 계산한다."]
+    refs: ["equation-3", "equation-4"]
 sources:
   - id: russell-1993
     locations:

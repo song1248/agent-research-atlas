@@ -34,8 +34,8 @@ const roundSchema = z.strictObject({
 });
 export const caseSchema = z.strictObject({ title: text, rounds: z.array(roundSchema).min(1) });
 export const decisionSchema = z.strictObject({
-  proposal: text.regex(/^[a-f0-9]{64}$/), date: z.iso.date(), by: text,
-  via: z.enum(['repository', 'conversation']), reason: text,
+  proposal: text.regex(/^[a-f0-9]{64}$/), date: z.iso.date(), by: text.optional(),
+  via: z.enum(['repository', 'conversation']), reason: z.string().trim().optional(),
   action: z.enum(['apply', 'revisit', 'record', 'defer']), option: slug.optional(),
 });
 export type Decision = z.infer<typeof decisionSchema>;

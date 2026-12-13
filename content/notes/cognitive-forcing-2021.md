@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [interactive-ai]
   concept: [cognitive-forcing]
@@ -17,6 +17,21 @@ brief:
     - ["예시", "참가자가 먼저 재료를 고른 조건에서는 자신의 판단을 한 뒤 같은 사진에 대한 AI 조언을 볼 수 있었다."]
     - ["원문 근거", "표 2의 AI 오답 문항에서 틀린 재료 선택의 추정 비율은 즉시 설명 64%, 인지적 강제 48%였다."]
     - ["적용 범위", "두 수치는 첫 번째 재료 선택에 관한 것이다. 전체 과제 성과가 모든 문항에서 나아졌다는 결과와 구분한다."]
+examples:
+  claim-main:
+    kind: "실험 결과"
+    title: "AI가 틀린 재료를 지목한 문항에서 그 추천을 따른 추정 비율"
+    rows:
+      - ["추천과 설명을 즉시 표시", "64%가 AI가 지목한 틀린 재료를 골랐다."]
+      - ["조언 전에 별도 절차", "같은 지표가 48%였다. 대체 재료까지 맞힌 비율은 별도의 지표다."]
+    refs: ["table-2"]
+  claim-complexity-and-groups:
+    kind: "실험 결과"
+    title: "같은 음식 사진 실험에서 수행과 부담을 따로 보면"
+    rows:
+      - ["판단 결과", "조언 전 절차를 둔 조건에서는 틀린 AI 추천을 그대로 택한 비율이 낮았다."]
+      - ["사용 경험", "참가자들은 추천과 설명을 즉시 보는 방식을 덜 복잡하게 평가했다. 이 평가는 정답률과 다른 질문에 대한 답이다."]
+    refs: ["table-2", "bucinca-2021-3"]
 sources:
   - id: bucinca-2021
     locations:

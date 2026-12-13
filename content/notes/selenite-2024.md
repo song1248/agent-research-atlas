@@ -5,7 +5,7 @@ kind: literature
 type: method
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [information-work]
   concept: [information-space]
@@ -17,6 +17,21 @@ brief:
     - ["예시", "세탁기를 알아보는 사람이 ‘소음’을 골라 소음을 다룬 문단을 보고, 부족한 기준은 후속 검색으로 조사한다."]
     - ["원문 근거", "표 2는 비교 기준 추출을 평가했다. 별도의 실험에서 12명은 도구를 썼을 때 정해진 자료 읽기에 평균 36.3% 적은 시간을 썼다."]
     - ["적용 범위", "유모차와 로봇청소기 자료에서 기준을 읽고 모으는 과제를 평가했다. 최종 제품 선택의 품질은 따로 검증해야 한다."]
+examples:
+  claim-main:
+    kind: "원문 사례"
+    title: "제품의 소음을 알아볼 때 Selenite에서 보이는 두 정보"
+    rows:
+      - ["주제 개요", "소음을 비교할 만한 기준으로 제시해 무엇을 찾을지 알 수 있다."]
+      - ["현재 문서의 표시", "소음을 선택하면 그 기준을 언급한 문단으로 이동한다. 실제 측정값이 있는지는 해당 문단에서 확인한다."]
+    refs: ["figure-2", "local-grounding"]
+  claim-reader-study:
+    kind: "실험 결과"
+    title: "참가자 12명이 제품 자료를 읽은 두 조건의 평균 시간"
+    rows:
+      - ["도구 없이 읽기", "평균 1,319.3초. 원문이 뒷받침한 기준을 평균 6.79개 기록했다."]
+      - ["Selenite로 읽기", "평균 840.3초로 36.3% 짧았다. 원문이 뒷받침한 기준은 평균 12.93개였다."]
+    refs: ["reading-time"]
 sources:
   - id: liu-2024
     locations:

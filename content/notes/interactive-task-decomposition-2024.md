@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [interactive-ai]
   concept: [task-decomposition]
@@ -17,6 +17,21 @@ brief:
     - ["예시", "전체 계획에서 어떤 행을 제외할지 확인하거나, 해당 필터 단계 코드와 중간 결과를 보고 제외 조건이 맞는지 점검한다."]
     - ["원문 근거", "18명이 대화형, 단계별, 구간별 도구를 비교했다. 자기보고 통제감 차이는 있었으나 완료 시간 차이는 뚜렷하지 않았다."]
     - ["적용 범위", "오류를 넣은 분석 과제에서 관찰한 결과다. 장기 사용이나 도구 간 완료율의 차이는 이 실험으로 판단하기 어렵다."]
+examples:
+  claim-main:
+    kind: "원문 사례"
+    title: "계획과 실제 계산을 어디에서 고칠 수 있나"
+    rows:
+      - ["구간별 도구", "목표·가정과 계획을 큰 단위로 검토하고 구현으로 넘어간다."]
+      - ["단계별 도구", "개별 분석 단계의 코드와 중간 결과를 보고 필요한 계산을 수정한다."]
+    refs: ["task-decomposition", "verification"]
+  claim-edit-effect:
+    kind: "원문 사례"
+    title: "수정 방향에 따라 분석의 어느 부분이 어긋났나"
+    rows:
+      - ["앞 단계에서 뒤로", "뒤를 다시 생성하면서 참가자가 직접 수정한 내용이 빠질 수 있었다."]
+      - ["뒤 단계만 직접 수정", "코드는 달라져도 앞에 표시한 가정이나 설명이 함께 바뀌지 않을 수 있었다."]
+    refs: ["kazemitabaar-2024-5"]
 sources:
   - id: kazemitabaar-2024
     locations:

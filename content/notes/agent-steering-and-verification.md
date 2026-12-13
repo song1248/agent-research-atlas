@@ -5,7 +5,7 @@ kind: research
 type: synthesis
 status: developing
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 order: 2
 tags:
   subject: [interactive-ai]
@@ -18,6 +18,14 @@ brief:
     - ["예시", "사전 공개 논문 포함 여부는 검색 계획에서, 표에서 잘못 가져온 수치는 그 표를 읽은 단계에서 수정한다."]
     - ["참고 근거", "자동 개입의 비용 모형과 데이터 분석 단계별 검증 연구, AI 조언을 보기 전 별도 절차를 둔 실험을 참고했다."]
     - ["검증 방법", "세 화면에서 중요한 가정을 발견한 비율, 실제 오류 수정 성공률, 다시 수행한 작업량을 비교한다."]
+examples:
+  claim-steering-scope:
+    kind: "설계 예시"
+    title: "매출 분석에서 ‘환불 제외’를 확인하는 두 위치"
+    rows:
+      - ["범위를 바꿀 때", "계획의 분석 대상을 수정한다. 이후의 필터와 집계에 모두 영향을 준다."]
+      - ["실행을 검증할 때", "필터 단계의 코드와 남은 행을 확인한다. 환불 행이 남았다면 그 단계부터 고친다."]
+    refs: ["kazemitabaar-2024-0", "verification"]
 sources:
   - id: horvitz-1999
     locations:

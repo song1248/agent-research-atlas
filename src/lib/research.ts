@@ -1,3 +1,4 @@
+import { getHistory } from './note-history';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
@@ -115,7 +116,19 @@ export function topicNotes(topic: Topic, notes: CollectionEntry<'notes'>[]) {
 }
 
 const noteData = getCollection('notes').then((entries) => {
-  const allNotes = entries.sort((a, b) =>
+  const lastEdit = new Map<string, string>();
+  const seoulDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' });
+  for (const { date, changes } of getHistory()) {
+    for (const { id, status } of changes) {
+      if (id && status !== 'D' && !lastEdit.has(id)) lastEdit.set(id, seoulDay.format(new Date(date)));
+    }
+  }
+  const allNotes = entries.map((note) => {
+    const day = lastEdit.get(note.id);
+    return day && day > dateISO(note.data.updated)
+      ? { ...note, data: { ...note.data, updated: new Date(day) } }
+      : note;
+  }).sort((a, b) =>
     b.data.updated.valueOf() - a.data.updated.valueOf() || a.id.localeCompare(b.id),
   );
   const notes = allNotes.filter(({ data }) => !data.mergedInto);

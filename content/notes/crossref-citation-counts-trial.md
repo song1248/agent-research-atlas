@@ -36,6 +36,14 @@ comparisons:
       marks:
         - label: "인용 428회, 집계처 Crossref, 조회일"
           box: [46.3, 22, 26.5, 7.4]
+examples:
+  claim-citation-observation:
+    kind: "적용 기록"
+    title: "2026년 12월 11일 자료 등록부에 표시한 인용수"
+    rows:
+      - ["Russell 등의 1993년 논문", "Crossref 조회값 428회와 확인 날짜를 표시했다."]
+      - ["Pirolli와 Card의 2005년 자료", "등록부에 DOI가 없어 ‘미확인’으로 표시했다. 인용이 0회라는 뜻과 구별된다."]
+    refs: ["initial-snapshot", "cited-by"]
 sources:
   - id: crossref-rest-docs
     locations:

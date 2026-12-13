@@ -122,6 +122,17 @@ comparisons:
           box: [23.3, 41.8, 14.3, 4.7]
         - label: "자주 쓰는 문헌 정리 상태"
           box: [5.9, 32.4, 14.9, 15.2]
+examples:
+  claim-editorial-review:
+    kind: "적용 기록"
+    title: "Xerox 소제목을 고친 뒤 판단의 근거를 다시 찾으려면"
+    rows:
+      - ["이전 버전", "‘더 많은 속성’이라고만 적혀 있어 제목에서 기준과 차이의 크기를 확인할 수 없었다."]
+      - ["개정 버전", "이전 교육 작업 대비 2~3배라고 표시했다. 커밋을 열면 어떤 문장을 바꿨는지 확인할 수 있다."]
+    refs: ["before-headlines", "title-revision"]
+  claim-one-improvement-record:
+    comparison: "simple-sections"
+    refs: ["simpler-navigation"]
 sources:
   - id: research-atlas-repository
     locations:

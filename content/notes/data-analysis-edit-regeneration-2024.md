@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 order: 1
 tags:
   parent: [interactive-task-decomposition-2024]
@@ -19,6 +19,14 @@ brief:
     - ["예시", "맨 앞의 필터 조건을 고치면 마지막 집계 코드를 다시 만들면서 사람이 고친 집계 방식이 빠질 수 있다."]
     - ["원문 근거", "§4.1.6은 수정 제출과 버전 분기를, §6.2.5와 §8.2는 재생성을 피한 사례와 한계를 설명한다."]
     - ["적용 범위", "실험에 사용한 두 도구와 그 작동 방식에서 관찰된 문제다."]
+examples:
+  claim-regeneration:
+    kind: "원문 사례"
+    title: "참가자 P8이 앞 단계를 수정하기 전후"
+    rows:
+      - ["다시 생성하기 전", "P8은 뒤쪽 분석 구성 요소를 직접 고쳐 둔 상태였다."]
+      - ["앞 단계 수정 후", "도구가 뒤쪽을 다시 생성하면서 P8의 수정이 사라졌다. 이전 분석의 사본이 남는 것과 최신본에 수정이 반영되는 것은 별개다."]
+    refs: ["avoiding-regeneration", "managing-edits"]
 sources:
   - id: kazemitabaar-2024
     locations:

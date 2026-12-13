@@ -3,6 +3,8 @@ import { unified } from '@astrojs/markdown-remark';
 import claimAnchors from './src/lib/remark-claim-anchors.mjs';
 import inlineComparisons from './src/lib/rehype-inline-comparisons.mjs';
 
+import claimExamples from './src/lib/rehype-claim-examples.mjs';
+
 const base = process.env.PAGES_BASE ?? '/';
 
 export default defineConfig({
@@ -12,7 +14,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [claimAnchors],
-      rehypePlugins: [[inlineComparisons, { base }]],
+      rehypePlugins: [[inlineComparisons, { base }], claimExamples],
     }),
   },
 });

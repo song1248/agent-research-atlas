@@ -17,6 +17,14 @@ brief:
     - [참고한 방법, 출처와 이 문제에 참고한 이유]
     - [확인한 결과, 실제로 다시 확인한 것]
     - [다음 점검, 다음 편집에 검증할 질문]
+examples:
+  claim-review-rule:
+    kind: 적용 기록
+    title: 같은 독자 과업에서 무엇을 비교했는지 적는다
+    rows:
+      - [기존 방식, 실제로 확인한 이전 상태]
+      - [바꾼 방식, 같은 조건에서 확인한 구체적인 차이]
+    refs: [change]
 sources:
   - id: research-atlas-repository
     locations:

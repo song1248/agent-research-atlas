@@ -5,7 +5,7 @@ kind: literature
 type: concept
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 order: 1
 tags:
   parent: [sensemaking-cost-1993]
@@ -19,6 +19,21 @@ brief:
     - ["예시", "부품의 이름·기능·고장 유형이 나눠진 양식에 현상기 하우징 한 건을 적는다."]
     - ["원문 근거", "그림 1·2는 부품 기록과 네 가지 양식을, 그림 4·5는 기록 틀을 고치는 반복 과정을 보여 준다."]
     - ["적용 범위", "이 양식의 기준은 일반 프린터 교육에 넣을 공통 주제를 찾는 일이었다."]
+examples:
+  claim-schema-and-encodon:
+    kind: "원문 사례"
+    title: "부품 양식 한 장과 그 양식을 채운 한 건의 차이"
+    rows:
+      - ["표상 스키마", "어느 부품이든 기능과 특징을 어떤 항목에 기록할지 정한 공통 양식이다."]
+      - ["엔코돈", "특정 프린터의 특정 부품에 대해 그 항목들을 실제 값으로 채운 개별 기록이다."]
+    refs: ["figure-1", "figure-2"]
+  claim-residue:
+    kind: "설명용 예시"
+    title: "‘고장 원인’ 칸이 비었을 때 다음 작업을 고르는 법"
+    rows:
+      - ["값만 빠진 경우", "매뉴얼에 원인이 있다면 찾아서 기존 칸에 넣는다."]
+      - ["항목이 맞지 않는 경우", "증상과 원인을 한 칸에 섞어 기록해 비교하기 어렵다면, 양식에 두 항목을 따로 둔다."]
+    refs: ["figure-4", "loops"]
 sources:
   - id: russell-1993
     locations:

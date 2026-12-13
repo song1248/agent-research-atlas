@@ -5,7 +5,7 @@ kind: literature
 type: evidence
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 order: 1
 tags:
   parent: [selenite-2024]
@@ -19,6 +19,14 @@ brief:
     - ["예시", "세탁기 글에서 소음을 언급한 문단을 도구가 찾을 수 있다. 사용자가 그 기준이 왜 중요한지 설명할 수 있는지는 읽기 실험에서 따로 본다."]
     - ["원문 근거", "표 2의 참조 목록 대조와 §6의 12명 읽기 실험이 서로 다른 평가를 제공한다."]
     - ["적용 범위", "추출 평가는 10개 주제, 읽기 실험은 유모차와 로봇청소기 자료에 관한 결과다."]
+examples:
+  claim-two-evaluations:
+    kind: "실험 결과"
+    title: "연구진이 무엇을 정답으로 삼았는지에 따라 달라지는 지표"
+    rows:
+      - ["도구의 추출 평가", "10개 주제의 참조 목록과 대조했다. 주제 단위 평균 정밀도는 0.80, 재현율은 0.95였다."]
+      - ["사람의 읽기 평가", "참가자 기록 중 원문이 뒷받침하는 기준을 셌다. 일반 읽기 평균 6.79개, 도구 사용 평균 12.93개였다."]
+    refs: ["criteria-metrics", "grounded-criteria"]
 sources:
   - id: liu-2024
     locations:

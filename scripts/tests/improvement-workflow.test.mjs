@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { reviewCase } from '../../src/lib/improvement-workflow.ts';
+import { decisionSchema, reviewCase } from '../../src/lib/improvement-workflow.ts';
 
 const id = 'reader-task';
 const source = { label: '근거', finding: '원문에서 확인한 점' };
@@ -86,4 +86,15 @@ test('예시 기능 도입 전에 결정된 회차는 원래 결정과 내용을
   const signature = 'e9f846b2921d21cd0d4446ae115cf8e8b248cacf6d5c87f3a39c58c761f770a9';
   const records = new Map([[1, { ...decision, action: 'revisit', proposal: signature }]]);
   assert.equal(reviewCase(id, { ...input, rounds: [round] }, records).current.status, '재조사 결정');
+});
+
+test('의견과 이름 없이 결정하고 예전 결정의 입력값도 보존한다', () => {
+  for (const action of ['apply', 'revisit', 'defer', 'record']) {
+    const minimal = { action, date: first.date, via: 'repository', proposal: pending.key };
+    if (action === 'apply') minimal.option = 'current';
+    const saved = decisionSchema.parse(minimal);
+    assert.deepEqual(reviewCase(id, input, new Map([[1, saved]])).current.decision, minimal);
+    assert.equal(decisionSchema.parse({ ...minimal, reason: '추가 질문' }).reason, '추가 질문');
+    assert.equal(decisionSchema.parse({ ...minimal, by: '이전 운영자' }).by, '이전 운영자');
+  }
 });

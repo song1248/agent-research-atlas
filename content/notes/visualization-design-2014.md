@@ -5,7 +5,7 @@ kind: literature
 type: method
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [visual-analytics]
   concept: [design-validation]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "같은 장애를 알린 여러 고객의 연락을 하나의 사건으로 묶을지 정한 뒤에 그래프를 고른다."]
     - ["원문 근거", "책 4장의 그림 4.1·4.2와 Munzner의 2009년 논문은 네 층위와 층위별 검증 방법을 설명한다."]
     - ["적용 범위", "이 노트는 책 전체 중 설계와 검증을 연결하는 4장을 중심으로 한다."]
+examples:
+  claim-main:
+    kind: "설명용 예시"
+    title: "같은 장애에 고객 문의가 열 건 들어왔다면"
+    rows:
+      - ["메시지를 한 건으로 집계", "화면에 10이 정확히 표시된다. 고객이 몇 번 연락했는지에 답한다."]
+      - ["장애를 한 건으로 집계", "화면에 1이 표시된다. 장애가 몇 번 발생했는지에 답한다. 그래프 성능을 높여도 집계 단위는 저절로 바뀌지 않는다."]
+    refs: ["figure-4-2", "munzner-2009-0"]
 sources:
   - id: munzner-2014
     locations:

@@ -37,8 +37,8 @@ const { entry } = Astro.props;
       <p><strong>{actionLabels[round.decision.action]}</strong>
         {round.decision.option && <> · {round.options?.find(({ id }) => id === round.decision?.option)?.name}</>}
       </p>
-      <p>{round.decision.reason}</p>
-      <p class="history-meta">{round.decision.by} · {round.decision.date} · {round.decision.via === 'conversation' ? '대화에서 전달' : '저장소에서 입력'} · <a href={repository + `/commits/main/content/improvement-decisions/${entry.id}-r${round.number}.json`}>결정 이력</a></p>
+      {round.decision.reason && <p>{round.decision.reason}</p>}
+      <p class="history-meta">{round.decision.by && round.decision.by + ' · '}{round.decision.date} · {round.decision.via === 'conversation' ? '대화에서 전달' : '저장소에서 입력'} · <a href={repository + `/commits/main/content/improvement-decisions/${entry.id}-r${round.number}.json`}>결정 이력</a></p>
     </section> : round.proposal && <DecisionForm id={entry.id} round={round.number} proposal={round.key} options={round.options!} />}
     {round.outcome && <section><h3>결정 후 확인한 결과</h3>
       <p>{round.outcome.analysis}</p>

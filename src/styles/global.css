@@ -381,3 +381,12 @@ summary { cursor: pointer; }
 .filter-options[open] { flex-basis: 100%; }
 .case-evidence { margin-block: 1.2rem; }
 @media print { .site-footer, .note-tools { display: none; } }
+
+.note-dates { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin: -0.35rem 0 0.65rem; color: #525c69; font-size: 0.82rem; }
+.claim-example { margin: 0.85rem 0 1.35rem; }
+.claim-example table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+.claim-example caption { text-align: start; font-weight: 650; padding-block: 0.3rem; }
+.claim-example th, .claim-example td { text-align: start; vertical-align: top; padding: 0.3rem 0.55rem; border-bottom: 1px solid #dde1e6; }
+.claim-example th { background: #f5f7f9; width: 29%; }
+.example-kind, .example-sources { color: #525c69; font-size: 0.82rem; }
+.example-sources { margin: 0.3rem 0; }

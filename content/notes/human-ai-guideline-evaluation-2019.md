@@ -5,7 +5,7 @@ kind: literature
 type: method
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 order: 1
 tags:
   parent: [human-ai-guidelines-2019]
@@ -19,6 +19,14 @@ brief:
     - ["예시", "추천 항목 하나를 수정하는 기능과 이후 추천 전반의 동작을 설정하는 기능은 다른 지침으로 구분했다."]
     - ["원문 근거", "§3~6은 168개 후보, 내부 검토, 실무자 49명의 제품 점검, 전문가 11명의 문구 검토를 보고한다."]
     - ["적용 범위", "평가는 지침을 실제 화면에서 찾아 적용할 수 있는지와 표현을 구분하기 쉬운지에 관한 것이다."]
+examples:
+  claim-evaluating-guidelines:
+    kind: "원문 사례"
+    title: "실무자가 두 지침을 혼동했을 때 연구진이 바꾼 점"
+    rows:
+      - ["제품 점검 단계", "한 번의 피드백과 서비스 전반의 설정을 다루는 두 지침이 비슷하게 읽혔다."]
+      - ["전문가 재검토 단계", "특정 상호작용에 대한 피드백과 전반적인 동작 제어를 문구에서 구분하고 전문가 11명에게 다시 검토받았다."]
+    refs: ["confusing-guidelines", "expert-review"]
 sources:
   - id: amershi-2019
     locations:

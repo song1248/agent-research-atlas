@@ -83,6 +83,27 @@ comparisons:
           box: [3.49, 12.61, 45.7, 40.6]
         - label: 선택하면 적용할 문구를 보여 주는 시안
           box: [50.81, 12.61, 45.7, 40.6]
+examples:
+  claim-reader-action:
+    kind: "설계 예시"
+    title: "두 답변이 같은 논문에서 다른 결론을 냈을 때"
+    rows:
+      - ["결론만 나열", "두 답변이 다르다는 점은 보이지만 어느 조건을 다시 확인할지 알기 어렵다."]
+      - ["조건과 근거를 함께 제시", "비교 대상이 같은지 원문 구절에서 확인하고, 다르면 어떤 조건으로 분석을 다시 요청할지 정한다."]
+    refs: ["task-model", "ava-interface"]
+  claim-reader-evidence:
+    kind: "설명용 예시"
+    title: "같은 연구 요약에서 서로 다른 두 인용 오류 찾기"
+    rows:
+      - ["주장에 출처가 빠짐", "본문에 효과 수치가 있는데 확인할 인용이 없다. 근거가 필요한 주장 중 빠진 것을 센다."]
+      - ["인용은 있으나 내용이 어긋남", "링크한 표에는 정확도만 있고 요약에 쓴 속도는 없다. 이 인용이 그 주장을 지지하는지 판별한다."]
+    refs: ["citation-coverage", "citation-support"]
+  claim-review-decision:
+    comparison: "decision-round"
+    refs: ["workflow-version"]
+  claim-proposal-example:
+    comparison: "proposal-example"
+    refs: ["proposal-example-version"]
 sources:
   - id: research-atlas-repository
     locations:

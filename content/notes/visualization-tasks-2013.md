@@ -5,7 +5,7 @@ kind: literature
 type: method
 status: reviewed
 created: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [visual-analytics]
   concept: [task-abstraction]
@@ -17,6 +17,14 @@ brief:
     - ["예시", "선거 지도에서 두 주의 결과를 비교하는 목적은 같아도, 지도 색을 읽거나 표 숫자를 읽는 방법이 있다."]
     - ["원문 근거", "논문 그림 1에 분류가 정리되어 있고, §4는 여러 하위 과업에 이 분류를 적용한 사례를 제시한다."]
     - ["적용 범위", "이 분류는 서로 다른 작업을 기술할 언어다. 어떤 화면이 더 잘 읽히는지 검증하려면 별도 평가가 필요하다."]
+examples:
+  claim-main:
+    kind: "원문 사례"
+    title: "선거 지도에서 두 주를 비교하는 과업을 나눠 보면"
+    rows:
+      - ["목적", "두 주의 선거 결과가 어떻게 다른지 알아낸다."]
+      - ["수행 방법과 자료", "지도에서 두 주를 찾아 표시된 색을 읽는다. 입력은 주별 결과이고, 출력은 두 주의 비교다."]
+    refs: ["figure-1", "brehmer-munzner-2013-1"]
 sources:
   - id: brehmer-munzner-2013
     locations:
