@@ -14,16 +14,17 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
 ---
 <Site title="자료 목록">
   <h1>자료 목록</h1>
-  <p class="collection-links">
-    <a href={url('tags/#source-tags')}>자료 태그 트리</a>
-    <a href="https://github.com/song1248/agent-research-atlas#자료-추가">자료 추가 안내</a>
-    <a href={url('archive/sources/')}>자료 변경 기록</a>
-  </p>
   <form class="library-filters" role="search" aria-label="자료 탐색" data-library-form hidden>
     <label class="library-search">
       검색
       <input name="q" type="search" placeholder="제목, 저자, 연구 주제" />
     </label>
+    <label>문헌 정리 상태
+      <select name="literature"><option value="">전체</option><option value="pending">문헌 노트 없음</option><option value="written">문헌 노트 있음</option></select>
+    </label>
+    <details class="filter-options">
+      <summary>상세 필터와 정렬</summary>
+      <div>
     {sourceFacets.map(({ id, label }) => (
       <label>
         {label}
@@ -38,9 +39,6 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
         </select>
       </label>
     ))}
-    <label>문헌 정리 상태
-      <select name="literature"><option value="">전체</option><option value="pending">문헌 노트 없음</option><option value="written">문헌 노트 있음</option></select>
-    </label>
     <label>
       정렬
       <select name="sort">
@@ -48,6 +46,8 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
         <option value="cited">인용수순</option>
       </select>
     </label>
+      </div>
+    </details>
     <button type="reset">초기화</button>
   </form>
   <p class="library-status" role="status" data-library-count>자료 {entries.length}건</p>
@@ -87,6 +87,11 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
       </li>;
     })}
   </ol>
+  <p class="collection-links">
+    <a href={url('tags/#source-tags')}>자료 태그 트리</a>
+    <a href="https://github.com/song1248/agent-research-atlas#자료-추가">자료 추가 안내</a>
+    <a href={url('archive/sources/')}>자료 변경 기록</a>
+  </p>
 </Site>
 
 <script>
@@ -123,6 +128,8 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
       control.value = parameters.get(control.name) ?? '';
       if (control instanceof HTMLSelectElement && control.selectedIndex < 0) control.selectedIndex = 0;
     }
+    form.querySelector<HTMLDetailsElement>('.filter-options')!.open =
+      selectors.some((control) => control.name !== 'literature' && !!control.value);
     applyFilters();
   }
 

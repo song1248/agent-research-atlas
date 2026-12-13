@@ -2,42 +2,26 @@
 import Site from '../../layouts/Site.astro';
 import { getImprovements } from '../../lib/improvements';
 import { url, noteUrl } from '../../lib/paths';
-import { repository } from '../../lib/note-history';
+import { getResearch } from '../../lib/research';
 
 const cases = await getImprovements();
-const groups = [
-  { title: '결정할 안건', items: cases.filter(({ current }) => current.proposal && !current.decision) },
-  { title: '진행 중', items: cases.filter(({ current }) => !(current.proposal && !current.decision) && !current.outcome && current.decision?.action !== 'defer') },
-  { title: '보류·정리된 안건', items: cases.filter(({ current }) => current.outcome || current.decision?.action === 'defer') },
-];
+const { notes } = await getResearch();
+const records = notes.filter(({ data }) => data.kind === 'improvement');
+const open = cases.filter(({ current }) => !current.outcome && current.decision?.action !== 'defer');
+const closed = cases.filter((entry) => !open.includes(entry));
 ---
-<Site title="블로그 개선">
+<Site title="블로그 개선" section="improvement">
   <h1>블로그 개선</h1>
-  <p>독자가 어디에서 막히는지 조사하고, 바꿀 방법을 비교해 운영자의 결정을 받는다.</p>
-  {groups.filter(({ items }) => items.length > 0).map(({ title, items }) => <section>
-    <h2>{title}</h2>
-    <ul class="note-index">{items.map(({ id, title, current }) =>
+  <section><h2>진행 중인 안건</h2>
+    {open.length ? <ul class="note-index">{open.map(({ id, title, current }) =>
       <li><a href={url(`improvements/${id}/`)}>{title}</a>
-        <small class="reading-area">{current.number}회차 · {current.status}</small></li>)}</ul>
-  </section>)}
-  {!cases.length && <p>등록된 개선 안건이 없습니다.</p>}
-  <section>
-    <h2>개선안은 어떤 과정을 거치나?</h2>
-    <ol>
-      <li><strong>조사.</strong> 외부 문헌·지침에서 찾은 내용과 블로그 안에서 확인한 사례를 모은다.</li>
-      <li><strong>연구.</strong> 두 근거로 설명할 수 있는 문제와 더 확인할 질문을 정한다.</li>
-      <li><strong>적용 방안 탐색.</strong> 같은 독자 과업을 해결할 방법과 각각의 비용을 찾는다.</li>
-      <li><strong>비교 제안.</strong> 선택지와 추천 이유를 공개하고 무엇을 측정할지 정한다.</li>
-      <li><strong>사람의 결정.</strong> 운영자가 적용할 안을 고르거나 재조사·결과 정리·보류를 요청한다.</li>
-      <li><strong>결정 후 분석.</strong> 재조사할 때는 이전 결정에서 생긴 질문으로 다음 회차를 연다. 적용하거나 조사를 마치면 확인한 결과를 조사·적용 노트의 해당 문장에 연결한다.</li>
-    </ol>
-    <p class="collection-links"><a href={repository + '/blob/main/templates/improvement-case.yaml'}>새 안건 양식</a>
-      <a href={noteUrl('reader-centered-research-workflow', 'run-comparison')}>독자 과업을 비교하는 방법</a></p>
+        <small class="reading-area">{current.status}</small></li>)}</ul> : <p>진행 중인 안건이 없습니다.</p>}
+    {closed.length > 0 && <details><summary>지난 안건 {closed.length}건</summary><ul>
+      {closed.map(({ id, title, current }) => <li><a href={url(`improvements/${id}/`)}>{title}</a> · {current.status}</li>)}
+    </ul></details>}
   </section>
-  <section>
-    <h2>문헌 노트는 원문을 읽은 뒤 독립적으로 추가한다</h2>
-    <p>자료를 먼저 등록하고, 원문의 질문·주장·근거를 정리해 문헌 노트를 쓴다. 개선 안건에서 같은 자료가 필요해지면 그때 해당 문장을 연결한다.</p>
-    <p class="collection-links"><a href={url('sources/?literature=pending')}>문헌 노트가 없는 자료</a>
-      <a href={url('#literature-notes')}>작성한 문헌 노트</a></p>
+  <section><h2 id="records">개선 기록</h2>
+    <p>블로그를 만들며 참고한 자료, 시도한 방법, 확인한 결과를 모았습니다.</p>
+    <ul class="note-index">{records.map(({id, data}) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
   </section>
 </Site>

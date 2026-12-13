@@ -1,7 +1,7 @@
 ---
 title: "본문을 드래그해 단 중요 표시와 댓글을 다시 열면 선택한 구절을 찾을 수 있다"
 summary: "Hypothesis와 Recogito의 조작 흐름, W3C의 구절 지정 방식을 참고해 개인 주석과 원문 위치를 함께 연결한 기록이다."
-kind: investigation
+kind: improvement
 type: method
 status: reviewed
 created: 2026-12-12

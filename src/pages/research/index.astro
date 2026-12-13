@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import NoteBranch from '../../components/NoteBranch.astro';
+import { getResearch } from '../../lib/research';
+const { notes, parentsById, byId } = await getResearch();
+const entries = notes.filter(({ id, data }) => data.kind === 'research' &&
+  !parentsById.get(id)!.some((parent) => byId.get(parent)?.data.kind === 'research'))
+  .sort((a,b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity));
+---
+<Site title="관점별 연구" section="research">
+  <h1 id="research-notes">관점별 연구</h1>
+  <p>여러 문헌을 연결해 연구 질문에 답하거나 검증할 방법을 제안하는 글입니다.</p>
+  <ul class="note-index">{entries.map(({id}) => <NoteBranch id={id} compact />)}</ul>
+</Site>

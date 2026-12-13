@@ -40,7 +40,7 @@ export const relationLabels = {
   contradicts: { outgoing: '대립', incoming: '대립' },
   compares: { outgoing: '비교', incoming: '비교' },
   tradeoff: { outgoing: '설계상 절충', incoming: '설계상 절충' },
-  expanded_from: { outgoing: '이전 조사·적용 기록', incoming: '문헌 노트로 확장' },
+  expanded_from: { outgoing: '이전 개선 기록', incoming: '문헌 노트로 확장' },
   part_of: { outgoing: '상위 노트', incoming: '세부 노트' },
 } satisfies Record<NoteRelation['relation'], { outgoing: string; incoming: string }>;
 const readingPath = z.array(z.object({
@@ -59,9 +59,8 @@ export const links = linksRaw.split(/\r?\n/).flatMap((line, index) => {
 export type Topic = (typeof topics)[number];
 export const noteKinds = {
   literature: '문헌 노트',
-  research: '관점별 연구 노트',
-  improvement: '운영 개선 노트',
-  investigation: '조사·적용 노트',
+  research: '관점별 연구',
+  improvement: '개선 기록',
 } satisfies Record<CollectionEntry<'notes'>['data']['kind'], string>;
 export const topicFacets = [
   { id: 'concept', title: '연구 주제' },
@@ -196,8 +195,8 @@ const noteData = getCollection('notes').then((entries) => {
       }
     }
     if (relation === 'expanded_from' &&
-        (byId.get(source.post)?.data.kind !== 'literature' || byId.get(target.post)?.data.kind !== 'investigation')) {
-      throw new Error('문헌 노트 확장 연결은 문헌 노트에서 조사·적용 노트로 지정하세요.');
+        (byId.get(source.post)?.data.kind !== 'literature' || byId.get(target.post)?.data.kind !== 'improvement')) {
+      throw new Error('문헌 노트 확장 연결은 문헌 노트에서 개선 기록으로 지정하세요.');
     }
     const from = `${source.post}#${source.anchor}`;
     const to = `${target.post}#${target.anchor}`;

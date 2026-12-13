@@ -1,27 +1,26 @@
 ---
 import Site from '../layouts/Site.astro';
-import { url } from '../lib/paths';
 import NoteBranch from '../components/NoteBranch.astro';
-import { getResearch, noteKinds } from '../lib/research';
-
-const { notes, orderedReadings, parentsById } = await getResearch();
-const readingRank = new Map([...orderedReadings.keys()].map((id, rank) => [id, rank]));
-const roots = notes.filter(({ id }) => !parentsById.get(id)!.length);
-roots.sort((a, b) =>
-  (readingRank.get(a.id) ?? notes.length) - (readingRank.get(b.id) ?? notes.length) ||
-  (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER),
-);
+import { getResearch } from '../lib/research';
+import { url } from '../lib/paths';
+const { notes, orderedReadings, parentsById, byId } = await getResearch();
+const rank = new Map([...orderedReadings.keys()].map((id, index) => [id, index]));
+const entries = notes.filter(({ id, data }) => data.kind === 'literature' &&
+  !parentsById.get(id)!.some((parent) => byId.get(parent)?.data.kind === 'literature'));
+entries.sort((a, b) => (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity) ||
+  (a.data.order ?? Infinity) - (b.data.order ?? Infinity));
 ---
-<Site title="연구 노트">
-  <h1>연구 노트</h1>
-  {Object.entries(noteKinds).map(([kind, label]) => {
-    const entries = roots.filter(({ data }) => data.kind === kind);
-    return entries.length > 0 && <section aria-labelledby={`${kind}-notes`}>
-      <h2 id={`${kind}-notes`}>{label}</h2>
-      {kind === 'literature' && <p class="collection-links"><a href={url('sources/?literature=pending')}>문헌 노트가 없는 자료 보기</a></p>}
-      <ol class="note-index">
-        {entries.map(({ id }) => <NoteBranch id={id} showSummary={kind !== 'literature'} />)}
-      </ol>
-    </section>;
-  })}
+<Site title="문헌 노트" section="literature">
+  <h1 id="literature-notes">문헌 노트</h1>
+  <p>원문을 읽고 저자의 주장과 근거를 정리한 글입니다. <a href={url('sources/')}>자료 찾기</a></p>
+  <ol class="note-index">{entries.map(({ id }) => <NoteBranch id={id} compact />)}</ol>
 </Site>
+<script>
+  // Bookmarks from the former single-page index.
+  function followOldSection() {
+    const link = document.getElementById(location.hash.slice(1))?.closest('a[data-moved]');
+    if (link instanceof HTMLAnchorElement) location.replace(link.href + (location.hash === '#research-notes' ? '' : '#records'));
+  }
+  followOldSection();
+  window.addEventListener('hashchange', followOldSection);
+</script>

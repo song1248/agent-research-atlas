@@ -4,13 +4,13 @@ import { getResearch } from '../lib/research';
 import { citationById } from '../lib/source-library';
 import { noteUrl } from '../lib/paths';
 
-interface Props { id: string; parent?: string; showSummary?: boolean; }
-const { id, parent, showSummary = false } = Astro.props;
+interface Props { id: string; parent?: string; showSummary?: boolean; compact?: boolean; }
+const { id, parent, showSummary = false, compact = false } = Astro.props;
 const { byId, childrenById, orderedReadings, familyAnchors } = await getResearch();
 const { data } = byId.get(id)!;
 const area = orderedReadings.get(id);
 const source = area ? citationById.get(data.sources[0].id) : undefined;
-const children = childrenById.get(id)!;
+const children = childrenById.get(id)!.filter((child) => !compact || byId.get(child)?.data.kind === data.kind);
 const anchor = parent && showSummary ? familyAnchors.get(`${id}:${parent}`)?.child : undefined;
 ---
 <li>
@@ -19,7 +19,11 @@ const anchor = parent && showSummary ? familyAnchors.get(`${id}:${parent}`)?.chi
     : area && <small class="reading-area">
       {area}{source && <> · <span lang="en">{source.title}{source.year && ` (${source.year})`}</span></>}
     </small>}
-  {children.length > 0 && <ul>
+  {children.length > 0 && compact && <details class="index-children">
+    <summary>세부 노트 {children.length}편</summary>
+    <ul>{children.map((child) => <NoteBranch id={child} parent={id} compact />)}</ul>
+  </details>}
+  {children.length > 0 && !compact && <ul>
     {children.map((child) => <NoteBranch id={child} parent={id} showSummary={showSummary} />)}
   </ul>}
 </li>

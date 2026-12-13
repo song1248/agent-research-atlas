@@ -1,7 +1,7 @@
 ---
 title: "목차에서 결과를 찾을 수 있도록 Xerox 사례의 소제목에 비교 대상과 수치를 넣었다"
 summary: "제목 검색 실험과 웹 접근성 지침을 참고하고, ‘더 많은 속성’이라는 제목이 실제로 무엇을 비교했는지 드러내도록 고친 사례다."
-kind: investigation
+kind: improvement
 type: method
 status: reviewed
 created: 2026-12-12

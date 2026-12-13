@@ -35,12 +35,9 @@ const related = links.filter(({ source, target, relation }) =>
   const outgoing = source.post === id;
   const local = outgoing ? source : target;
   const other = outgoing ? target : source;
-  const { kind, title } = byId.get(other.post)!.data;
-  return { kind, title, relation, outgoing, local, other, reason };
+  const { title } = byId.get(other.post)!.data;
+  return { title, relation, outgoing, local, other, reason };
 });
-const hasExpansion = related.some(({ relation }) => relation === 'expanded_from');
-const sameKind = related.filter(({ kind }) => kind === data.kind);
-const crossKind = related.filter(({ kind }) => kind !== data.kind);
 
 const citationLinks = data.sources.map(({ id, locations }) => {
   const source = citationById.get(id)!;
@@ -59,15 +56,17 @@ const citationLinks = data.sources.map(({ id, locations }) => {
 });
 const evidence = citationLinks.flatMap(({ locations }) => locations);
 ---
-<Site title={data.title} description={data.summary} noIndex={!!mergedInto}>
-  <button slot="navigation" type="button" data-reader-open aria-controls="reader-panel" aria-expanded="false" hidden>읽기 도구</button>
+<Site title={data.title} description={data.summary} noIndex={!!mergedInto} section={data.kind}>
   <div class="note-workspace">
     <article class="note">
       <header class="note-header">
-        <p class="note-kind">{mergedInto ? '통합 전 노트' : noteKinds[data.kind]} <a class="note-history-link" href={url(`archive/notes/${id}/`)}>변경 기록</a></p>
+        <p class="note-kind">{mergedInto ? '통합 전 노트' : noteKinds[data.kind]}</p>
         <h1>{data.title}</h1>
         {mergedInto && <p><a href={noteUrl(mergedInto.note, mergedInto.anchor)}>통합된 노트에서 이어서 읽기</a></p>}
-        <dl class="note-tags" aria-label="노트 태그">
+        <div class="note-tools">
+          <button type="button" data-reader-open aria-controls="reader-panel" aria-expanded="false" hidden>읽기 도구</button>
+          <details><summary>노트 정보</summary>
+          <dl class="note-tags" aria-label="노트 태그">
           {topicFacets.map(({ id: facet, title }) => <>
             <dt>{title}</dt>
             <dd class="tag-trails">
@@ -85,7 +84,10 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
               ))}
             </dd>
           </>}
-        </dl>
+          </dl>
+          <a href={url(`archive/notes/${id}/`)}>이 글의 변경 기록</a>
+          </details>
+        </div>
       </header>
       <p class="public-reader-status" data-public-status role="status" hidden></p>
       <div data-reading-content>
@@ -105,20 +107,13 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
           {children.map((child) => <NoteBranch id={child} parent={id} showSummary />)}
         </ol>
       </section>}
-      {sameKind.length > 0 && <section class="note-links" aria-labelledby="related-notes">
-        <h2 id="related-notes">연결 노트</h2>
-        <NoteConnections entries={sameKind} />
-      </section>}
-      {crossKind.length > 0 && <section class="note-links" aria-labelledby="research-connections">
-        <h2 id="research-connections">다른 유형의 노트와 연결</h2>
-        <NoteConnections entries={crossKind} />
+      {related.length > 0 && <section class="note-links" aria-labelledby="related-notes">
+        <h2 id="related-notes"><span id="research-connections">연결된 글</span></h2>
+        <NoteConnections entries={related} />
       </section>}
       {caseLinks.length > 0 && <section class="note-links"><h2>이 노트와 연결된 블로그 개선 안건</h2>
         <ul>{caseLinks.map((entry) => <li>{entry.label} · <a href={url(`improvements/${entry.id}/#round-${entry.number}`)}>{entry.title} ({entry.number}회차)</a></li>)}</ul>
       </section>}
-      {data.kind === 'investigation' && !hasExpansion && !mergedInto && <p class="note-links literature-expansion">
-        <a href="https://github.com/song1248/agent-research-atlas#조사적용-노트를-문헌-노트로-확장하기">문헌 노트로 확장하는 방법</a>
-      </p>}
       <section class="note-source" aria-labelledby="references">
         <h2 id="references">참고한 문서와 위치</h2>
         <ul class="citation-documents">

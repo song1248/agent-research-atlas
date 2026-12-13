@@ -15,7 +15,7 @@ rounds:
     # outcome:
     #   date: 'YYYY-MM-DD'
     #   analysis: 승인 범위, 실제 확인한 결과와 한계
-    #   note: 조사-적용-노트-id
+    #   note: 개선-기록-id
     #   anchor: claim-결과-문장-id
     #   changedScreen: true
     #   comparison: 이-노트의-전후-화면-id

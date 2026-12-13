@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { url } from '../lib/paths';
 
-interface Props { title?: string; description?: string; noIndex?: boolean; }
-const { title, description, noIndex = false } = Astro.props;
+interface Props { title?: string; description?: string; noIndex?: boolean; section?: 'literature' | 'research' | 'improvement'; }
+const { title, description, noIndex = false, section } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -19,8 +19,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header">
       <a href={url()}>Agent Research Atlas</a>
-      <nav aria-label="탐색"><slot name="navigation" /><a href={url('tags/')}>태그 트리</a><a href={url('sources/')}>자료</a><a href={url('improvements/')}>블로그 개선</a><a href={url('archive/')}>기록</a></nav>
+      <nav aria-label="주 메뉴">
+        <a href={url()} aria-current={section === 'literature' ? 'true' : undefined}>문헌 노트</a>
+        <a id={Astro.url.pathname === url() ? 'research-notes' : undefined} data-moved href={url('research/')} aria-current={section === 'research' ? 'true' : undefined}>관점별 연구</a>
+        <a id={Astro.url.pathname === url() ? 'improvement-notes' : undefined} data-moved href={url('improvements/')} aria-current={section === 'improvement' ? 'true' : undefined}><span id={Astro.url.pathname === url() ? 'investigation-notes' : undefined}>블로그 개선</span></a>
+      </nav>
     </header>
     <main><slot /></main>
+    <footer class="site-footer"><nav aria-label="찾아보기">
+      <a href={url('sources/')}>자료 목록</a><a href={url('tags/')}>태그 트리</a><a href={url('archive/')}>변경 기록</a>
+    </nav></footer>
   </body>
 </html>

@@ -1,7 +1,7 @@
 ---
 title: "자료 목록에 Crossref 인용수를 넣을 때는 집계처와 조회일을 함께 기록한다"
 summary: "Crossref 공식 문서에서 찾은 DOI 조회 방법과 사이트에 적용해 확인한 결과 및 집계 범위를 짧게 기록한다."
-kind: investigation
+kind: improvement
 type: method
 status: reviewed
 created: 2026-12-12

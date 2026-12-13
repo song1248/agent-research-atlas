@@ -1,7 +1,7 @@
 ---
 title: "본문에서 ‘그림 5’를 누르면 원문 272쪽을 오른쪽에서 바로 열도록 바꿨다"
 summary: "참고 위치 목록에서 논문을 다시 찾던 흐름을 본문 링크와 원문 패널로 연결하고, 그림과 구절을 원하는 위치에서 여는지 확인한 기록이다."
-kind: investigation
+kind: improvement
 type: method
 status: reviewed
 created: 2026-12-12

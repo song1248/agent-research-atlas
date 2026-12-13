@@ -33,9 +33,9 @@ async function validatedCases() {
     for (const { outcome } of rounds) {
       if (!outcome) continue;
       const note = byId.get(outcome.note);
-      if (note?.data.kind !== 'investigation' ||
+      if (note?.data.kind !== 'improvement' ||
           (outcome.comparison && !note.data.comparisons.some(({ id }) => id === outcome.comparison))) {
-        throw new Error(`조사·적용 노트와 전후 화면 확인: ${outcome.note}`);
+        throw new Error(`개선 기록과 전후 화면 확인: ${outcome.note}`);
       }
     }
   }

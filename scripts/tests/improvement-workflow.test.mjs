@@ -45,7 +45,7 @@ test('재조사와 보류는 이전 기록을 유지하고 조사 결과만 정�
     assert.equal(run(action, {}, undefined, true).rounds[0].decision.action, action);
     assert.throws(() => run(action, {}, outcome));
   }
-  assert.equal(run('record', {}, outcome).current.status, '조사·적용 노트 정리 완료');
+  assert.equal(run('record', {}, outcome).current.status, '결과 기록 완료');
   assert.throws(() => run('record', {}, { ...outcome, changedScreen: true, comparison: 'change' }));
 });
 

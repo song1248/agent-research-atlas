@@ -76,7 +76,7 @@ export function reviewCase(id: string, input: unknown, decisions: Map<number, De
         fail('화면을 바꿨다면 승인 결정과 전후 화면을 함께 기록하세요.');
       }
     }
-    const status = outcome ? '조사·적용 노트 정리 완료' :
+    const status = outcome ? '결과 기록 완료' :
       decision ? { apply: '승인됨 · 적용과 검증', revisit: '재조사 결정', record: '조사 결과 정리 중', defer: '보류' }[decision.action] :
       proposal ? '사람의 결정 대기' : options ? '비교 제안 작성 중' : analysis ? '적용 방안 탐색 중' : '조사·연구 중';
     return { ...round, number, key, decision, status };
