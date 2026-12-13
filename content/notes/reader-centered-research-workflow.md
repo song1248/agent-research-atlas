@@ -145,6 +145,28 @@ comparisons:
           box: [3.4, 21.1, 93.3, 35]
         - label: 관찰과 버전 관리의 원문 위치
           box: [3.4, 56.3, 93.3, 6.9]
+  - id: case-panels
+    title: 같은 프린터 노트에서 기록 틀과 실제 기록을 비교하는 두 화면
+    width: 1424
+    height: 944
+    before:
+      image: comparisons/case-panels-before.png
+      revision: 14f757828a2084382edbb72857cdfba33a75dd0d
+      alt: 두 행에서 스키마와 엔코돈의 뜻을 문장으로 설명한다.
+      marks:
+        - label: 기록 틀의 정의
+          box: [1.4, 24.6, 97.2, 8.5]
+        - label: 개별 기록의 정의
+          box: [1.4, 32.2, 97.2, 8.6]
+    after:
+      image: comparisons/case-panels-after.png
+      revision: 6a1e8295de03f511b844eebea7e47f275b0cee40
+      alt: 빈 양식 오른쪽에서 현상기 하우징의 이름, 부품 번호, 고장 유형을 같은 높이에서 읽을 수 있다.
+      marks:
+        - label: 값을 쓰기 전의 공통 항목
+          box: [1.4, 37.4, 48.1, 47.7]
+        - label: 그림 1의 값이 들어간 부품 기록
+          box: [50.4, 37.4, 48.1, 47.7]
 examples:
   claim-reader-action:
     kind: "설계 예시"
@@ -181,9 +203,17 @@ examples:
   claim-comparison-evidence:
     comparison: claim-example
     refs: [decision-reading-version]
+  claim-case-panels:
+    comparison: case-panels
+    refs: [case-panel-version]
 sources:
   - id: research-atlas-repository
     locations:
+      - label: 주장 바로 아래 두 조건의 기록을 함께 보여 준 버전
+        anchor: case-panel-version
+        claims: [claim-case-panels]
+        usedFor: 두 사례의 항목과 원문 위치를 같은 자리에서 비교하는 화면 확인
+        url: https://github.com/song1248/agent-research-atlas/commit/6a1e8295de03f511b844eebea7e47f275b0cee40
       - label: 결정 양식, 노트 날짜, 주장별 근거 예시를 적용한 버전
         anchor: decision-reading-version
         claims: [claim-optional-decision, claim-note-dates, claim-comparison-evidence]
@@ -314,3 +344,11 @@ sources:
 [분석 재생성 노트의 핵심 주장](../data-analysis-edit-regeneration-2024/#claim-regeneration)은 앞 단계를 다시 실행했을 때 뒤에서 직접 고친 코드가 덮일 수 있다는 것이다. 이제 바로 아래에 참가자 P8이 뒤쪽 단계를 고쳐 둔 상태와 재생성 뒤 그 수정이 사라진 상태를 나란한 두 항목으로 적고, 관찰이 실린 원문 §6.2.5를 연결했다. 이런 관찰에는 ‘원문 사례’, 개념을 풀어 쓴 비교에는 ‘설명용 예시’처럼 성격을 밝혀 독자가 어느 부분까지 연구에서 확인했는지 알 수 있게 한다. [¶](#claim-comparison-evidence)
 
 [전후 화면](#comparison-claim-example)
+
+## 기록 틀과 실제 기록의 차이는 같은 항목에 무엇이 채워지는지 보면 알 수 있다 {#compare-case-records}
+
+이전 예시는 ‘스키마는 틀이고 엔코돈은 그 틀을 채운 기록’이라고 두 줄로 설명했다. [Xerox 논문의 그림 1](../sensemaking-representation/#cite-1-figure-1)에는 비교에 쓸 실물이 있었다. 현상기 하우징의 부품 번호는 G6531-X3이고 고장 유형에는 누출이 적혀 있다.
+
+프린터 노트에서는 빈 양식과 현상기 하우징의 실제 기록을 나란히 놓아, 독자가 ‘부품 번호’ 칸에 어떤 값이 들어가는지 바로 대조할 수 있게 했다. [¶](#claim-case-panels)
+
+[전후 화면](#comparison-case-panels)
