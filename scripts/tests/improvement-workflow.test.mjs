@@ -11,6 +11,11 @@ const first = {
   analysis: '두 근거의 적용 범위', options: ['current', 'candidate'].map((id) => ({
     id, name: id, benefit: '읽기 편함', cost: '확인할 조건',
   })),
+  example: {
+    title: '문단 비교', revision: 'a'.repeat(40), width: 1320, height: 332,
+    before: { option: 'current', image: 'proposals/figure-label-current.png', alt: '현재', marks: [{ label: '그림', box: [5, 5, 20, 10] }] },
+    after: [{ option: 'candidate', image: 'proposals/figure-label-printed-page.png', alt: '시안', marks: [{ label: '쪽수', box: [5, 5, 20, 10] }] }],
+  },
   proposal: { prefer: 'candidate', reason: '비교 가능한 한 가지 변경', test: '과업 성공 확인' },
 };
 const input = { title: '테스트 안건', rounds: [first] };
@@ -56,4 +61,29 @@ test('초기 조사 단독 등록, 조사 근거, 비교 후보 수와 회차 �
   assert.throws(() => review({ ...start, analysis: '미완성' }));
   assert.throws(() => review({ ...first, options: [first.options[0]] }));
   assert.throws(() => review(first, new Map([[2, decision]])));
+});
+
+test('조사 단계에서 예시를 준비하고 결정 요청 때 모든 선택지를 확인한다', () => {
+  const review = (round) => reviewCase(id, { ...input, rounds: [round] }, new Map());
+  assert.doesNotThrow(() => review({ ...first, proposal: undefined, example: undefined }));
+  assert.throws(() => review({ ...first, example: undefined }), /변경 전/);
+  const example = structuredClone(first.example);
+  example.after[0].option = 'current';
+  assert.throws(() => review({ ...first, example }), /선택지/);
+  assert.throws(() => review({ ...first, example: { ...first.example, width: 1 } }), /크기/);
+  const duplicate = structuredClone(first.example);
+  duplicate.after[0].image = duplicate.before.image;
+  assert.throws(() => review({ ...first, example: duplicate }), /차이/);
+  const edited = structuredClone(first);
+  edited.example.after[0].marks[0].label = '새 설명';
+  assert.notEqual(review(edited).current.key, pending.key);
+});
+
+test('예시 기능 도입 전에 결정된 회차는 원래 결정과 내용을 보존한다', () => {
+  const round = { ...first };
+  delete round.example;
+  // The previous reviewCase implementation signed this normalized fixture.
+  const signature = 'e9f846b2921d21cd0d4446ae115cf8e8b248cacf6d5c87f3a39c58c761f770a9';
+  const records = new Map([[1, { ...decision, action: 'revisit', proposal: signature }]]);
+  assert.equal(reviewCase(id, { ...input, rounds: [round] }, records).current.status, '재조사 결정');
 });

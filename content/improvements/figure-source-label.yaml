@@ -26,6 +26,26 @@ rounds:
         name: 비교용 화면에서 링크를 ‘그림 5 · 인쇄본 272쪽’으로 표시한다
         benefit: 원문을 열기 전에도 어느 쪽을 볼지 알 수 있다.
         cost: 링크가 길어진다. 모바일 줄바꿈과 인쇄본·PDF 쪽수 혼동을 살펴야 한다.
+    example:
+      title: 그림 5 링크에 인쇄본 쪽수를 덧붙인 모습
+      source: /notes/sensemaking-cost-1993/#cite-1-figure-5
+      revision: 11d82b3645fb2ea07eb9c40cc0e453e5db990f7b
+      width: 1320
+      height: 332
+      before:
+        option: current
+        image: proposals/figure-label-current.png
+        alt: 현재 문단에서는 그림 번호만 링크로 보인다.
+        marks:
+          - label: 그림 5
+            box: [12.33, 60.43, 6.58, 12.05]
+      after:
+        - option: printed-page
+          image: proposals/figure-label-printed-page.png
+          alt: 같은 문단의 시안에서는 그림 번호 옆에 인쇄본 쪽수가 함께 보인다.
+          marks:
+            - label: 그림 5 · 인쇄본 272쪽
+              box: [12.33, 60.43, 21.71, 12.05]
     proposal:
       prefer: printed-page
       reason: 두 번째 안을 비교용 화면 한 곳에만 적용하면 원문과 패널은 그대로 두고 링크 문구의 영향만 살필 수 있다. 전체 노트의 일괄 변경은 별도 판단으로 남긴다.

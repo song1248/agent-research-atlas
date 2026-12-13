@@ -1,18 +1,11 @@
 import { defineCollection } from 'astro:content';
+import { comparisonMark } from './lib/comparison-mark';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const text = z.string().trim().min(1);
 const pair = z.tuple([text, text]);
 const httpsUrl = z.url().refine((value) => value.startsWith('https://'));
-const percentage = z.number().min(0).max(100);
-const comparisonMark = z.object({
-  label: text,
-  box: z.tuple([percentage, percentage, percentage.gt(0), percentage.gt(0)]),
-}).refine(({ box: [left, top, width, height] }) => left + width <= 100 && top + height <= 100, {
-  path: ['box'],
-  message: '표시는 사진의 범위 안에 있어야 합니다.',
-});
 const comparisonFrame = z.object({
   image: text.regex(/^comparisons\/[a-z0-9-]+\.png$/),
   alt: text,

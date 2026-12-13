@@ -91,7 +91,7 @@ a.comparison-image { cursor: zoom-in; }
 .comparison-notes { margin: 0.38rem 0 0; font-size: 0.83rem; }
 .comparison-notes li::marker { color: #174d85; font-weight: 700; }
 @media screen and (min-width: 60rem) {
-  .note-workspace:not(:has(.reader-panel:not([hidden]))) .note-comparison {
+  .note-workspace:not(:has(.reader-panel:not([hidden]))) .note-comparison, .proposal-example {
     position: relative;
     inset-inline-start: 50%;
     width: min(74rem, 100vw - 3rem);

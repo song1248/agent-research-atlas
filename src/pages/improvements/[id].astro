@@ -1,4 +1,6 @@
 ---
+import ProposalExample from '../../components/ProposalExample.astro';
+import ComparisonPreview from '../../components/ComparisonPreview.astro';
 import Site from '../../layouts/Site.astro';
 import DecisionForm from '../../components/DecisionForm.astro';
 import { getImprovements } from '../../lib/improvements';
@@ -20,6 +22,7 @@ const { entry } = Astro.props;
     {round.response && <p><strong>이전 결정을 검토한 결과.</strong> {round.response}</p>}
     <p>{round.question}</p>
     {round.options && <section id={`proposal-${round.number}`}>
+      {round.example && <ProposalExample example={round.example} options={round.options} number={round.number} version={round.key} />}
       <h3>{round.proposal ? '적용 방안 비교와 제안' : '검토 중인 적용 방안'}</h3>
       <table class="note-brief case-options">
         <thead><tr><th scope="col">선택지</th><th scope="col">기대하는 이점</th><th scope="col">비용과 한계</th></tr></thead>
@@ -53,5 +56,6 @@ const { entry } = Astro.props;
     {round.analysis && <section><h3>조사로 확인한 점과 남은 질문</h3><p>{round.analysis}</p></section>}
     </details>}
   </article>)}</div>
+  {entry.rounds.some(({ example }) => example) && <ComparisonPreview />}
   <p class="history-meta"><a href={repository + '/commits/main/content/improvements/' + entry.id + '.yaml'}>안건 수정 이력</a></p>
 </Site>

@@ -9,7 +9,26 @@ rounds:
     # external의 href는 HTTPS 원문 주소, internal은 /notes/노트-id/#문장-또는-참고위치다.
     # 양쪽을 검토하면 analysis에 근거로 확인한 점과 아직 모르는 점을 적는다.
     # options에는 { id, name, benefit, cost }를 하나씩 추가한다.
-    # 둘 이상을 비교할 수 있으면 proposal: { prefer, reason, test }를 작성한다.
+    # 결정 요청 전 example에 같은 과업의 현재 화면과 변경 후 시안을 담는다.
+    # 실제 파일 예시는 content/improvements/figure-source-label.yaml을 참고한다.
+    # example:
+    #   title: 어느 문단·과업에서 무엇을 비교하는지
+    #   source: /notes/노트-id/#문장-앵커  # 현재 글의 위치가 있으면 지정한다.
+    #   revision: 현재 화면을 촬영한 커밋의 전체 SHA
+    #   width: 1200
+    #   height: 400
+    #   before:
+    #     option: current  # 현상 유지가 선택지일 때만 지정한다.
+    #     image: proposals/example-before.png
+    #     alt: 현재 화면의 설명
+    #     marks: [{ label: 기존 표시, box: [10, 20, 30, 15] }]
+    #   after:
+    #     - option: candidate
+    #       image: proposals/example-after.png
+    #       alt: 제안 화면의 설명
+    #       marks: [{ label: 달라지는 표시, box: [10, 20, 35, 15] }]
+    # 다른 변경안이 있으면 after에 하나씩 추가한다.
+    # 예시와 선택지가 갖춰지면 proposal: { prefer, reason, test }를 작성한다.
     # 운영자는 제안 화면에서 회차별 결정 파일을 만든다.
     # 결정 뒤 결과를 정리할 때의 예:
     # outcome:

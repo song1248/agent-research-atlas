@@ -1,18 +1,30 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { comparisonMark } from './comparison-mark.ts';
 import { z } from 'astro/zod';
 
 const text = z.string().trim().min(1);
 const slug = text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const internalLocation = text.regex(/^\/(?!\/)[^?#\s]+\/#[^\s]+$/);
 const finding = z.strictObject({ label: text, href: text, finding: text });
 const option = z.strictObject({ id: slug, name: text, benefit: text, cost: text });
+const frame = z.strictObject({
+  image: text.regex(/^proposals\/[a-z0-9-]+\.png$/), alt: text, marks: z.array(comparisonMark).min(1),
+});
+const example = z.strictObject({
+  title: text, source: internalLocation.optional(), revision: text.regex(/^[a-f0-9]{40}$/),
+  width: z.number().int().positive(), height: z.number().int().positive(),
+  before: frame.extend({ option: slug.optional() }), after: z.array(frame.extend({ option: slug })).min(1),
+});
 const roundSchema = z.strictObject({
   date: z.iso.date(),
   question: text,
   response: text.optional(),
   external: z.array(finding.extend({ href: z.url({ protocol: /^https$/ }) })).default([]),
-  internal: z.array(finding.extend({ href: text.regex(/^\/(?!\/)[^?#\s]+\/#[^\s]+$/) })).default([]),
+  internal: z.array(finding.extend({ href: internalLocation })).default([]),
   analysis: text.optional(),
   options: z.array(option).min(1).optional(),
+  example: example.optional(),
   proposal: z.strictObject({ prefer: slug, reason: text, test: text }).optional(),
   outcome: z.strictObject({
     date: z.iso.date(), analysis: text, note: slug,
@@ -34,7 +46,23 @@ export const actionLabels = {
 
 export function proposalKey(id: string, number: number, round: ReviewRound) {
   const { outcome: _outcome, ...reviewed } = round;
-  return createHash('sha256').update(JSON.stringify([id, number, reviewed])).digest('hex');
+  const hash = createHash('sha256').update(JSON.stringify([id, number, reviewed]));
+  if (round.example) {
+    const { before, after, width, height } = round.example;
+    const seen = new Set<string>();
+    for (const { image } of [before, ...after]) {
+      const bytes = readFileSync(`public/${image}`);
+      if (bytes.length < 24 || bytes.toString('hex', 0, 8) !== '89504e470d0a1a0a' ||
+          bytes.readUInt32BE(16) !== width || bytes.readUInt32BE(20) !== height) {
+        throw new Error(`${image}: 같은 크기의 PNG 두 화면을 준비하세요.`);
+      }
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      if (seen.has(digest)) throw new Error(`${image}: 선택지마다 차이가 보이는 예시가 필요합니다.`);
+      seen.add(digest);
+      hash.update(digest);
+    }
+  }
+  return hash.digest('hex');
 }
 
 export function reviewCase(id: string, input: unknown, decisions: Map<number, Decision>) {
@@ -60,6 +88,15 @@ export function reviewCase(id: string, input: unknown, decisions: Map<number, De
     if (optionIds.size !== (options?.length ?? 0)) fail('적용안 ID가 중복됩니다.');
     if (proposal && (optionIds.size < 2 || !optionIds.has(proposal.prefer))) {
       fail('비교할 두 가지 이상의 안과 그중 추천하는 안을 지정하세요.');
+    }
+    // Decisions recorded before proposal examples retain their original signed snapshot.
+    if (proposal && !round.example && !decision) fail('제안을 공개하기 전에 변경 전과 변경 후 시안 예시를 추가하세요.');
+    if (round.example) {
+      const { before, after } = round.example;
+      const shown = after.map(({ option }) => option);
+      if (before.option) shown.push(before.option);
+      if (shown.length !== optionIds.size || new Set(shown).size !== shown.length ||
+          shown.some((id) => !optionIds.has(id))) fail('각 선택지에 대응하는 예시를 한 번씩 지정하세요.');
     }
     const key = proposalKey(id, number, round);
     if (decision) {
