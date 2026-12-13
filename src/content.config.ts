@@ -71,7 +71,7 @@ const notes = defineCollection({
     }),
     brief: z.object({ columns: pair, rows: z.array(pair).min(2).max(4) }),
     comparisons: z.array(comparison).default([]),
-    sources: z.array(z.object({ id: text, locations: z.array(sourceLocation).min(1) })).min(1),
+    sources: z.array(z.object({ id: text, primary: z.boolean().optional(), locations: z.array(sourceLocation).min(1) })).min(1),
   }).refine(({ created, updated }) => updated >= created, {
     message: '수정일은 작성일 이후여야 합니다.',
     path: ['updated'],

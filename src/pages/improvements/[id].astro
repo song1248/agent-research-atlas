@@ -1,0 +1,58 @@
+---
+import Site from '../../layouts/Site.astro';
+import DecisionForm from '../../components/DecisionForm.astro';
+import { getImprovements } from '../../lib/improvements';
+import { actionLabels } from '../../lib/improvement-workflow';
+import { repository } from '../../lib/note-history';
+import { url, noteUrl } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  return (await getImprovements()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Site title={entry.title}>
+  <p class="note-kind"><a href={url('improvements/')}>블로그 개선</a> · {entry.current.status}</p>
+  <h1>{entry.title}</h1>
+  <p class="collection-links">
+    {entry.current.proposal && !entry.current.decision && <a href={`#proposal-${entry.current.number}`}>비교 제안 보기</a>}
+    <a href="#rounds">회차 기록</a>
+    <a href={repository + '/commits/main/content/improvements/' + entry.id + '.yaml'}>안건 수정 이력</a>
+  </p>
+  <div id="rounds">{entry.rounds.toReversed().map((round) => <article id={`round-${round.number}`}>
+    <h2>{round.number}회차 · {round.status}</h2>
+    <p class="history-meta"><time>{round.date}</time> 조사 시작</p>
+    {round.response && <p><strong>이전 결정을 검토한 결과.</strong> {round.response}</p>}
+    <p>{round.question}</p>
+    {[{ label: '외부 조사', findings: round.external }, { label: '내부 조사', findings: round.internal }].map(({ label, findings }) =>
+      findings.length > 0 && <section>
+        <h3>{label}</h3>
+        <ul>{findings.map((item) => <li>{item.finding} <a href={item.href.startsWith('/') ? url(item.href) : item.href}>{item.label}</a></li>)}</ul>
+      </section>)}
+    {round.analysis && <section><h3>조사로 확인한 점과 남은 질문</h3><p>{round.analysis}</p></section>}
+    {round.options && <section id={`proposal-${round.number}`}>
+      <h3>{round.proposal ? '적용 방안 비교와 제안' : '검토 중인 적용 방안'}</h3>
+      <table class="note-brief case-options">
+        <thead><tr><th scope="col">선택지</th><th scope="col">기대하는 이점</th><th scope="col">비용과 한계</th></tr></thead>
+        <tbody>{round.options.map((option) => <tr><th scope="row">{option.name}</th><td>{option.benefit}</td><td>{option.cost}</td></tr>)}</tbody>
+      </table>
+      {round.proposal && <>
+        <p><strong>추천안.</strong> {round.options.find(({ id }) => id === round.proposal?.prefer)?.name}</p>
+        <p>{round.proposal.reason}</p><p><strong>확인 방법.</strong> {round.proposal.test}</p>
+      </>}
+    </section>}
+    {round.decision ? <section><h3>운영자의 결정</h3>
+      <p><strong>{actionLabels[round.decision.action]}</strong>
+        {round.decision.option && <> · {round.options?.find(({ id }) => id === round.decision?.option)?.name}</>}
+      </p>
+      <p>{round.decision.reason}</p>
+      <p class="history-meta">{round.decision.by} · {round.decision.date} · {round.decision.via === 'conversation' ? '대화에서 전달' : '저장소에서 입력'} · <a href={repository + `/commits/main/content/improvement-decisions/${entry.id}-r${round.number}.json`}>결정 이력</a></p>
+    </section> : round.proposal && <DecisionForm id={entry.id} round={round.number} proposal={round.key} options={round.options!} />}
+    {round.outcome && <section><h3>결정 후 확인한 결과</h3>
+      <p>{round.outcome.analysis}</p>
+      <p class="collection-links"><a href={noteUrl(round.outcome.note, round.outcome.anchor)}>조사·적용 노트의 결과 문장</a>
+        {round.outcome.comparison && <a href={noteUrl(round.outcome.note, 'comparison-' + round.outcome.comparison)}>변경 전후 화면</a>}</p>
+      <p><strong>다음 질문.</strong> {round.outcome.next}</p><p class="history-meta">{round.outcome.date} 기록</p>
+    </section>}
+  </article>)}</div>
+</Site>

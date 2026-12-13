@@ -1,0 +1,23 @@
+# 새 파일 content/improvements/<안건-id>.yaml에 복사한다.
+title: 어떤 독자가 어떤 과업에서 막히며 무엇을 바꾸면 나아질까?
+rounds:
+  - date: 'YYYY-MM-DD'
+    question: 독자가 할 일과 확인할 질문을 한 문장으로 적는다.
+    external: []
+    internal: []
+    # 자료를 찾을 때마다 해당 목록에 { label, href, finding }을 추가한다.
+    # external의 href는 HTTPS 원문 주소, internal은 /notes/노트-id/#문장-또는-참고위치다.
+    # 양쪽을 검토하면 analysis에 근거로 확인한 점과 아직 모르는 점을 적는다.
+    # options에는 { id, name, benefit, cost }를 하나씩 추가한다.
+    # 둘 이상을 비교할 수 있으면 proposal: { prefer, reason, test }를 작성한다.
+    # 운영자는 제안 화면에서 회차별 결정 파일을 만든다.
+    # 결정 뒤 결과를 정리할 때의 예:
+    # outcome:
+    #   date: 'YYYY-MM-DD'
+    #   analysis: 승인 범위, 실제 확인한 결과와 한계
+    #   note: 조사-적용-노트-id
+    #   anchor: claim-결과-문장-id
+    #   changedScreen: true
+    #   comparison: 이-노트의-전후-화면-id
+    #   next: 다음에 확인할 질문
+    # 재조사 때는 rounds에 회차를 추가하고 response에 이전 결정이 새 질문을 어떻게 바꿨는지 적는다.

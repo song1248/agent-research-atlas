@@ -38,6 +38,9 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
         </select>
       </label>
     ))}
+    <label>문헌 정리 상태
+      <select name="literature"><option value="">전체</option><option value="pending">문헌 노트 없음</option><option value="written">문헌 노트 있음</option></select>
+    </label>
     <label>
       정렬
       <select name="sort">
@@ -52,6 +55,8 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
     {entries.map((source) => {
       const { id, title, authors, year, venue, extent, doi } = source;
       const linkedNotes = notesBySource.get(id)!;
+      const literature = linkedNotes.filter(({ data }) => data.kind === 'literature' &&
+        data.sources.some((source, index) => source.id === id && (index === 0 || source.primary)));
       const tags = sourceTags(source);
       const linkedTerms = linkedNotes.flatMap(({ id, data }) => [
         data.title, orderedReadings.get(id),
@@ -61,18 +66,23 @@ const entries = sources.toSorted((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.ti
         ...linkedTerms, ...Object.values(tags).map(({ label }) => label),
       ].join(' ');
       const filters = Object.fromEntries(sourceFacets.map(({ id }) => ['data-' + id, tags[id].key]));
-      return <li id={`source-${id}`} data-search={searchable} data-format-group={sourceFormatGroup(source)} data-citations={citationInfo(source)?.count ?? -1} {...filters}>
+      return <li id={`source-${id}`} data-search={searchable} data-literature={literature.length ? 'written' : 'pending'} data-format-group={sourceFormatGroup(source)} data-citations={citationInfo(source)?.count ?? -1} {...filters}>
         <h2><a href={source.url}>{title}</a></h2>
         <p>{[authors, year, venue].filter(Boolean).join(' · ')}</p>
         <SourceTags {source} />
         <p class="library-links">
+          <small>{literature.length ? `문헌 노트 ${literature.length}편` : '문헌 노트 없음'}</small>
           <small>원문 {new URL(source.url).hostname}</small>
           {doi && source.url.toLowerCase() !== `https://doi.org/${doi}`.toLowerCase() && <a href={`https://doi.org/${doi}`}>발행본 (DOI)</a>}
           {extent?.basis && <small>분량 기준 {extent.basis}</small>}
         </p>
-        {linkedNotes.length > 0 && <details class="library-notes">
-          <summary>연결 노트 {linkedNotes.length}편</summary>
-          <ul>{linkedNotes.map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
+        {literature.length > 0 && <details class="library-notes">
+          <summary>이 자료를 정리한 문헌 노트 {literature.length}편</summary>
+          <ul>{literature.map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
+        </details>}
+        {linkedNotes.length > literature.length && <details class="library-notes">
+          <summary>이 자료를 함께 참고한 노트 {linkedNotes.length - literature.length}편</summary>
+          <ul>{linkedNotes.filter((note) => !literature.includes(note)).map(({ id, data }) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>
         </details>}
       </li>;
     })}

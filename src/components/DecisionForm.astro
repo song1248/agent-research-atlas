@@ -1,0 +1,62 @@
+---
+import { repository } from '../lib/note-history';
+interface Props { id: string; round: number; proposal: string; options: { id: string; name: string }[]; }
+const { id, round, proposal, options } = Astro.props;
+const file = `${id}-r${round}.json`;
+const create = repository + '/new/main/content/improvement-decisions';
+---
+<section>
+  <h3>운영자의 결정을 기다리고 있다</h3>
+  <p>블로그를 관리하는 대화에서 안건명과 선택, 이유를 알려 주거나 GitHub에 결정 파일을 저장할 수 있다.</p>
+  <details class="decision-entry" data-decision data-key={proposal} data-file={file} data-create={create}>
+    <summary>GitHub에 결정 남기기</summary>
+    <form>
+      <label>결정
+        <select name="choice" required>
+          <option value="">선택하세요</option>
+          {options.map(({ id, name }) => <option value={'apply/' + id}>승인 · {name}</option>)}
+          <option value="revisit">다시 조사</option><option value="record">조사 결과만 정리</option><option value="defer">보류</option>
+        </select>
+      </label>
+      <label>이유 또는 다시 살펴볼 질문<textarea name="reason" rows="2" required maxlength="600"></textarea></label>
+      <label>결정자 이름 또는 별명<input name="by" required maxlength="70" /></label>
+      <button type="submit">결정 파일 준비</button>
+    </form>
+    <div data-ready hidden>
+      <p>GitHub에서 파일 내용과 이름을 확인한 뒤 커밋하면 다음 배포에 결정이 반영된다.</p>
+      <p><a data-open-github href={create}>GitHub에서 결정 파일 열기</a></p>
+      <details><summary>직접 입력할 파일명과 내용</summary>
+        <code>{file}</code><textarea aria-label="결정 파일 내용" rows="8" readonly></textarea>
+      </details>
+    </div>
+    <noscript>이 양식을 쓰려면 자바스크립트를 켜거나 운영 대화에 결정을 남겨 주세요.</noscript>
+  </details>
+</section>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-decision]')) {
+    const form = box.querySelector('form')!;
+    const ready = box.querySelector<HTMLElement>('[data-ready]')!;
+    form.addEventListener('input', () => { ready.hidden = true; });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const [action, option] = String(fields.get('choice')).split('/');
+      for (const name of ['by', 'reason']) {
+        const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+        if (!field.value.trim()) { field.value = ''; field.reportValidity(); return; }
+      }
+      const decision = { proposal: box.dataset.key,
+        date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date()),
+        by: String(fields.get('by')).trim(), via: 'repository', action, option, reason: String(fields.get('reason')).trim() };
+      const value = JSON.stringify(decision, null, 2) + '\n';
+      const target = new URL(box.dataset.create!);
+      target.search = new URLSearchParams({ filename: box.dataset.file!, value }).toString();
+      const link = ready.querySelector('a')!;
+      link.href = target.href;
+      ready.querySelector('textarea')!.value = value;
+      ready.hidden = false;
+      link.focus();
+    });
+  }
+</script>

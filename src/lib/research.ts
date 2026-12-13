@@ -214,7 +214,7 @@ const noteData = getCollection('notes').then((entries) => {
   const orderedReadings = new Map<string, string>();
   for (const { note, area } of readingPath) {
     const entry = byId.get(note);
-    if (!entry?.data.sources.length || entry.data.mergedInto) throw new Error(`학습 문헌 노트 확인: ${note}`);
+    if (entry?.data.kind !== 'literature' || entry.data.mergedInto) throw new Error(`학습 문헌 노트 확인: ${note}`);
     if (orderedReadings.has(note)) throw new Error(`학습 문헌 중복: ${note}`);
     orderedReadings.set(note, area);
   }

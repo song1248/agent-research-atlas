@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
+    "check": "astro check && node --test scripts/tests/improvement-workflow.test.mjs",
     "build": "astro build && node scripts/check-site.mjs",
     "preview": "astro preview",
     "citations:refresh": "node scripts/refresh-citations.mjs",

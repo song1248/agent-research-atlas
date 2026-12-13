@@ -1,4 +1,5 @@
 ---
+import { getImprovements } from '../../lib/improvements';
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
@@ -21,6 +22,11 @@ const { byId, parentsById, childrenById, familyAnchors } = await getResearch();
 const { Content, headings } = await render(note);
 const { id, data } = note;
 const mergedInto = data.mergedInto;
+const caseLinks = (await getImprovements()).flatMap((entry) => entry.rounds.flatMap((round) => {
+  const result = round.outcome?.note === id;
+  if (!result && !round.internal.some(({ href }) => href.startsWith(`/notes/${id}/#`))) return [];
+  return [{ id: entry.id, title: entry.title, number: round.number, label: result ? '결과 기록' : '내부 조사 근거' }];
+}));
 const parents = parentsById.get(id)!;
 const children = childrenById.get(id)!;
 const related = links.filter(({ source, target, relation }) =>
@@ -106,6 +112,9 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
       {crossKind.length > 0 && <section class="note-links" aria-labelledby="research-connections">
         <h2 id="research-connections">다른 유형의 노트와 연결</h2>
         <NoteConnections entries={crossKind} />
+      </section>}
+      {caseLinks.length > 0 && <section class="note-links"><h2>이 노트와 연결된 블로그 개선 안건</h2>
+        <ul>{caseLinks.map((entry) => <li>{entry.label} · <a href={url(`improvements/${entry.id}/#round-${entry.number}`)}>{entry.title} ({entry.number}회차)</a></li>)}</ul>
       </section>}
       {data.kind === 'investigation' && !hasExpansion && !mergedInto && <p class="note-links literature-expansion">
         <a href="https://github.com/song1248/agent-research-atlas#조사적용-노트를-문헌-노트로-확장하기">문헌 노트로 확장하는 방법</a>

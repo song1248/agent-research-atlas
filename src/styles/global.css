@@ -356,3 +356,13 @@ form .reader-actions { margin-top: 0.55rem; }
 @media print {
   .note-connections .connection-reason, .note-connections details, .literature-expansion { display: none; }
 }
+
+.decision-entry { margin-block: 0.8rem 1.5rem; }
+.decision-entry summary { color: #245588; cursor: pointer; }
+.decision-entry form { display: grid; gap: 0.55rem; margin-block: 0.75rem; }
+.decision-entry form, .decision-entry label { grid-template-columns: minmax(0, 1fr); }
+.decision-entry label { display: grid; gap: 0.12rem; }
+.decision-entry :is(select, textarea, input, button) { font: inherit; box-sizing: border-box; max-width: 100%; }
+.decision-entry textarea { width: 100%; }
+.decision-entry button { justify-self: start; cursor: pointer; }
+.case-options { table-layout: fixed; margin-block-end: 0.8rem; }
