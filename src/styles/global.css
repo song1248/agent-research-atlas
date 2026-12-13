@@ -383,10 +383,25 @@ summary { cursor: pointer; }
 @media print { .site-footer, .note-tools { display: none; } }
 
 .note-dates { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin: -0.35rem 0 0.65rem; color: #525c69; font-size: 0.82rem; }
-.claim-example { margin: 0.85rem 0 1.35rem; }
-.claim-example table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
-.claim-example caption { text-align: start; font-weight: 650; padding-block: 0.3rem; }
-.claim-example th, .claim-example td { text-align: start; vertical-align: top; padding: 0.3rem 0.55rem; border-bottom: 1px solid #dde1e6; }
-.claim-example th { background: #f5f7f9; width: 29%; }
-.example-kind, .example-sources { color: #525c69; font-size: 0.82rem; }
-.example-sources { margin: 0.3rem 0; }
+.claim-example { margin: 1rem 0 1.6rem; }
+.claim-example .example-kind, .example-sources { color: #525c69; font-size: 0.82rem; }
+.claim-example .example-kind { margin: 0 0 0.12rem; }
+.claim-example .case-title { margin: 0; font-weight: 650; }
+.claim-example .case-situation { margin: 0.22rem 0 0.65rem; font-size: 0.9rem; }
+.case-panels { gap: 0 0.65rem; }
+.case-panels .case-panel {
+  display: grid; grid-template-rows: subgrid; grid-row: span calc(var(--case-fields) + 1);
+  min-width: 0; border: 1px solid #ccd5df; overflow-wrap: anywhere;
+}
+.case-panel figcaption { display: block; margin: 0; padding: 0.45rem 0.65rem; background: #f3f5f7; font-weight: 650; }
+.case-panel dl { display: grid; grid-template-rows: subgrid; grid-row: span var(--case-fields); margin: 0; }
+.case-field { padding: 0.4rem 0.65rem; border-top: 1px solid #e4e8ec; }
+.case-field dt { color: #525c69; font-size: 0.78rem; }
+.case-field dd { margin: 0.12rem 0 0; line-height: 1.5; }
+.case-field img { display: block; width: 100%; max-width: 16rem; }
+.case-blank { display: block; color: #626c76; border-bottom: 1px dashed #a4aeb9; }
+.case-number { font-variant-numeric: tabular-nums; }
+.case-track, .case-track > span { display: block; height: 0.28rem; }
+.case-track { margin: 0.25rem 0 0.2rem; background: #e2e7ec; }
+.case-track > span { background: #456b8a; }
+.example-sources { margin: 0.4rem 0 0; }

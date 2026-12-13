@@ -42,10 +42,12 @@ comparisons:
 examples:
   claim-inline-source:
     kind: "적용 기록"
-    title: "본문에서 그림 번호를 눌렀을 때 패널의 첫 위치"
-    rows:
-      - ["그림 4", "PDF 3쪽에서 그림이 있는 위치를 지정해 연다."]
-      - ["그림 5", "PDF 4쪽 전체가 보이도록 연다. 같은 패널에서도 클릭한 그림에 따라 목적지가 바뀐다."]
+    title: "프린터 노트에서 그림 4와 그림 5를 각각 누른다"
+    situation: "같은 노트의 두 그림 링크는 같은 원문을 연다. 어떤 링크를 눌렀느냐에 따라 패널의 첫 위치가 달라진다."
+    conditions: ["본문의 ‘그림 4’ 선택", "본문의 ‘그림 5’ 선택"]
+    fields:
+      - ["오른쪽에 열리는 위치", "인쇄본 271쪽 · PDF 3쪽", "인쇄본 272쪽 · PDF 4쪽"]
+      - ["처음 보이는 범위", "기록 틀을 고치는 과정이 있는 그림 4 위치", "여러 과제의 진행 과정을 담은 그림 5가 실린 한 쪽 전체"]
     refs: ["figure-4-example", "figure-5-example", "inline-change"]
 sources:
   - id: research-atlas-repository

@@ -41,6 +41,20 @@ const sourceLocation = z.object({
   message: '한 페이지 보기는 페이지 번호만 지정할 때 사용할 수 있습니다.',
 });
 
+const caseImage = z.strictObject({ image: text.regex(/^cases\/[a-z0-9-]+\.png$/), alt: text });
+const caseValue = z.union([text, caseImage, z.null()]);
+const caseFields = z.array(z.union([
+  z.tuple([text, caseValue, caseValue]),
+  z.strictObject({
+    label: text,
+    values: z.tuple([z.number().nonnegative(), z.number().nonnegative()]),
+    unit: text,
+    max: z.number().positive(),
+  }).refine(({ values, max }) => values.every(value => value <= max), {
+    message: '비교 막대의 공통 눈금에 두 값이 모두 들어가야 합니다.',
+  }),
+])).min(2);
+
 const notes = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/notes' }),
   schema: z.object({
@@ -66,7 +80,7 @@ const notes = defineCollection({
     brief: z.object({ columns: pair, rows: z.array(pair).min(2).max(4) }),
     examples: z.record(text.regex(/^claim-[a-z0-9-]+$/), z.union([
       z.strictObject({ kind: z.enum(['실험 결과', '원문 사례', '모형 비교', '설명용 예시', '설계 예시', '적용 기록']),
-        title: text, rows: z.array(pair).min(2), refs: z.array(text).min(1) }),
+        title: text, situation: text, conditions: pair, fields: caseFields, refs: z.array(text).min(1) }),
       z.strictObject({ comparison: text, refs: z.array(text).min(1) }),
     ])),
     comparisons: z.array(comparison).default([]),

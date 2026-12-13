@@ -22,11 +22,13 @@ brief:
 examples:
   claim-evaluating-guidelines:
     kind: "원문 사례"
-    title: "실무자가 두 지침을 혼동했을 때 연구진이 바꾼 점"
-    rows:
-      - ["제품 점검 단계", "한 번의 피드백과 서비스 전반의 설정을 다루는 두 지침이 비슷하게 읽혔다."]
-      - ["전문가 재검토 단계", "특정 상호작용에 대한 피드백과 전반적인 동작 제어를 문구에서 구분하고 전문가 11명에게 다시 검토받았다."]
-    refs: ["confusing-guidelines", "expert-review"]
+    title: "추천 하나에 대한 피드백과 서비스 전체 설정은 어디에 기록할까"
+    situation: "실무자들이 두 지침을 혼동하자 연구진은 적용 범위를 분명히 하고 전문가 11명에게 수정 문구를 검토받았다. 표 1에 실린 제품 사례를 각 지침에 대입했다."
+    conditions: ["지침 15 · 개별 피드백", "지침 17 · 전반적인 제어"]
+    fields:
+      - ["제품에서 한 조작", "메일 서비스가 놓친 중요 메일 한 통에 ‘중요’ 표시를 한다.", "사진 서비스에서 위치 기록 사용을 켠다."]
+      - ["조작이 가리키는 범위", "지금 보고 있는 메일 한 통에 대한 판단", "앞으로 촬영 위치를 이용해 사진을 묶는 방식"]
+    refs: ["confusing-guidelines", "expert-review", "feedback-and-control"]
 sources:
   - id: amershi-2019
     locations:
@@ -52,6 +54,12 @@ sources:
         usedFor: "수정된 문구와 이전 문구의 이해도 비교"
         page: 11
         pdfTop: 194
+      - label: "표 1 · 지침 15와 17의 실제 제품 사례"
+        anchor: feedback-and-control
+        claims: [claim-evaluating-guidelines]
+        usedFor: "중요 메일 한 건 표시와 사진 서비스의 위치 기록 설정"
+        page: 3
+        pdfTop: 550
 ---
 
 “AI를 신뢰할 수 있게 만든다”를 설계 지침으로 쓰면 평가자는 화면 어디를 확인해야 할까. Amershi 등은 그런 넓은 목표 대신, 제품 화면에서 행동이나 정보가 실제로 보이는지 판단할 수 있는 지침을 만들었다. 논문의 18개 지침이 만들어진 과정을 보면 어떤 문구가 실무에서 적용하기 쉬운지도 알 수 있다.

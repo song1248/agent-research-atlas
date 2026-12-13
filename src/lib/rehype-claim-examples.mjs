@@ -3,7 +3,42 @@ function element(tagName, properties, children) {
     typeof value === 'string' ? { type: 'text', value } : value) };
 }
 
-export default function claimExamples() {
+const numbers = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 10 });
+
+function fieldContent(field, side, base) {
+  if (!Array.isArray(field)) {
+    const value = field.values[side];
+    return [
+      element('strong', { className: ['case-number'] }, [numbers.format(value) + field.unit]),
+      element('span', { className: ['case-track'], ariaHidden: 'true' }, [
+        element('span', { style: `width:${100 * value / field.max}%` }, []),
+      ]),
+    ];
+  }
+  const value = field[side + 1];
+  if (value === null) return [element('span', { className: ['case-blank'] }, ['빈칸'])];
+  if (typeof value === 'string') return [value];
+  return [element('img', { src: base.replace(/\/?$/, '/') + value.image, alt: value.alt, loading: 'lazy' }, [])];
+}
+
+function casePanels(example, base) {
+  const panels = example.conditions.map((label, side) => {
+    const fields = example.fields.map(field => element('div', { className: ['case-field'] }, [
+      element('dt', {}, [Array.isArray(field) ? field[0] : field.label]),
+      element('dd', {}, fieldContent(field, side, base)),
+    ]));
+    return element('figure', { className: ['case-panel'] }, [
+      element('figcaption', {}, [label]),
+      element('dl', {}, fields),
+    ]);
+  });
+  return element('div', {
+    className: ['comparison-frames', 'case-panels'],
+    style: `--case-fields:${example.fields.length}`,
+  }, panels);
+}
+
+export default function claimExamples({ base = '/' } = {}) {
   return (tree, file) => {
     const data = file.data.astro?.frontmatter;
     if (!data?.kind) return;
@@ -30,11 +65,15 @@ export default function claimExamples() {
         next.children.push(sources);
         continue;
       }
-      const caption = element('caption', {}, [element('span', { className: ['example-kind'] }, [example.kind]), ' · ', example.title]);
-      const rows = example.rows.map(([label, value]) =>
-        element('tr', {}, [element('th', { scope: 'row' }, [label]), element('td', {}, [value])]));
-      output.push(element('div', { id: 'example-' + claim, className: ['claim-example'], dataReadingExclude: '', dataExampleFor: claim }, [
-        element('table', {}, [caption, element('tbody', {}, rows)]), sources,
+      const titleId = 'example-' + claim + '-title';
+      output.push(element('section', {
+        id: 'example-' + claim, className: ['claim-example'], dataReadingExclude: '',
+        ariaLabelledBy: titleId, dataExampleFor: claim,
+      }, [
+        element('p', { className: ['example-kind'] }, [example.kind]),
+        element('p', { id: titleId, className: ['case-title'] }, [example.title]),
+        element('p', { className: ['case-situation'] }, [example.situation]),
+        casePanels(example, base), sources,
       ]));
     }
     if (examples.size) file.fail(`본문에 없는 주장에 달린 예시: ${[...examples.keys()].join(', ')}`);

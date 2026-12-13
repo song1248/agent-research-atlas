@@ -19,11 +19,13 @@ brief:
     - [다음 점검, 다음 편집에 검증할 질문]
 examples:
   claim-review-rule:
-    kind: 적용 기록
-    title: 같은 독자 과업에서 무엇을 비교했는지 적는다
-    rows:
-      - [기존 방식, 실제로 확인한 이전 상태]
-      - [바꾼 방식, 같은 조건에서 확인한 구체적인 차이]
+    kind: 설계 예시
+    title: 자료 목록에 조회 시점을 넣으면 인용수의 기준일이 보인다
+    situation: 논문의 인용수가 나중에 달라졌다고 가정하고 같은 자료 항목의 두 표기안을 비교한다.
+    conditions: [숫자만 표시, 조회 기록도 표시]
+    fields:
+      - [목록에 보이는 값, 128회, 128회]
+      - [집계처와 확인일, null, Crossref · 2026-12-11]
     refs: [change]
 sources:
   - id: research-atlas-repository

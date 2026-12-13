@@ -39,10 +39,13 @@ comparisons:
 examples:
   claim-citation-observation:
     kind: "적용 기록"
-    title: "2026년 12월 11일 자료 등록부에 표시한 인용수"
-    rows:
-      - ["Russell 등의 1993년 논문", "Crossref 조회값 428회와 확인 날짜를 표시했다."]
-      - ["Pirolli와 Card의 2005년 자료", "등록부에 DOI가 없어 ‘미확인’으로 표시했다. 인용이 0회라는 뜻과 구별된다."]
+    title: "자료 목록에서 ‘428회’와 ‘미확인’을 어떻게 읽을까"
+    situation: "2026년 12월 11일에 저장한 자료 등록부의 두 건이다. 그날의 Crossref 조회 기록에서 표시값을 옮겼다."
+    conditions: ["Russell 등 · 1993", "Pirolli와 Card · 2005"]
+    fields:
+      - ["등록부의 DOI", "10.1145/169059.169209", "미등록"]
+      - ["목록의 인용수", "428회", "미확인"]
+      - ["이 값으로 알 수 있는 것", "당시 Crossref가 집계한 횟수", "조회할 DOI가 없었다. 인용수가 0회인지는 알 수 없다."]
     refs: ["initial-snapshot", "cited-by"]
 sources:
   - id: crossref-rest-docs
