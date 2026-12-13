@@ -271,3 +271,28 @@
   title: Usability benchmarking a website or whole service
   authors: Government Digital Service
   url: https://www.gov.uk/service-manual/measuring-success/usability-benchmarking-a-website-or-whole-service
+- id: epperson-agdebugger-2025
+  format: conference-paper
+  forum: CHI
+  platform: ACM Digital Library
+  title: Interactive Debugging and Steering of Multi-Agent AI Systems
+  authors: Will Epperson, Gagan Bansal, Victor Dibia, Adam Fourney, Jack Gerrits, Erkang Zhu, Saleema Amershi
+  venue: CHI 2025
+  year: 2025
+  url: https://www.adamfourney.com/papers/epperson_chi2025.pdf
+  doi: 10.1145/3706598.3713581
+  preview: true
+- id: dhanorkar-oversight-2026
+  format: preprint
+  platform: arXiv
+  title: "Human oversight of agentic systems in practice: Examining the oversight work, challenges, and heuristics of developers using software agents"
+  authors: Shipi Dhanorkar, Samir Passi, Mihaela Vorvoreanu
+  venue: arXiv 2606.05391
+  year: 2026
+  url: https://arxiv.org/html/2606.05391v1
+- id: github-workflow-dispatch
+  format: web
+  platform: GitHub Docs
+  title: REST API endpoints for workflows
+  authors: GitHub
+  url: https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10

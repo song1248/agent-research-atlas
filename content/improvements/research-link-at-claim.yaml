@@ -1,0 +1,54 @@
+title: 보증 기간이 다른 AI 답변을 비교한 자리에서 원문 검증 방법을 찾을 수 있을까?
+rounds:
+  - date: '2026-12-13'
+    question: 두 AI 답변이 제품 보증 기간을 1년과 2년으로 다르게 말할 때, 독자가 다음에 읽을 검증 방법을 찾는 데 링크 위치가 어떤 차이를 만드는가?
+    external:
+      - label: Pirolli와 Card · Information Foraging · Patch Analysis
+        href: https://chi1995.acm.org/proceedings/papers/ppp_bdy.htm#:~:text=EXAMPLE%201%3A%20PATCH%20ANALYSIS
+        finding: 모형에서는 다른 자료 묶음으로 이동하는 비용과 그곳에서 얻을 이득을 함께 고려한다. 본문 링크 위치의 효과는 비교 과업으로 확인할 질문이다.
+      - label: Liu 등 · Selenite · §4.2.2
+        href: https://arxiv.org/html/2310.02161v4#S4.SS2.SSS2
+        finding: 도구는 탐색 기준을 현재 페이지의 문단에 연결한다. 사용자는 관련 문단을 열어 그 기준에 관한 내용을 확인할 수 있다.
+    internal:
+      - label: 대량 LLM 결과 노트 · 보증 기간 비교
+        href: /notes/llm-outputs-at-scale-2024/#example-claim-main
+        finding: 1년과 2년을 비교한 직후에 원문 위치는 보인다. 그 차이를 검증하는 관점별 연구로 가려면 글 하단의 연결 목록에서 찾아야 한다.
+      - label: 관점별 연구 · 답변의 차이에서 양쪽 원문으로
+        href: /notes/agent-output-review/#claim-output-evidence
+        finding: 판단에 중요한 차이에서 각각의 원문 근거를 열도록 제안한다. 문헌 노트의 핵심 주장과 이미 문장 단위로 연결되어 있다.
+    analysis: 같은 화면에서 비교 결과와 다음에 할 일을 연결하면 독자가 근거 확인 과업을 이어갈 단서를 얻는다. 원문 링크와 관점별 연구 링크의 목적이 다르므로 시안에는 글의 종류와 도착할 내용을 함께 썼다. 실제로 올바른 곳을 더 잘 찾는지와 기존 출처 클릭을 방해하는지는 각각 확인해야 한다.
+    options:
+      - id: current
+        name: 글 하단의 ‘연결된 글’에서 관점별 연구를 찾는다
+        benefit: 본문 안에는 문헌의 설명과 직접 참고 위치가 집중되어 있다.
+        cost: 비교를 읽던 자리에서 후속 연구를 찾으려면 글 하단까지 이동한다.
+      - id: inline-pilot
+        name: 보증 기간 비교 바로 아래에 관점별 연구 문장 한 곳을 연결한다
+        benefit: 보증 기간의 불일치를 발견한 자리에서 다음에 확인할 내용을 읽을 수 있다.
+        cost: 본문에 링크가 한 줄 늘어난다. 원문 링크와 후속 연구를 혼동하는지 확인해야 한다.
+    example:
+      title: 보증 기간 1년·2년을 비교한 자리에서 보이는 두 화면
+      source: /notes/llm-outputs-at-scale-2024/#example-claim-main
+      revision: a1a052d8fcb0878cc183d1bc7e3fedc88385211e
+      width: 1460
+      height: 1090
+      before:
+        option: current
+        image: proposals/claim-linked-research-current.png
+        alt: 두 AI 답변의 비교와 원문 위치가 나오고 곧바로 논문이 만든 도구에 대한 설명이 이어진다.
+        marks:
+          - label: 논문의 관련 절을 여는 원문 링크
+            box: [2.6, 60.3, 94.79, 4.65]
+          - label: 이어서 설명하는 원문 기능
+            box: [2.6, 70.2, 13.07, 3.67]
+      after:
+        - option: inline-pilot
+          image: proposals/claim-linked-research-inline.png
+          alt: 같은 비교 뒤에 ‘답변의 차이를 각 원문 근거와 대조하는 방법’이라는 관점별 연구 링크가 보인다.
+          marks:
+            - label: 이 사례에서 이어지는 관점별 연구 링크
+              box: [2.6, 69.28, 94.79, 5.47]
+    proposal:
+      prefer: inline-pilot
+      reason: 이미 연결한 문장 하나를 같은 사례 가까이 옮겨 보여 주면 독자가 다음에 읽을 연구를 찾는 과업을 작은 변경으로 검토할 수 있다.
+      test: 같은 비교에서 ‘두 답변의 차이를 검증할 방법을 찾고 어떤 근거를 확인할지 설명해 주세요’라고 요청한다. 목표 문장 도달 여부와 걸린 시간을 적고, ‘논문에서 쓰인 일치 구절 표시를 찾아 주세요’로 원문 링크를 쉽게 찾는지도 점검한다. 실제 보증 조건을 판정하는 과업에서는 별도로 제품의 보증 문서를 제공한다.

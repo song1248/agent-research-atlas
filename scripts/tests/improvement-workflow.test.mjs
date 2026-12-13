@@ -98,3 +98,39 @@ test('의견과 이름 없이 결정하고 예전 결정의 입력값도 보존�
     assert.equal(decisionSchema.parse({ ...minimal, by: '이전 운영자' }).by, '이전 운영자');
   }
 });
+
+test('웹에서 받은 결정은 최신 시안에만 기록하고 다시 제출해도 덮어쓰지 않는다', async () => {
+  const { mkdtemp, mkdir, readFile, rm, symlink, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join, resolve } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const directory = await mkdtemp(join(tmpdir(), 'atlas-decision-'));
+  try {
+    const stored = join(directory, 'content/improvement-decisions');
+    const cases = join(directory, 'content/improvements');
+    await mkdir(stored, { recursive: true });
+    await mkdir(cases, { recursive: true });
+    await symlink(resolve('public'), join(directory, 'public'), 'dir');
+    await writeFile(join(cases, id + '.yaml'), JSON.stringify(input));
+    const writer = resolve('scripts/record-improvement-decision.mjs');
+    const publishedKey = reviewCase(id, input, new Map()).current.key;
+    const request = { id, round: 1, proposal: publishedKey, action: 'apply', option: 'current' };
+    const send = (value) => spawnSync(process.execPath, [writer], {
+      cwd: directory, env: { ...process.env, ATLAS_DECISION: JSON.stringify(value) }, encoding: 'utf8',
+    });
+    assert.equal(send({ ...request, proposal: '0'.repeat(64) }).status, 1);
+    assert.equal(send({ ...request, round: 2 }).status, 1);
+    assert.equal(send({ ...request, option: 'unknown' }).status, 1);
+    assert.equal(send({ ...request, id: '../' }).status, 1);
+    assert.equal(send(request).status, 0);
+    const file = join(stored, id + '-r1.json');
+    const saved = await readFile(file, 'utf8');
+    assert.equal(JSON.parse(saved).option, 'current');
+    assert.equal(JSON.parse(saved).reason, undefined);
+    assert.equal(send(request).status, 0);
+    assert.equal(send({ ...request, option: 'candidate' }).status, 1);
+    assert.equal(await readFile(file, 'utf8'), saved);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
