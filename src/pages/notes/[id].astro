@@ -1,5 +1,4 @@
 ---
-import { getImprovements } from '../../lib/improvements';
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import TagPath from '../../components/TagPath.astro';
@@ -24,11 +23,6 @@ const { id, data } = note;
 const created = data.created.toISOString().slice(0, 10);
 const updated = data.updated.toISOString().slice(0, 10);
 const mergedInto = data.mergedInto;
-const caseLinks = (await getImprovements()).flatMap((entry) => entry.rounds.flatMap((round) => {
-  const result = round.outcome?.note === id;
-  if (!result && !round.internal.some(({ href }) => href.startsWith(`/notes/${id}/#`))) return [];
-  return [{ id: entry.id, title: entry.title, number: round.number, label: result ? '결과 기록' : '내부 조사 근거' }];
-}));
 const parents = parentsById.get(id)!;
 const children = childrenById.get(id)!;
 const related = links.filter(({ source, target, relation }) =>
@@ -113,9 +107,6 @@ const evidence = citationLinks.flatMap(({ locations }) => locations);
       {related.length > 0 && <section class="note-links" aria-labelledby="related-notes">
         <h2 id="related-notes"><span id="research-connections">연결된 글</span></h2>
         <NoteConnections entries={related} />
-      </section>}
-      {caseLinks.length > 0 && <section class="note-links"><h2>이 노트와 연결된 블로그 개선 안건</h2>
-        <ul>{caseLinks.map((entry) => <li>{entry.label} · <a href={url(`improvements/${entry.id}/#round-${entry.number}`)}>{entry.title} ({entry.number}회차)</a></li>)}</ul>
       </section>}
       <section class="note-source" aria-labelledby="references">
         <h2 id="references">참고한 문서와 위치</h2>

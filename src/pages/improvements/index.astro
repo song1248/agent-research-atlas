@@ -1,25 +1,15 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { getImprovements } from '../../lib/improvements';
-import { url, noteUrl } from '../../lib/paths';
+import { privateImprovements } from '../../lib/improvement-links';
+import { noteUrl } from '../../lib/paths';
 import { getResearch } from '../../lib/research';
 
-const cases = await getImprovements();
 const { notes } = await getResearch();
 const records = notes.filter(({ data }) => data.kind === 'improvement');
-const open = cases.filter(({ current }) => !current.outcome && current.decision?.action !== 'defer');
-const closed = cases.filter((entry) => !open.includes(entry));
 ---
 <Site title="블로그 개선" section="improvement">
   <h1>블로그 개선</h1>
-  <section><h2>진행 중인 안건</h2>
-    {open.length ? <ul class="note-index">{open.map(({ id, title, current }) =>
-      <li><a href={url(`improvements/${id}/`)}>{title}</a>
-        <small class="reading-area">{current.status}</small></li>)}</ul> : <p>진행 중인 안건이 없습니다.</p>}
-    {closed.length > 0 && <details><summary>지난 안건 {closed.length}건</summary><ul>
-      {closed.map(({ id, title, current }) => <li><a href={url(`improvements/${id}/`)}>{title}</a> · {current.status}</li>)}
-    </ul></details>}
-  </section>
+  <p><a href={privateImprovements}>비공개 안건 열기</a> · 운영자용</p>
   <section><h2 id="records">개선 기록</h2>
     <p>블로그를 만들며 참고한 자료, 시도한 방법, 확인한 결과를 모았습니다.</p>
     <ul class="note-index">{records.map(({id, data}) => <li><a href={noteUrl(id)}>{data.title}</a></li>)}</ul>

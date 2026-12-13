@@ -14,7 +14,6 @@ const formatDate = new Intl.DateTimeFormat('ko-KR', {
 
 export type HistoryChange = {
   id?: string;
-  workflow?: boolean;
   title: string;
   status: keyof typeof changeLabels;
   label: string;
@@ -47,7 +46,7 @@ function loadHistory() {
   const history = git(
     'log', '--first-parent', '--diff-merges=first-parent', '--reverse', '--no-renames',
     '--format=%x1e%H%x1f%cI%x1f%s', '--name-status', '--',
-    'content/notes', 'content/improvements/*.yaml', 'content/improvement-decisions/*.json', ...historyTargets.keys(),
+    'content/notes', ...historyTargets.keys(),
   ).split('\x1e').filter(Boolean);
   return history.map((entry): HistoryEntry => {
     const [header, ...lines] = entry.trim().split(/\r?\n/);
@@ -57,18 +56,13 @@ function loadHistory() {
       if (status !== 'A' && status !== 'M' && status !== 'D') return [];
       const version = status === 'D' ? former.get(path) : sha;
       const note = version ? noteTitle(path, version) : undefined;
-      const caseId = /^content\/improvements\/([a-z0-9-]+)\.yaml$/.exec(path)?.[1];
-      const decisionId = /^content\/improvement-decisions\/(.+)-r(\d+)\.json$/.exec(path);
-      const caseTitle = caseId && version ? parseDocument(git('show', `${version}:${path}`)).get('title') : undefined;
-      const workflowTitle = decisionId ? `운영자 결정 · ${decisionId[1]} ${decisionId[2]}회차` : typeof caseTitle === 'string' ? caseTitle : undefined;
-      const title = note?.title ?? workflowTitle ?? historyTargets.get(path);
+      const title = note?.title ?? historyTargets.get(path);
       if (status === 'D') former.delete(path);
       else former.set(path, sha);
       if (!title) return [];
       const anchor = createHash('sha256').update(path).digest('hex');
       return [{
         id: note?.id,
-        workflow: !!workflowTitle,
         title,
         status,
         label: changeLabels[status],
