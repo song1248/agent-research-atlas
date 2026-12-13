@@ -7,6 +7,10 @@ const repo = `repos/${owner}/agent-research-atlas-ops`;
 const header = /^<!-- atlas-review ([a-z0-9]+(?:-[a-z0-9]+)*) r([1-9]\d*) -->$/gm;
 const choiceLine = /^- \[([ xX])\] (.+?) <!-- atlas-choice (apply\/[a-z0-9]+(?:-[a-z0-9]+)*|revisit|record|defer) -->$/gm;
 const sealLine = /\n\n<!-- atlas-snapshot ([a-f0-9]{64}) -->$/;
+const resultLine = /^<!-- atlas-result ([a-f0-9]{64}) -->$/m;
+const settleMs = 90_000;
+
+const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 function inspect(issue) {
   const body = (issue.body ?? '').replaceAll('\r\n', '\n').trimEnd();
@@ -25,7 +29,7 @@ function inspect(issue) {
     bad('결정 항목이나 중복된 선택지를 확인하세요.');
   }
   const canonical = content.replace(choiceLine, (line) => '- [ ]' + line.slice(5));
-  const digest = createHash('sha256').update(JSON.stringify([issue.title, canonical])).digest('hex');
+  const digest = hash([issue.title, canonical]);
   return { id, round, choices, body, digest, saved: sealLine.exec(body)?.[1] };
 }
 
@@ -44,9 +48,33 @@ export function readReview(issue) {
   const ready = draft.saved === draft.digest;
   return {
     id: draft.id, round: draft.round, number: issue.number, title: issue.title, state: issue.state,
-    url: issue.html_url,
+    url: issue.html_url, snapshot: draft.digest,
     decision: ready && selected.length === 1 ? { choice: selected[0][3], label: selected[0][2] } : undefined,
     status: !ready ? '비교안 재확인 필요' : selected.length > 1 ? '선택 하나로 정리 필요' : selected.length ? selected[0][2] : '결정 대기',
+  };
+}
+
+export function reviewJob(issue, comments, now = Date.now()) {
+  const review = readReview(issue);
+  if (!review?.decision || review.state !== 'open') return;
+
+  const key = hash([review.number, review.id, review.round, review.snapshot, review.decision.choice]);
+  const owners = comments.filter(comment => comment.user?.login === owner && comment.author_association === 'OWNER');
+  const result = owners.find(comment => resultLine.exec(comment.body ?? '')?.[1] === key);
+  if (result && review.decision.choice === 'defer') return;
+  const feedback = owners
+    .filter(comment => !resultLine.test(comment.body ?? ''))
+    .map(({ id, body, updated_at, html_url }) => ({ id, body, updatedAt: updated_at, url: html_url }));
+  const lastUpdate = Math.max(...[issue.updated_at, ...feedback.map(comment => comment.updatedAt)]
+    .map(date => Date.parse(date)).filter(Number.isFinite));
+  if (!result && (!Number.isFinite(lastUpdate) || now - lastUpdate < settleMs)) return;
+
+  return {
+    ...review,
+    key,
+    inputVersion: hash([key, feedback]),
+    feedback,
+    resultUrl: result?.html_url,
   };
 }
 
@@ -73,7 +101,8 @@ function main(args) {
     console.log(`#${issue.number} · 결정 대기`);
     return;
   }
-  if (args.length) throw new Error('사용법: node scripts/improvement-status.mjs [--seal 이슈번호]');
+  const queue = args.length === 1 && args[0] === '--queue';
+  if (args.length && !queue) throw new Error('사용법: node scripts/improvement-status.mjs [--queue | --seal 이슈번호]');
   const issues = gh(repo + '/issues?state=all&per_page=100', ['--paginate', '--slurp']).flat();
   const latest = new Map();
   const rounds = new Set();
@@ -84,12 +113,24 @@ function main(args) {
     const key = `${review.id}/${review.round}`;
     if (rounds.has(key)) throw new Error(`같은 안건과 회차가 두 번 등록되었습니다. ${key}`);
     rounds.add(key);
-    if (!latest.has(review.id) || latest.get(review.id).round < review.round) latest.set(review.id, review);
+    if (!latest.has(review.id) || latest.get(review.id).review.round < review.round) latest.set(review.id, { review, issue });
   }
-  for (const entry of latest.values()) {
-    if (entry.state === 'open') console.log(`#${entry.number} · ${entry.round}회차 · ${entry.status} · ${entry.title}\n${entry.url}`);
+  const open = [...latest.values()].filter(({ review }) => review.state === 'open');
+  if (queue) {
+    const jobs = open.flatMap(({ review, issue }) => {
+      if (!review.decision) return [];
+      const comments = gh(`${repo}/issues/${review.number}/comments?per_page=100`, ['--paginate', '--slurp']).flat();
+      const job = reviewJob(issue, comments);
+      return job ? [job] : [];
+    });
+    console.log(JSON.stringify(jobs, null, 2));
+    return;
   }
-  if (![...latest.values()].some(entry => entry.state === 'open')) console.log('열린 개선 안건이 없습니다.');
+  for (const { review } of open) {
+    const { number, round, title, status, url } = review;
+    console.log(`#${number} · ${round}회차 · ${status} · ${title}\n${url}`);
+  }
+  if (!open.length) console.log('열린 개선 안건이 없습니다.');
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) main(process.argv.slice(2));
