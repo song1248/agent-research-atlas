@@ -6,11 +6,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      decision:
-        description: Blog proposal decision
-        type: string
-        required: false
 
 concurrency:
   group: atlas-pages-${{ github.ref }}
@@ -20,36 +15,7 @@ permissions:
   contents: read
 
 jobs:
-  record-decision:
-    if: github.event_name == 'workflow_dispatch' && inputs.decision != ''
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Require the repository owner and main
-        if: github.actor != github.repository_owner || github.triggering_actor != github.repository_owner || github.ref != 'refs/heads/main'
-        run: exit 1
-      - uses: actions/checkout@v6
-        with:
-          ref: main
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - name: Validate and save the decision
-        env:
-          ATLAS_DECISION: ${{ inputs.decision }}
-        run: |
-          node scripts/record-improvement-decision.mjs
-          git add content/improvement-decisions/
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record blog improvement decision'
-          git push origin HEAD:main
-
   build:
-    needs: record-decision
-    if: always() && !cancelled() && (needs.record-decision.result == 'success' || needs.record-decision.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -72,7 +38,7 @@ jobs:
           path: dist
 
   deploy:
-    if: always() && !cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
