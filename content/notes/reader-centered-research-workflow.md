@@ -83,6 +83,68 @@ comparisons:
           box: [3.49, 12.61, 45.7, 40.6]
         - label: 선택하면 적용할 문구를 보여 주는 시안
           box: [50.81, 12.61, 45.7, 40.6]
+  - id: decision-short
+    title: 안건에서 결정을 기록하는 데 필요한 입력
+    width: 1488
+    height: 890
+    before:
+      image: comparisons/decision-short-before.png
+      revision: c2489546e561b3cb2ee6f9e2b7a683ee721eecbd
+      alt: 이유 또는 질문과 결정자 이름을 모두 입력하는 칸이 있다.
+      marks:
+        - label: 기존 이유 입력란
+          box: [3.4, 25.7, 93.3, 21.9]
+        - label: 결정자 이름 입력란
+          box: [3.4, 48.7, 93.3, 15.5]
+    after:
+      image: comparisons/decision-short-after.png
+      revision: ce8352f1511ef431bd5fd9893deb43e307fd4ed6
+      alt: 의견이나 질문이 선택 사항이고 그 아래에서 결정 파일을 준비할 수 있다.
+      marks:
+        - label: 선택 사항인 의견 입력란
+          box: [3.4, 25.7, 93.3, 21.9]
+        - label: 결정 파일 준비
+          box: [3.4, 48.7, 15.2, 8.6]
+  - id: note-dates
+    title: 같은 노트의 제목 아래에서 확인할 수 있는 날짜
+    width: 1488
+    height: 520
+    before:
+      image: comparisons/note-dates-before.png
+      revision: c2489546e561b3cb2ee6f9e2b7a683ee721eecbd
+      alt: 제목 아래에 읽기 도구와 노트 정보가 보인다.
+      marks:
+        - label: 제목 바로 아래의 읽기 도구
+          box: [3.4, 58.3, 93.3, 11.5]
+    after:
+      image: comparisons/note-dates-after.png
+      revision: ce8352f1511ef431bd5fd9893deb43e307fd4ed6
+      alt: 제목과 읽기 도구 사이에 최초 작성일과 마지막 수정일이 함께 보인다.
+      marks:
+        - label: 최초 작성일과 마지막 수정일
+          box: [3.4, 56.1, 93.3, 10.5]
+  - id: claim-example
+    title: AI 분석 결과를 다시 생성한 사례에서 직접 확인할 수 있는 근거
+    width: 1488
+    height: 790
+    before:
+      image: comparisons/claim-example-before.png
+      revision: c2489546e561b3cb2ee6f9e2b7a683ee721eecbd
+      alt: 수정이 덮일 수 있다는 주장 다음에 참가자 관찰을 정리한 문단이 이어진다.
+      marks:
+        - label: 수정이 덮일 수 있다는 주장
+          box: [3.4, 3.2, 93.3, 15.4]
+        - label: 다음 문단의 참가자 관찰
+          box: [3.4, 20.8, 93.3, 22.6]
+    after:
+      image: comparisons/claim-example-after.png
+      revision: ce8352f1511ef431bd5fd9893deb43e307fd4ed6
+      alt: 주장 바로 아래에 참가자 P8의 수정 전후와 해당 내용을 확인할 원문의 두 절이 보인다.
+      marks:
+        - label: P8의 수정 전후 비교
+          box: [3.4, 21.1, 93.3, 35]
+        - label: 관찰과 버전 관리의 원문 위치
+          box: [3.4, 56.3, 93.3, 6.9]
 examples:
   claim-reader-action:
     kind: "설계 예시"
@@ -104,9 +166,23 @@ examples:
   claim-proposal-example:
     comparison: "proposal-example"
     refs: ["proposal-example-version"]
+  claim-optional-decision:
+    comparison: decision-short
+    refs: [decision-reading-version]
+  claim-note-dates:
+    comparison: note-dates
+    refs: [decision-reading-version]
+  claim-comparison-evidence:
+    comparison: claim-example
+    refs: [decision-reading-version]
 sources:
   - id: research-atlas-repository
     locations:
+      - label: 결정 양식, 노트 날짜, 주장별 근거 예시를 적용한 버전
+        anchor: decision-reading-version
+        claims: [claim-optional-decision, claim-note-dates, claim-comparison-evidence]
+        usedFor: 결정 양식의 필수 입력과 노트의 날짜·예시가 어떻게 바뀌었는지 확인
+        url: https://github.com/song1248/agent-research-atlas/commit/ce8352f1511ef431bd5fd9893deb43e307fd4ed6
       - label: 개선 안건에 실제 화면과 제안 시안을 추가한 버전
         anchor: proposal-example-version
         usedFor: 승인 전에 운영자가 같은 문단의 두 표시 방식을 보고 고르는 예
@@ -203,7 +279,11 @@ sources:
 
 [전후 화면](#comparison-proposal-example)
 
-재조사를 선택하면 지난 회차의 질문·근거·비교안을 그대로 두고, 무엇이 부족했는지 다음 회차 첫 문단에 적는다. 적용을 승인하면 선택한 범위에서 확인한 결과와 한계를 개선 기록에 쓴다. 조사만으로 답을 얻었다면 그 결과를 기록하고, 판단을 미루면 보류 이유를 남긴다. [개선 절차](../../improvements/) · [구현 버전](#source-workflow-version)
+[개선 안건](../../improvements/figure-source-label/#proposal-1)에서 보류를 고를 때는 그 선택만으로 결정 파일을 준비할 수 있다. 혼자 운영하는 블로그여서 이름 입력란을 없앴다. 나중에 돌아올 때 필요한 의견이나 질문이 있으면 함께 기록한다. [¶](#claim-optional-decision)
+
+[전후 화면](#comparison-decision-short)
+
+재조사를 선택하면 지난 회차의 질문·근거·비교안을 보존하고, 다음 회차 첫 문단에 더 조사할 내용을 적는다. 적용을 승인하면 선택한 범위에서 확인한 결과와 한계를 개선 기록에 쓴다. 조사만으로 답을 얻었다면 그 결과를 기록하고, 판단을 미루면 해당 회차를 보류로 표시한다. [개선 절차](../../improvements/) · [구현 버전](#source-workflow-version)
 
 ## 문헌은 저자의 질문을 따라 읽고, 블로그에 적용할 때 독자 과업을 정한다 {#keep-record}
 
@@ -213,6 +293,18 @@ sources:
 
 [전후 화면](#comparison-literature-intake)
 
-메모리에는 다시 확인할 주장, 원문 위치, 확인한 버전, 결정과 이유, 다음 질문을 남긴다. 다음 노트는 그 기록에서 해결할 독자 과업 하나를 골라 이어 쓴다. [기존 개정 기록](../blog-editing-review/#claim-editorial-review)에서 실제 제목과 구조를 보존한 방식도 같은 흐름에 쓸 수 있다.
+메모리에는 다시 확인할 주장, 원문 위치, 확인한 버전, 결정을 남긴다. 이유나 다음 질문이 있으면 덧붙인다. 다음 노트는 그 기록에서 해결할 독자 과업 하나를 골라 이어 쓴다. [기존 개정 기록](../blog-editing-review/#claim-editorial-review)에서 실제 제목과 구조를 보존한 방식도 같은 흐름에 쓸 수 있다.
 
 현재 블로그에서는 원문 패널, 비교 화면, 주석이 동작하는지 확인해 왔다. 첫 독자 검토는 위의 프린터 사례와 그림 찾기 과업으로 시작한다. 그림 링크의 문구를 어떻게 검증할지는 [첫 회차의 비교 제안](../../improvements/figure-source-label/#proposal-1)에 기록했다. 운영자가 방향을 고른 뒤 과업 결과와 남은 질문을 개선 기록으로 연결한다.
+
+## 노트를 다시 읽을 때는 제목 아래에서 작성일과 수정일을 함께 확인한다 {#note-dates}
+
+[분석 재생성 노트](../data-analysis-edit-regeneration-2024/)는 12월 12일에 썼고 13일에 참가자 사례를 보강했다. 제목 아래에서 두 날짜를 함께 보면 글이 처음 올라온 날과 내용을 손본 날을 구별할 수 있다. 지난 버전에서 어떤 문장이 달라졌는지는 노트의 수정 이력에서 확인한다. [¶](#claim-note-dates)
+
+[전후 화면](#comparison-note-dates)
+
+## 각 주장을 읽은 자리에서 비교 대상과 원문의 해당 부분을 확인한다 {#claim-examples}
+
+[분석 재생성 노트의 핵심 주장](../data-analysis-edit-regeneration-2024/#claim-regeneration)은 앞 단계를 다시 실행했을 때 뒤에서 직접 고친 코드가 덮일 수 있다는 것이다. 이제 바로 아래에 참가자 P8이 뒤쪽 단계를 고쳐 둔 상태와 재생성 뒤 그 수정이 사라진 상태를 나란한 두 항목으로 적고, 관찰이 실린 원문 §6.2.5를 연결했다. 이런 관찰에는 ‘원문 사례’, 개념을 풀어 쓴 비교에는 ‘설명용 예시’처럼 성격을 밝혀 독자가 어느 부분까지 연구에서 확인했는지 알 수 있게 한다. [¶](#claim-comparison-evidence)
+
+[전후 화면](#comparison-claim-example)
