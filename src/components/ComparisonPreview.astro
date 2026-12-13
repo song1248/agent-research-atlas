@@ -1,0 +1,35 @@
+<dialog class="comparison-preview" aria-labelledby="comparison-preview-title">
+  <header>
+    <h2 id="comparison-preview-title"></h2>
+    <form method="dialog"><button type="submit" autofocus>닫기</button></form>
+  </header>
+  <div data-preview-photo></div>
+  <ol class="comparison-notes" data-preview-notes></ol>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.comparison-preview');
+  if (dialog) {
+    document.querySelectorAll<HTMLAnchorElement>('[data-comparison-image]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const image = link.querySelector('img')!;
+        const figure = link.closest('figure')!;
+        const photo = dialog.querySelector<HTMLElement>('[data-preview-photo]')!;
+        const heading = dialog.querySelector('h2')!;
+        heading.textContent = link.getAttribute('aria-label')!;
+        const enlarged = document.createElement('div');
+        enlarged.className = 'comparison-image';
+        enlarged.append(...Array.from(link.childNodes, (node) => node.cloneNode(true)));
+        photo.style.setProperty('--photo-ratio', String(Number(image.getAttribute('width')) / Number(image.getAttribute('height'))));
+        photo.replaceChildren(enlarged);
+        const notes = figure.querySelector('.comparison-notes')!;
+        dialog.querySelector('[data-preview-notes]')!.replaceChildren(
+          ...Array.from(notes.children, (node) => node.cloneNode(true)),
+        );
+        event.preventDefault();
+        link.focus({ preventScroll: true });
+        dialog.showModal();
+      });
+    });
+  }
+</script>

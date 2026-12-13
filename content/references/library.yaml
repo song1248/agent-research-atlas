@@ -237,3 +237,37 @@
   authors: The Chromium Authors
   platform: GitHub
   url: https://github.com/chromium/chromium/blob/main/chrome/browser/resources/pdf/open_pdf_params_parser.ts
+- id: liu-zhang-liang-2023
+  format: conference-paper
+  forum: EMNLP Findings
+  platform: ACL Anthology
+  extent: { unit: pages, value: 25, basis: "7001–7025" }
+  title: Evaluating Verifiability in Generative Search Engines
+  authors: Nelson F. Liu, Tianyi Zhang, Percy Liang
+  venue: Findings of EMNLP 2023
+  year: 2023
+  doi: 10.18653/v1/2023.findings-emnlp.467
+  url: https://aclanthology.org/2023.findings-emnlp.467.pdf
+  preview: true
+- id: karnatak-ava-2026
+  format: conference-paper
+  forum: CHI
+  platform: ACM Digital Library
+  title: "Learning from AVA: Early Lessons from a Curated and Trustworthy Generative AI for Policy and Development Research"
+  authors: Nimisha Karnatak, Mohamad Chatila, Daniel Alejandro Pinzón Hernández, Reza Yazdanfar, Michelle Dugas, Renos Vakis
+  venue: CHI 2026
+  year: 2026
+  doi: 10.1145/3772318.3791062
+  url: https://arxiv.org/html/2604.17843v1
+- id: govuk-usability-testing
+  format: web
+  platform: GOV.UK Service Manual
+  title: Using moderated usability testing
+  authors: Government Digital Service
+  url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+- id: govuk-usability-benchmarking
+  format: web
+  platform: GOV.UK Service Manual
+  title: Usability benchmarking a website or whole service
+  authors: Government Digital Service
+  url: https://www.gov.uk/service-manual/measuring-success/usability-benchmarking-a-website-or-whole-service

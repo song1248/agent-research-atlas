@@ -1,0 +1,104 @@
+---
+title: "에이전트 결과를 잘 보여주는 방법은 독자가 결론을 이해하고 근거를 확인해 다음 행동을 고를 수 있는지 검증한다"
+summary: "독자가 막힌 작업에서 출발해 문헌의 기준을 고르고, 블로그의 두 버전을 비교한 뒤 재사용할 교훈과 근거를 기록하는 운영 방법이다."
+kind: improvement
+type: method
+status: developing
+created: 2026-12-13
+updated: 2026-12-13
+order: 1
+tags:
+  subject: [research-practice]
+  concept: [editorial-method, design-validation, source-verification, agent-memory]
+  purpose: [understand, verify, steer]
+brief:
+  columns: [독자 과업, 확인할 것]
+  rows:
+    - ["이해하기", "제목과 핵심 내용을 읽고 결론, 비교 대상, 적용 조건을 설명할 수 있는가?"]
+    - ["검증하기", "주장 옆에서 원문 위치를 찾아 직접 지지하는 내용과 남은 불확실성을 구분할 수 있는가?"]
+    - ["방향 정하기", "채택할 결과, 더 볼 근거, 바꿀 조건 중 무엇을 선택할지 이유를 댈 수 있는가?"]
+    - ["다시 읽기", "어떤 원문과 어떤 버전을 보고 그 판단을 내렸는지 뒤에 찾아갈 수 있는가?"]
+sources:
+  - id: brehmer-munzner-2013
+    locations:
+      - label: "§3 · 목적, 조작, 입출력"
+        anchor: task-model
+        usedFor: "독자가 화면에서 달성할 목표를 조작 방식과 나눠 정하는 기준"
+        page: 3
+  - id: liu-zhang-liang-2023
+    locations:
+      - label: "§2.3 · Measuring Citation Recall, Figure 2"
+        anchor: citation-coverage
+        claims: [claim-reader-evidence]
+        usedFor: "근거가 필요한 주장 가운데 인용이 충분한 주장의 비율"
+        page: 3
+      - label: "§2.4 · Measuring Citation Precision"
+        anchor: citation-support
+        claims: [claim-reader-evidence]
+        usedFor: "인용이 실제로 연결된 주장을 지지하는지 따로 확인하는 기준"
+        page: 4
+  - id: karnatak-ava-2026
+    locations:
+      - label: "§3.2.3 · 문장과 근거 구절을 대조하는 과정"
+        anchor: ava-verification
+        usedFor: "문장별 근거의 범위를 확인하고 자료가 부족한 답변을 보류하는 방법"
+        url: https://arxiv.org/html/2604.17843v1#S3.SS2.SSS3
+      - label: "§3.2.4 · 원어 인용, 원문 위치, 사용자 저장"
+        anchor: ava-interface
+        usedFor: "원문 구절 열기, 부족한 자료를 찾는 다음 질의 안내, 사용자가 고른 기록의 저장"
+        url: https://arxiv.org/html/2604.17843v1#S3.SS2.SSS4
+      - label: "§7.3 · 인용을 열어 검증하는 설계"
+        anchor: ava-discussion
+        usedFor: "정책·개발 조사 도구를 실제 환경에서 운영한 뒤 제안한 설계"
+        url: https://arxiv.org/html/2604.17843v1#S7.SS3
+  - id: govuk-usability-testing
+    locations:
+      - label: "Design the tasks"
+        anchor: reader-task
+        usedFor: "사용할 버튼을 알려 주지 않고 독자가 이뤄야 할 목표를 제시하는 방법"
+        url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing#design-the-tasks
+  - id: govuk-usability-benchmarking
+    locations:
+      - label: "What to measure"
+        anchor: reader-measures
+        usedFor: "과업 성공과 소요 시간, 어려움을 따로 관찰하는 방법"
+        url: https://www.gov.uk/service-manual/measuring-success/usability-benchmarking-a-website-or-whole-service#what-to-measure
+---
+
+## 독자가 멈춘 작업을 고른 뒤 그 작업에 맞는 화면을 연구한다 {#choose-task}
+
+예를 들어 에이전트 답변 두 개가 같은 논문을 인용하는데 결론이 다르다면, 사람은 어느 차이가 판단을 바꾸고 원문의 어느 부분을 읽어야 하는지 알아야 한다. [시각화 과업 노트](../visualization-tasks-2013/#claim-main)의 구분을 적용하면 독자의 목적은 결론 차이를 해석하는 것이고, 화면 조작은 두 근거 구절을 여는 것이다. 둘을 따로 적어 두면 설명이 더 필요한 문제와 원문을 찾는 데 오래 걸리는 문제를 구별할 수 있다. [과업 분류 원문](#source-task-model)
+
+화면에서는 결정에 필요한 결론·조건·불확실성을 먼저 보여 주고, 검증할 때는 해당 원문의 구절을 열며, 다음 행동을 고를 때는 바꿀 조건과 그 이유를 이어서 찾게 한다. [¶](#claim-reader-action)
+
+다음 자료는 실제로 관찰한 문제와 연결될 때 읽는다.
+
+| 독자가 하는 일 | 먼저 볼 문헌과 확인할 질문 |
+| --- | --- |
+| 답변이 많을 때 차이 찾기 | [Selenite](../selenite-2024/#claim-main)의 기준과 원문 구절 연결, [대량 LLM 결과 노트](../llm-outputs-at-scale-2024/). 여러 답변을 펼치기 전에 어떤 비교 기준과 예외를 보여 줘야 하는가? |
+| 원문이 주장을 지지하는지 확인하기 | [Liu 등의 인용 평가 절](#source-citation-coverage), [AVA의 원문 보기 사례](#source-ava-interface). 수치의 조건까지 확인할 수 있고, 아직 근거가 없는 부분도 찾을 수 있는가? |
+| 결정을 내리거나 분석 방향 바꾸기 | [단계 분해 연구](../interactive-task-decomposition-2024/#claim-edit-effect)와 [인지적 강제 연구](../cognitive-forcing-2021/). 판단을 바꾸는 가정은 어디에서 확인하며, 추가 점검이 드는 수고만큼 오류를 발견하는가? |
+| 며칠 뒤 판단 이어가기 | [연구 메모리 제안](../agent-memory-provenance/#claim-memory-provenance), [AVA의 사용자 저장](#source-ava-interface). 읽은 구절, 결정 이유, 버전, 남은 질문만으로 연구를 이어갈 수 있는가? |
+
+## 링크가 열리는지와 연결한 원문이 주장을 입증하는지는 따로 점검한다 {#verify-evidence}
+
+2023년 Liu 등은 생성 검색에서 **근거가 필요한 주장에 충분한 인용이 있는지**와 **달린 인용이 해당 주장을 실제로 지지하는지**를 따로 평가했다. 2026년 AVA 연구에서는 제한된 정책·개발 문서 모음의 답변에서 원어 구절과 원문 위치를 열고, 자료가 부족한 경우 그 이유와 다음 질의 방향을 보여 줬다. 앞의 연구는 인용 평가법이고, 뒤의 연구는 전문 자료 환경에서 여러 기능을 함께 운영한 사례다. 둘의 평가 범위를 살려 블로그에서는 다음 두 가지를 구분해 기록한다. [Liu 등의 점검 기준](#source-citation-support) · [AVA의 근거 검증 과정](#source-ava-verification) · [AVA의 설계 논의](#source-ava-discussion)
+
+원문 보기에서는 근거가 필요한 주장에 참고 위치가 있는지, 그 위치를 읽으면 주장에 적힌 수치와 조건이 실제로 확인되는지 따로 검사한다. [¶](#claim-reader-evidence)
+
+예를 들어 Xerox 사례의 속성 수와 교육 순서 후보 수는 서로 다른 위치와 근거 수준을 가진다. 첫 과업에서는 독자에게 “Xerox가 비교한 속성 수는 무엇의 몇 배였나요?”라고 묻고, 두 번째 과업에서는 “교육 순서도 실험으로 확인한 수치인가요? 어느 문장으로 판단했나요?”라고 묻는다. 답을 찾는 데 누를 버튼은 알려 주지 않는다. [프린터 사례 근거](../headings-in-context-trial/#claim-blog-headings) · [과업 작성 지침](#source-reader-task)
+
+## 전후 화면에서는 한 번에 한 가지를 바꾸고 독자가 과업을 끝냈는지 본다 {#run-comparison}
+
+1. **먼저 기준을 적는다.** 예를 들어 “그림 5가 있는 PDF 쪽을 찾고 무엇을 보여 주는지 말하기”에서 성공은 올바른 쪽을 열고 그림의 역할을 설명하는 것이다. 이미 열려 있는 화면을 보는 것과 직접 원문을 찾아내는 것은 따로 적는다.
+2. **같은 과업을 두 조건에서 살핀다.** 먼저 현재 화면을 기준으로 삼고, 링크 위치나 표시 방식 중 한 요소만 바꾼다. 두 버전에 서로 비슷한 난도의 사례를 쓰고 순서를 번갈아 배정해, 앞서 본 정답을 떠올리는 영향을 줄인다. 기존 [그림 5 전후 사진](../inline-source-view-trial/#comparison-inline-source)은 과거 변경의 증거로 쓰고, 효과를 검토할 때는 비교할 한 요소를 맞춘 화면을 별도로 준비한다.
+3. **정답과 막힌 지점을 남긴다.** 정답 여부와 소요 시간을 따로 기록하고, 제목을 잘못 해석함, 다른 쪽을 엶, 출처는 맞지만 결론을 과장함처럼 실패 내용을 적는다. 소수의 첫 점검은 막힌 지점을 찾는 데 쓴다. 설계 간 우열을 판단할 때는 참여자 수와 비교 조건을 함께 기록한다. [과업 측정 지침](#source-reader-measures)
+4. **결정이 달라진 이유를 적는다.** 예컨대 자료가 부족한 답변을 보류할 수 있다면, 어떤 자료가 부족했고 다음에 무엇을 찾아야 하는지 독자가 말할 수 있는지 확인한다. 결과는 ‘유지’, ‘수정’, ‘보류’로 남기고 근거 문장과 표시한 전후 화면을 연결한다.
+
+## 문헌을 추가할 때는 블로그에서 재검토할 질문 하나를 함께 남긴다 {#keep-record}
+
+동료심사 연구, 공식 명세·지침, 독립적인 실제 사용 사례를 우선 검토한다. 연구마다 참여자와 과업, 비교 조건, 측정 결과를 기록한다. 명세는 구현 동작을 확인하는 데, 연구는 관찰된 효과와 한계를 확인하는 데 쓴다. 서로 다른 결과가 나오면 같은 과업인지, 같은 결과를 측정했는지부터 대조한 뒤 문장 관계를 연결한다. 이 기준으로 찾아본 자료는 조사·적용 노트에 정리하고, 심화할 질문이 정해진 자료는 문헌 노트로 확장한다.
+
+메모리에는 다시 확인할 주장, 원문 위치, 확인한 버전, 결정과 이유, 다음 질문을 남긴다. 다음 노트는 그 기록에서 해결할 독자 과업 하나를 골라 이어 쓴다. [기존 개정 기록](../blog-editing-review/#claim-editorial-review)에서 실제 제목과 구조를 보존한 방식도 같은 흐름에 쓸 수 있다.
+
+현재 블로그에서는 원문 패널, 비교 화면, 주석이 동작하는지 확인해 왔다. 첫 독자 검토는 위의 프린터 사례와 그림 찾기 과업으로 시작한다. 독자 반응과 과업 결과는 검토한 뒤 운영 개선 노트에 추가할 항목이다.

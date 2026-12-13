@@ -5,7 +5,7 @@ kind: investigation
 type: method
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [research-practice]
   concept: [source-verification]
@@ -26,12 +26,16 @@ comparisons:
       image: comparisons/citations-before.png
       revision: af51f2386b2c39729bc5efd12823c35fce170d3d
       alt: "자료 목록 추가 전에는 종합 노트 아래의 참고 목록에서 논문과 참고 쪽을 찾았다."
-      caption: "논문 제목과 참고 위치가 노트 안에 표시됐다."
+      marks:
+        - label: "참고 목록의 논문 제목과 발행 정보"
+          box: [4.7, 22.5, 89, 16.5]
     after:
       image: comparisons/citations-after.png
       revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
       alt: "현재 자료 목록에는 1993년 논문의 인용 428회와 Crossref 조회일이 함께 표시된다."
-      caption: "자료 목록에서 인용수와 집계처, 조회일을 나란히 볼 수 있다."
+      marks:
+        - label: "인용 428회, 집계처 Crossref, 조회일"
+          box: [46.3, 22, 26.5, 7.4]
 sources:
   - id: crossref-rest-docs
     locations:
@@ -67,4 +71,4 @@ sources:
 
 [처음 저장한 기록](#source-initial-snapshot)에서 Russell 등의 1993년 논문은 2026년 12월 11일에 428회로 조회됐다. DOI가 등록부에 없던 Pirolli·Card의 2005년 자료에는 미확인 값을 표시했다. 이렇게 하면 같은 목록에서 출처와 확인 시점을 보면서 인용수 구간을 고를 수 있다. Crossref가 연결한 인용 관계에 대한 숫자이므로 다른 집계처를 도입하면 제공자와 날짜부터 구분해 비교해야 한다.
 
-[이전과 이후 자료 화면](#comparison-citations)
+[전후 화면](#comparison-citations)

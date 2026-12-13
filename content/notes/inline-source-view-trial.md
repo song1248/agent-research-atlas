@@ -5,7 +5,7 @@ kind: investigation
 type: method
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [research-practice]
   concept: [source-verification, external-cognition]
@@ -25,12 +25,20 @@ comparisons:
       image: comparisons/source-before.png
       revision: b4edb761e2e35aa2222d8f2a196e3a6a4580b5e7
       alt: "이전 학습 루프 노트에서는 본문의 그림 5가 일반 텍스트이고 아래 참고 목록에서 위치를 고른다."
-      caption: "본문의 그림 번호를 누를 수 없었다. 그림 5는 참고 목록에서 열었다."
+      marks:
+        - label: "본문의 ‘그림 5’는 일반 텍스트"
+          box: [20.8, 6.3, 6.8, 4.3]
+        - label: "글 아래 참고 목록의 272쪽 링크"
+          box: [22.3, 83.2, 8.6, 4.6]
     after:
       image: comparisons/source-after.png
       revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
       alt: "현재 종합 노트의 그림 5 링크를 누르면 오른쪽 원문 창에 논문 272쪽 그림 5가 표시된다."
-      caption: "같은 논문의 그림 5를 현재 종합 노트에서 열었다. 오른쪽에서 원문의 쪽과 위치를 확인할 수 있다."
+      marks:
+        - label: "본문에서 그림 5를 직접 여는 링크"
+          box: [1.4, 11, 56.5, 23.8]
+        - label: "오른쪽 패널에 표시된 원문 272쪽과 PDF 4쪽"
+          box: [60, 12, 37.3, 38.5]
 sources:
   - id: research-atlas-repository
     locations:
@@ -72,7 +80,9 @@ sources:
 
 ## 본문의 그림 번호를 원문 위치와 직접 연결했다
 
-처음에는 글 아래에서 참고 위치를 골랐다. [다음 변경](#source-passage-change)에서 문단과 참고 위치를 연결했지만, 이전 학습 루프 노트의 ‘그림 5’는 본문에서 눌러 열 수 없었다. [후속 변경](#source-inline-change)에서 그림·표·식·구절 각각에 링크를 달았다. 문단에 참고 위치가 여럿이면 패널에서 골라 보고, 본문에 그림 번호가 명시되어 있으면 그 번호로 원하는 그림을 바로 열 수 있게 했다. [이전과 이후 화면](#comparison-inline-source)
+처음에는 글 아래에서 참고 위치를 골랐다. [다음 변경](#source-passage-change)에서 문단과 참고 위치를 연결했지만, 이전 학습 루프 노트의 ‘그림 5’는 본문에서 눌러 열 수 없었다. [후속 변경](#source-inline-change)에서 그림·표·식·구절 각각에 링크를 달았다. 문단에 참고 위치가 여럿이면 패널에서 골라 보고, 본문에 그림 번호가 명시되어 있으면 그 번호로 원하는 그림을 바로 열 수 있게 했다.
+
+[전후 화면](#comparison-inline-source)
 
 본문의 그림 번호를 누르면 읽던 문단을 유지하면서 같은 화면의 오른쪽에 지정한 원문 위치를 연다. [¶](#claim-inline-source)
 

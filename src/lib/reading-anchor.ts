@@ -5,16 +5,38 @@ export interface ReadingAnchor {
   offset: number;
 }
 
+function readingTextWalker(root: HTMLElement | DocumentFragment) {
+  return document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (node instanceof Element) {
+        return node.hasAttribute('data-reading-exclude') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+}
+
+function readingText(root: HTMLElement | DocumentFragment) {
+  const walker = readingTextWalker(root);
+  let text = '';
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) text += node.nodeValue ?? '';
+  return text;
+}
+
 export function captureAnchor(root: HTMLElement, range: Range): ReadingAnchor | undefined {
   if (range.collapsed || !root.contains(range.startContainer) || !root.contains(range.endContainer)) return;
+  for (const node of [range.startContainer, range.endContainer]) {
+    const element = node instanceof Element ? node : node.parentElement;
+    if (element?.closest('[data-reading-exclude]')) return;
+  }
 
-  const exact = range.toString();
+  const exact = readingText(range.cloneContents());
   if (!exact.trim()) return;
   const before = new Range();
   before.selectNodeContents(root);
   before.setEnd(range.startContainer, range.startOffset);
-  const offset = before.toString().length;
-  const text = root.textContent ?? '';
+  const offset = readingText(before.cloneContents()).length;
+  const text = readingText(root);
   return {
     exact,
     offset,
@@ -46,10 +68,10 @@ function findOffset(text: string, anchor: ReadingAnchor) {
 }
 
 export function restoreRange(root: HTMLElement, anchor: ReadingAnchor): Range | undefined {
-  const start = findOffset(root.textContent ?? '', anchor);
+  const start = findOffset(readingText(root), anchor);
   if (start === undefined) return;
   const end = start + anchor.exact.length;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const walker = readingTextWalker(root);
   const range = new Range();
   let offset = 0;
   let started = false;

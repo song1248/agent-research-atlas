@@ -5,7 +5,7 @@ kind: investigation
 type: method
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [research-practice]
   concept: [reading-annotations, agent-memory]
@@ -25,12 +25,18 @@ comparisons:
       image: comparisons/annotation-before.png
       revision: c48d280ca731e41b8eb5cc5f82a5001cd897a0ba
       alt: "이전 버전에서 문장 일부를 마우스로 선택한 상태다."
-      caption: "브라우저에서 구절을 선택할 수 있었지만 블로그에 주석을 남기는 동작은 없었다."
+      marks:
+        - label: "브라우저에서 선택한 구절"
+          box: [25.5, 20, 21.3, 6.4]
     after:
       image: comparisons/annotation-after.png
       revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
       alt: "노란 중요 표시가 남아 있고, 오른쪽 내 주석에 대응하는 인용문과 예시 댓글이 보인다."
-      caption: "중요 표시와 촬영용 예시 댓글을 남긴 뒤 새로고침한 화면이다. 오른쪽 인용문을 눌러 본문 위치로 돌아간다."
+      marks:
+        - label: "다시 열어도 남은 중요 표시"
+          box: [2.35, 20, 21.5, 6.4]
+        - label: "오른쪽에 저장한 인용문과 예시 댓글"
+          box: [59.9, 20, 36, 21.9]
 sources:
   - id: hypothesis-annotations
     locations:
@@ -73,7 +79,9 @@ sources:
 
 ## 선택한 구절과 내 댓글을 오른쪽에서 함께 보도록 했다
 
-[Hypothesis](#source-hypothesis-flow)와 [Recogito](#source-recogito-flow)는 읽던 텍스트를 선택하고 그 위치에 주석을 붙이는 흐름의 참고 사례였다. [당시 변경](#source-reader-commit)에서는 선택 영역 옆에 **중요 표시**와 **내 댓글** 메뉴를 붙였다. 개인 주석은 브라우저에 저장되고, **공개 댓글**을 선택하면 별도 탭에서 Hypothesis가 열린다. [이전과 이후 화면](#comparison-passage-annotation)
+[Hypothesis](#source-hypothesis-flow)와 [Recogito](#source-recogito-flow)는 읽던 텍스트를 선택하고 그 위치에 주석을 붙이는 흐름의 참고 사례였다. [당시 변경](#source-reader-commit)에서는 선택 영역 옆에 **중요 표시**와 **내 댓글** 메뉴를 붙였다. 개인 주석은 브라우저에 저장되고, **공개 댓글**을 선택하면 별도 탭에서 Hypothesis가 열린다.
+
+[전후 화면](#comparison-passage-annotation)
 
 ## 글이 옮겨져도 구절과 앞뒤 문맥을 이용해 주석 위치를 다시 찾는다
 

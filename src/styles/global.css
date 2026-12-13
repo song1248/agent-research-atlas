@@ -57,23 +57,62 @@ li + li { margin-top: 0.24em; }
 .note-header { border-bottom: 1px solid #dde1e6; margin-bottom: 1.15rem; }
 .note-links { margin-top: 1.5rem; }
 .note-links h2 { font-size: 1rem; }
-.note-comparisons { border-top: 1px solid #dde1e6; margin-top: 1.5rem; }
-.comparison-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.note-comparison { margin: 0.9rem 0 1.65rem; }
+.note-comparison .comparison-title { margin: 0 0 0.3rem; font-weight: 650; }
+.comparison-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.5rem, 2vw, 1rem); }
 .comparison-frames figure { margin: 0; font-size: 0.875rem; }
-.comparison-frames figcaption { display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 0.3rem; }
-.comparison-frames p { margin-block: 0.35rem 0; }
-.comparison-image { display: block; border: 1px solid #dde1e6; border-radius: 0.25rem; }
+.comparison-frames figcaption {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; margin-bottom: 0.3rem;
+}
+.comparison-image { position: relative; display: block; border: 1px solid #dde1e6; }
+a.comparison-image { cursor: zoom-in; }
 .comparison-image img { display: block; width: 100%; }
+.comparison-mark {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid #195790;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #fff;
+  pointer-events: none;
+}
+.comparison-mark > span {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  translate: -100% 0;
+  background: #174d85;
+  color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+  border-radius: 2px 0 0 2px;
+  padding: 0 0.22em;
+  font: 700 clamp(0.58rem, 1.2vw, 0.8rem)/1.25 system-ui, sans-serif;
+}
+.comparison-notes { margin: 0.38rem 0 0; font-size: 0.83rem; }
+.comparison-notes li::marker { color: #174d85; font-weight: 700; }
 @media screen and (min-width: 60rem) {
-  .note-workspace:not(:has(.reader-panel:not([hidden]))) .note-comparisons {
+  .note-workspace:not(:has(.reader-panel:not([hidden]))) .note-comparison {
     position: relative;
     inset-inline-start: 50%;
     width: min(74rem, 100vw - 3rem);
     transform: translateX(-50%);
   }
 }
-@media screen and (max-width: 40rem) {
-  .comparison-frames { grid-template-columns: 1fr; }
+.comparison-preview {
+  width: min(74rem, 94vw);
+  max-height: 90dvh;
+  box-sizing: border-box;
+  border: 1px solid #ccd5df;
+  border-radius: 0.35rem;
+  padding: 0.8rem;
+}
+.comparison-preview::backdrop { background: #182432aa; }
+.comparison-preview header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.comparison-preview h2 { font-size: 1rem; margin: 0 0 0.65rem; }
+.comparison-preview button { font: inherit; cursor: pointer; }
+.comparison-preview [data-preview-photo] {
+  width: min(100%, calc((90dvh - 7rem) * var(--photo-ratio, 1)));
+  margin: 0 auto;
 }
 .note-source { border-top: 1px solid #dde1e6; margin-top: 1.5rem; padding-top: 0.4rem; }
 .citation, .citation-locations { font-size: 0.875rem; }

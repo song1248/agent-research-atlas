@@ -5,7 +5,7 @@ kind: investigation
 type: method
 status: reviewed
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 tags:
   subject: [research-practice]
   concept: [editorial-method, task-abstraction]
@@ -25,12 +25,20 @@ comparisons:
       image: comparisons/headings-before.png
       revision: af51f2386b2c39729bc5efd12823c35fce170d3d
       alt: "이전 프린터 사례에는 ‘한 번에 더 많은 속성을 비교할 수 있었다’고 쓰여 있다."
-      caption: "소제목을 읽으면 비교 범위가 넓어졌다는 사실만 알 수 있다."
+      marks:
+        - label: "비교 대상과 기준이 빠진 소제목"
+          box: [4.6, 3, 40, 6.1]
+        - label: "어떤 순서를 얼마나 검토했는지 보이지 않는 소제목"
+          box: [4.6, 43.2, 31.5, 6.5]
     after:
       image: comparisons/headings-after.png
       revision: 0e0c289e613ed497c304bf8647c2492b1dcc4e9a
       alt: "바뀐 프린터 사례는 부품 분류를 자동화한 뒤 비교한 속성 수가 이전의 2~3배였다고 제목에 쓴다."
-      caption: "비교한 항목과 수치를 먼저 읽고, 교육 순서 후보 수는 팀의 추정이라는 점도 구분할 수 있다."
+      marks:
+        - label: "부품 분류 자동화와 비교한 속성 수 2~3배"
+          box: [4.6, 3, 81, 6.1]
+        - label: "교육 순서 후보 약 10배와 팀의 추정이라는 표시"
+          box: [4.6, 70.9, 89, 6.5]
 sources:
   - id: w3c-headings
     locations:
@@ -77,7 +85,9 @@ sources:
 
 제목을 처음 바꿀 때 [W3C 지침](#source-heading-guidance)에서 절의 주제나 목적을 제목에 드러내라는 기준을 가져왔다. [Klusewitz와 Lorch의 실험](#source-search-study)에서는 대학생이 설명문에서 질문의 답을 찾을 때, 제목에 담긴 정보와 문서에 대한 익숙함에 따라 선택한 페이지를 살피는 방식이 달라졌다. 블로그에서는 목차를 훑는 독자가 글을 열기 전에 원하는 대목인지 판단할 수 있게 이 기준을 적용했다. [당시 변경 기록](#source-headings-commit)
 
-프린터 사례의 이전 소제목은 “한 번에 더 많은 속성을 비교할 수 있었다”였다. ‘속성’이 무엇이고 어느 작업과 비교했는지 알려면 아래 문단까지 읽어야 했다. [원문 사례](#source-printer-results)를 대조한 뒤 소제목에 Xerox 팀의 부품 분류 자동화와 이전 교육 작업 대비 2~3배라는 결과를 넣었다. [교육 순서 후보](#source-teaching-sequence)의 약 10배는 팀이 추정한 값이어서 소제목에도 ‘추정했다’를 넣었다. [이전과 이후 화면](#comparison-headings)
+프린터 사례의 이전 소제목은 “한 번에 더 많은 속성을 비교할 수 있었다”였다. ‘속성’이 무엇이고 어느 작업과 비교했는지 알려면 아래 문단까지 읽어야 했다. [원문 사례](#source-printer-results)를 대조한 뒤 소제목에 Xerox 팀의 부품 분류 자동화와 이전 교육 작업 대비 2~3배라는 결과를 넣었다. [교육 순서 후보](#source-teaching-sequence)의 약 10배는 팀이 추정한 값이어서 소제목에도 ‘추정했다’를 넣었다.
+
+[전후 화면](#comparison-headings)
 
 비교 결과를 넣는 소제목에는 무엇을 비교했는지 적고, 원문이 추정한 수치는 제목에서도 추정임을 밝힌다. [¶](#claim-blog-headings)
 
