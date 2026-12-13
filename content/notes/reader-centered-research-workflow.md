@@ -63,9 +63,34 @@ comparisons:
           box: [59.7, 20.9, 15.3, 15.4]
         - label: 이 자료를 주된 대상으로 삼은 문헌 노트의 작성 여부
           box: [4.1, 80.9, 9.7, 5.3]
+  - id: proposal-example
+    title: 같은 안건에서 운영자가 결정을 내리기 전에 보는 화면
+    width: 1488
+    height: 736
+    before:
+      image: comparisons/case-example-before.png
+      revision: 11d82b3645fb2ea07eb9c40cc0e453e5db990f7b
+      alt: 비교표에서 두 문구와 예상 이점, 비용을 글로 설명한다.
+      marks:
+        - label: 기존 안건에서 문구를 설명하던 표
+          box: [3.49, 12.61, 93.01, 59]
+    after:
+      image: comparisons/case-example-after.png
+      revision: 9b2b7793115e2874b2c6a66aafa7f1b88c4a7742
+      alt: 같은 비교표 앞에 기존 문단과 쪽수를 넣은 시안이 나란히 보인다.
+      marks:
+        - label: 변경 전 실제 문단
+          box: [3.49, 12.61, 45.7, 40.6]
+        - label: 선택하면 적용할 문구를 보여 주는 시안
+          box: [50.81, 12.61, 45.7, 40.6]
 sources:
   - id: research-atlas-repository
     locations:
+      - label: 개선 안건에 실제 화면과 제안 시안을 추가한 버전
+        anchor: proposal-example-version
+        usedFor: 승인 전에 운영자가 같은 문단의 두 표시 방식을 보고 고르는 예
+        claims: [claim-proposal-example]
+        url: https://github.com/song1248/agent-research-atlas/commit/9b2b7793115e2874b2c6a66aafa7f1b88c4a7742
       - label: 블로그 개선 안건과 문헌 조사 경로를 추가한 버전
         anchor: workflow-version
         claims: [claim-review-decision]
@@ -152,6 +177,10 @@ sources:
 이전 운영 노트에는 무엇을 측정하고 결정 이유를 어떻게 남길지 적혀 있었다. 실제 선택을 남기기 위해 첫 안건에는 같은 독자 과업을 해결할 두 방안과 각각의 비용을 담았다. 그림 번호에 쪽수를 보탤지 검토한 [1회차 비교표](../../improvements/figure-source-label/#proposal-1)에서 운영자는 추천안을 포함해 어느 안이든 고를 수 있다. [¶](#claim-review-decision)
 
 [전후 화면](#comparison-decision-round)
+
+첫 비교표에는 두 링크 문구가 적혀 있었다. 이제 [안건의 비교 예시](../../improvements/figure-source-label/#example-1)에서는 같은 문단에서 현재 링크가 어떻게 보이고 쪽수를 넣으면 어느 부분이 달라지는지 먼저 살핀다. 왼쪽은 실제 화면이고 오른쪽은 선택지의 시안이다. 새 안건을 준비할 때도 현재 모습과 각 변경안을 같은 조건에서 보여 주고, 달라지는 곳에 표시를 붙인다. [¶](#claim-proposal-example)
+
+[전후 화면](#comparison-proposal-example)
 
 재조사를 선택하면 지난 회차의 질문·근거·비교안을 그대로 두고, 무엇이 부족했는지 다음 회차 첫 문단에 적는다. 적용을 승인하면 선택한 범위에서 확인한 결과와 한계를 개선 기록에 쓴다. 조사만으로 답을 얻었다면 그 결과를 기록하고, 판단을 미루면 보류 이유를 남긴다. [개선 절차](../../improvements/) · [구현 버전](#source-workflow-version)
 
